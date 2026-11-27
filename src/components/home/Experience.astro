@@ -2,13 +2,12 @@
 /* ============================================================================
  * components/home/Experience.astro
  * ----------------------------------------------------------------------------
- * Seção 03 — Trajetória profissional. Textos do dicionário; datas de início
- * (atributo datetime) em data/profile.ts → jobStarts.
+ * Seção 03 — Trajetória profissional. Conteúdo em src/content/home; a data de
+ * início (campo start) vai no atributo datetime.
  * ============================================================================ */
 
 import SectionHead from "@/components/SectionHead.astro";
 import { useTranslations, type Lang } from "@/i18n";
-import { jobStarts } from "@/data/profile";
 
 interface Props {
   lang: Lang;
@@ -24,10 +23,10 @@ const t = dict.experience;
 
     <div class="timeline">
       {
-        t.jobs.map((job, i) => (
+        t.jobs.map((job) => (
           <article class="job">
             <div class="job-aside">
-              <time class="job-date" datetime={jobStarts[i]}>
+              <time class="job-date" datetime={job.start}>
                 {job.period}
               </time>
               <span class="job-place">{job.place}</span>

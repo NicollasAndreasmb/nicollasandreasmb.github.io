@@ -7,7 +7,6 @@
 
 import SectionHead from "@/components/SectionHead.astro";
 import { useTranslations, type Lang } from "@/i18n";
-import { highlightedEducation } from "@/data/profile";
 
 interface Props {
   lang: Lang;
@@ -22,14 +21,14 @@ const t = useTranslations(Astro.props.lang).education;
 
     <ul class="edu-list">
       {
-        t.items.map((item, i) => (
-          <li class:list={["edu-item", { "is-highlight": i === highlightedEducation }]}>
+        t.items.map((item) => (
+          <li class:list={["edu-item", { "is-highlight": item.highlight }]}>
             <span class="edu-year">{item.period}</span>
             <div>
               <h3>{item.title}</h3>
               <p>{item.detail}</p>
             </div>
-            <span class:list={["tag", { "tag-accent": i === highlightedEducation }]}>{item.tag}</span>
+            <span class:list={["tag", { "tag-accent": item.highlight }]}>{item.tag}</span>
           </li>
         ))
       }

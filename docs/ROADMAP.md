@@ -64,41 +64,55 @@ pessoa pode usar para enviar spam à caixa de entrada. Opções:
 - **Cloudflare Turnstile** (mais forte): captcha gratuito + validação antes do
   envio. Exige liberar `challenges.cloudflare.com` na CSP.
 
-## 3. Painel administrativo (começar depois da etapa 1)
+## 3. Painel administrativo (código pronto; falta o primeiro teste real)
 
 Objetivo: editar projetos, competências, experiências, formação, perfil,
 depoimentos e o status "aberto a oportunidades" sem mexer no código.
 
 ### Decisões tomadas
 
-- **Abordagem:** CMS baseado em Git, **Sveltia CMS** em `/admin`, com login
-  pelo GitHub. Cada alteração vira um commit e o Workers Builds republica o
-  site. Sem banco de dados; o site continua estático.
+- **Abordagem:** CMS baseado em Git, **Sveltia CMS** em `/admin`. Cada
+  alteração vira um commit e o Workers Builds republica o site. Sem banco de
+  dados; o site continua estático.
 - **Traduções:** os **4 idiomas (pt, en, es, ko) são obrigatórios** no painel
-  antes de salvar.
+  e no build.
+- **Formato:** JSON em `src/content/` com os 4 idiomas por arquivo
+  (`i18n.structure: single_file`), validado por esquemas Zod em
+  `src/lib/content/schema.ts` no carregamento. Não usa `getCollection`:
+  assim os componentes continuam síncronos e quase não mudaram.
+- **Login:** token *fine-grained* do GitHub ("Entrar Usando Token de
+  Acesso"), restrito a este repositório. Para um único editor dispensa o
+  OAuth App e o Worker de autenticação (antigo item 4). Se um dia houver mais
+  editores: Sveltia CMS Additions (Worker próprio + GitHub App).
 
 ### Plano
 
-1. Migrar o conteúdo de TypeScript para coleções de conteúdo do Astro
-   (JSON validado com Zod), mantendo o site gerado idêntico:
-   - `src/content/projects/*.ts` (base + textos por idioma)
-   - `src/data/profile.ts` (competências e níveis, datas, áreas)
-   - `src/data/site.ts` (contatos, perfis)
-   - `src/data/testimonials.ts`
-   - Partes editáveis de `src/i18n/locales/*.ts` (hero, experiências,
-     formação, sobre). Os textos fixos da interface continuam no código.
-   - Novo campo `openToWork` (liga/desliga o indicador e o texto do topo).
-2. Validação no build: idioma faltando ou campo inválido faz o build falhar.
-3. `public/admin/` com o Sveltia CMS e a configuração das coleções
-   (campos `i18n` nos 4 idiomas, obrigatórios).
-4. Autenticação: OAuth App no GitHub + Worker de autenticação na Cloudflare
-   (`sveltia-cms-auth`). Só quem tem escrita no repositório consegue salvar.
-5. CSP específica para `/admin/*` em `public/_headers`, sem afrouxar o resto
-   do site.
-6. Validar o build (`npm run ci`) e comparar o `dist/` antes e depois.
-7. Documentar no README como usar o painel.
+1. [x] Migrar o conteúdo para JSON validado com Zod: projetos, home,
+       configurações (`openToWork`, cargo, contatos, perfis) e depoimentos.
+       O `dist/` gerado ficou idêntico byte a byte ao anterior.
+2. [x] Validação no build: idioma faltando, campo vazio, tipo errado ou
+       estrutura diferente entre idiomas na home fazem o build falhar.
+3. [x] `public/admin/` com o Sveltia CMS e as coleções (projetos, home,
+       configurações, depoimentos). Configuração carregada sem erros no
+       navegador.
+4. [x] ~~OAuth App + `sveltia-cms-auth`~~ substituído pelo login com token.
+5. [x] CSP própria para `/admin/*` em `public/_headers` (a do site é
+       removida só ali), `X-Robots-Tag: noindex` e `no-store`. Testado com
+       `wrangler dev`.
+6. [x] `npm run ci` e comparação do `dist/`.
+7. [x] README: seção "Painel de conteúdo".
+8. [ ] **Primeiro teste real (você):** criar o token, entrar em
+       `/admin/`, editar um texto pequeno em um projeto e na home, salvar e
+       conferir:
+       - o commit na `main` e o deploy;
+       - que o JSON salvo mantém o formato `{ "pt": {…}, "en": {…}, … }` e
+         que os campos só em português (ordem, tipo, imagem, links) ficam
+         dentro de `"pt"`. A documentação do Sveltia não mostra esse
+         formato exato; se ele gravar diferente, ajustar
+         `src/lib/content/` (o build avisa).
+       - o envio de uma imagem de capa (grava em `src/assets/projects/`).
 
 ## Outros
 
 - Pendências de conteúdo dos estudos de caso: listadas por
-  `npm run validate` (campo `pending` em `src/content/projects/base.ts`).
+  `npm run validate` (campo "Pendências" de cada projeto no painel).

@@ -1,0 +1,158 @@
+{
+  "pt": {
+    "order": 8,
+    "category": "academic",
+    "featured": false,
+    "confidential": false,
+    "links": [],
+    "pending": [
+      "Problema identificado",
+      "Resultado",
+      "Aprendizados",
+      "Imagem de capa"
+    ],
+    "image": null,
+    "title": "L.U.M.E.",
+    "status": "Apresentado",
+    "year": "2026",
+    "role": "Desenvolvedor — projeto de extensão F.I.R.M.A.",
+    "organization": "Centro Universitário Barão de Mauá · Extensão 2026.2",
+    "areas": [
+      "Análise de sistemas",
+      "Arquitetura",
+      "Isolamento de dados"
+    ],
+    "summary": "Plataforma de gestão para clínicas de Análise do Comportamento Aplicada (ABA), com arquitetura multi-tenant e isolamento das informações de cada clínica.",
+    "alt": "",
+    "context": "Clínicas que trabalham com Análise do Comportamento Aplicada (ABA) precisam centralizar informações e organizar processos administrativos.",
+    "problem": null,
+    "objective": "Atender várias clínicas na mesma plataforma, mantendo os dados de cada uma separados e o processo de entrada de novas clínicas organizado.",
+    "analysis": [
+      "Análise de requisitos e modelagem de dados voltadas às necessidades do segmento."
+    ],
+    "solution": [
+      "Arquitetura multi-tenant com separação lógica de dados e controle de contexto por organização.",
+      "Mecanismos de configuração e inicialização de novas clínicas.",
+      "Funcionalidades operacionais para gestão da plataforma."
+    ],
+    "stack": [
+      "React",
+      "TypeScript",
+      "Supabase",
+      "PostgreSQL"
+    ],
+    "decisions": [
+      "Multi-tenant com isolamento por contexto organizacional, priorizando segurança e manutenção."
+    ],
+    "result": null,
+    "learnings": null
+  },
+  "en": {
+    "title": "L.U.M.E.",
+    "status": "Presented",
+    "year": "2026",
+    "role": "Developer — F.I.R.M.A. extension project",
+    "organization": "Centro Universitário Barão de Mauá · Extension 2026.2",
+    "areas": [
+      "Systems analysis",
+      "Architecture",
+      "Data isolation"
+    ],
+    "summary": "Management platform for Applied Behavior Analysis (ABA) clinics, with a multi-tenant architecture that isolates each clinic's information.",
+    "alt": "",
+    "context": "Clinics working with Applied Behavior Analysis (ABA) need to centralize information and organize administrative processes.",
+    "problem": null,
+    "objective": "Serve several clinics on the same platform, keeping each one's data separate and the onboarding of new clinics organized.",
+    "analysis": [
+      "Requirements analysis and data modeling focused on the needs of this segment."
+    ],
+    "solution": [
+      "Multi-tenant architecture with logical data separation and context control per organization.",
+      "Configuration and onboarding mechanisms for new clinics.",
+      "Operational features for managing the platform."
+    ],
+    "stack": [
+      "React",
+      "TypeScript",
+      "Supabase",
+      "PostgreSQL"
+    ],
+    "decisions": [
+      "Multi-tenant with isolation by organizational context, prioritizing security and maintainability."
+    ],
+    "result": null,
+    "learnings": null
+  },
+  "es": {
+    "title": "L.U.M.E.",
+    "status": "Presentado",
+    "year": "2026",
+    "role": "Desarrollador — proyecto de extensión F.I.R.M.A.",
+    "organization": "Centro Universitário Barão de Mauá · Extensión 2026.2",
+    "areas": [
+      "Análisis de sistemas",
+      "Arquitectura",
+      "Aislamiento de datos"
+    ],
+    "summary": "Plataforma de gestión para clínicas de Análisis Conductual Aplicado (ABA), con arquitectura multi-tenant y aislamiento de la información de cada clínica.",
+    "alt": "",
+    "context": "Las clínicas que trabajan con Análisis Conductual Aplicado (ABA) necesitan centralizar información y organizar procesos administrativos.",
+    "problem": null,
+    "objective": "Atender a varias clínicas en la misma plataforma, manteniendo separados los datos de cada una y organizado el ingreso de nuevas clínicas.",
+    "analysis": [
+      "Análisis de requisitos y modelado de datos orientados a las necesidades del sector."
+    ],
+    "solution": [
+      "Arquitectura multi-tenant con separación lógica de datos y control de contexto por organización.",
+      "Mecanismos de configuración e inicialización de nuevas clínicas.",
+      "Funcionalidades operativas para la gestión de la plataforma."
+    ],
+    "stack": [
+      "React",
+      "TypeScript",
+      "Supabase",
+      "PostgreSQL"
+    ],
+    "decisions": [
+      "Multi-tenant con aislamiento por contexto organizacional, priorizando seguridad y mantenibilidad."
+    ],
+    "result": null,
+    "learnings": null
+  },
+  "ko": {
+    "title": "L.U.M.E.",
+    "status": "발표 완료",
+    "year": "2026",
+    "role": "개발자 — F.I.R.M.A. 산학 연계 프로젝트",
+    "organization": "Centro Universitário Barão de Mauá · 산학 연계 2026.2",
+    "areas": [
+      "시스템 분석",
+      "아키텍처",
+      "데이터 격리"
+    ],
+    "summary": "응용행동분석(ABA) 치료 클리닉을 위한 관리 플랫폼으로, 멀티 테넌트 아키텍처를 통해 클리닉별 정보를 분리합니다.",
+    "alt": "",
+    "context": "응용행동분석(ABA) 치료를 하는 클리닉은 정보를 한곳에 모으고 행정 업무를 체계적으로 관리할 필요가 있습니다.",
+    "problem": null,
+    "objective": "하나의 플랫폼에서 여러 클리닉을 지원하면서 클리닉별 데이터를 분리하고, 새 클리닉 등록 절차를 체계화하는 것.",
+    "analysis": [
+      "해당 분야의 필요에 맞춘 요구사항 분석과 데이터 모델링."
+    ],
+    "solution": [
+      "조직별 컨텍스트를 제어하고 데이터를 논리적으로 분리하는 멀티 테넌트 아키텍처.",
+      "새 클리닉 설정 및 초기화 기능.",
+      "플랫폼 관리를 위한 운영 기능."
+    ],
+    "stack": [
+      "React",
+      "TypeScript",
+      "Supabase",
+      "PostgreSQL"
+    ],
+    "decisions": [
+      "보안과 유지보수성을 우선해 조직 컨텍스트별로 격리하는 멀티 테넌트 구조 채택."
+    ],
+    "result": null,
+    "learnings": null
+  }
+}

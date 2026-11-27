@@ -1,0 +1,36 @@
+{
+  "openToWork": true,
+  "jobTitle": "Agente de Registro",
+  "employer": "RV Unitas Administradora e Corretora de Seguros",
+  "email": "contatonicdev@gmail.com",
+  "whatsapp": {
+    "label": "+55 14 99181-7771",
+    "url": "https://wa.me/5514991817771"
+  },
+  "profiles": [
+    {
+      "id": "linkedin",
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/nicollas-andreas-marques-barros-131034263/",
+      "detail": "Nicollas Andreas Marques Barros"
+    },
+    {
+      "id": "github",
+      "label": "GitHub",
+      "url": "https://github.com/NicollasAndreasmb",
+      "detail": "NicollasAndreasmb"
+    },
+    {
+      "id": "huggingface",
+      "label": "Hugging Face",
+      "url": "https://huggingface.co/NicollasMarques",
+      "detail": "NicollasMarques"
+    },
+    {
+      "id": "figma",
+      "label": "Figma",
+      "url": "https://www.figma.com/@nicollasamb",
+      "detail": "@nicollasamb"
+    }
+  ]
+}

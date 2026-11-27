@@ -51,195 +51,26 @@ const ko: Dictionary = {
     contact: "연락처",
   },
   hero: {
-    kicker: "채용 제안 환영 · 브라질 자보치카바우 · 원격 근무 가능",
-    roles: ["시스템 분석가", "데이터 분석가", "개발자"],
-    statement: ["시스템을 이해하고, 데이터를 해석하고,", "문제를 미리 예측합니다."],
-    lead: "시스템 통합, 데이터베이스, 자동화 실무 경험을 갖춘 컴퓨터공학 전공생입니다. 해결책을 만들기 전에 먼저 프로세스를 이해하려고 합니다. 정보가 어디를 거쳐 흐르는지, 어디에서 누락되거나 서로 어긋나는지, 그리고 그 과정에서 무엇이 잘못될 수 있는지를 살핍니다.",
-    focus: ["시스템 분석", "데이터 인텔리전스", "자동화", "정보 무결성"],
     ctaProjects: "프로젝트 보기",
     ctaResume: "이력서 (PDF, 포르투갈어)",
     ctaContact: "연락하기",
-    status: "재직 중",
-    facts: [
-      { label: "현재", value: "등록 담당자 (Registration Agent)", detail: "디지털 인증서 부서 · RV Unitas" },
-      { label: "학력", value: "컴퓨터공학 전공", detail: "Centro Universitário Barão de Mauá" },
-      { label: "핵심 기술", value: "SQL · PostgreSQL · Python · REST API", detail: "" },
-      { label: "수상", value: "Hack Barão 2026", detail: "종합 2위" },
-    ],
   },
   profile: {
     label: "프로필",
     title: "일하는 방식",
-    intro: "좋은 해결책은 문제를 얼마나 깊이 이해했는가에서 시작됩니다. 저는 다음 네 단계를 순서대로 따릅니다.",
-    pillars: [
-      {
-        title: "관찰",
-        lead: "시스템, 프로세스, 정보의 흐름을 이해합니다.",
-        detail: "누가 시스템을 사용하는지, 각 데이터가 어디에서 오는지, 어느 단계에서 생성·수정·조회되는지 파악합니다.",
-      },
-      {
-        title: "분석",
-        lead: "데이터를 해석하고 패턴을 찾으며 불일치를 조사합니다.",
-        detail: "SQL로 레코드를 교차 검증하고, 시스템이 말하는 내용과 실제 상황을 비교해 차이의 원인을 찾습니다.",
-      },
-      {
-        title: "예측",
-        lead: "취약점, 잠재적 장애, 운영 리스크를 미리 파악합니다.",
-        detail: "데이터가 누락되거나, 중복되거나, 오래되었거나, 잘못된 출처에서 들어올 때 어떤 일이 생기는지 질문합니다.",
-      },
-      {
-        title: "개선",
-        lead: "해결책을 만들고 시스템의 신뢰성을 높입니다.",
-        detail: "반복 작업은 자동화하고, 수작업 확인을 시스템이 스스로 보장하는 규칙으로 바꿉니다.",
-      },
-    ],
-    insightTitle: "시스템을 운영하는 것은 사람입니다",
-    insightText:
-      "사람이 화면을 어떻게 읽고, 상태 값을 어떻게 해석하며, 다음 행동을 어떻게 결정하는지에 관심이 많습니다. 많은 불일치가 코드가 아니라 바로 그 지점에서 생기기 때문입니다. 인간 행동을 공부하면서 사용자의 주의력에만 기대지 않고 실수의 여지를 줄이는 흐름을 설계하는 데 도움을 받고 있습니다.",
   },
   areas: {
     label: "분야",
     title: "주요 업무 분야",
-    intro: "모든 분야에 프로그래밍이 쓰이지만, 어디까지나 도구로서입니다. 조사하고, 연결하고, 자동화하고, 정보를 결과로 바꾸기 위해 사용합니다.",
-    items: [
-      {
-        title: "시스템 분석",
-        badge: "실무 경험",
-        description: "시스템이 어떻게 작동하고, 다른 시스템과 어떻게 연결되며, 어디에서 실패하는지 이해합니다.",
-        items: [
-          "요구사항 수집 및 분석",
-          "시스템 간 통합",
-          "데이터 모델링 및 구조화",
-          "애플리케이션 아키텍처",
-          "장애 및 불일치 식별",
-          "업무 프로세스 및 운영 흐름 분석",
-        ],
-      },
-      {
-        title: "데이터 분석",
-        badge: "실무 및 학습 중",
-        description: "데이터에 질문을 던지고, 그 답을 사용하기 전에 신뢰할 수 있는지 검증합니다.",
-        items: [
-          "SQL 쿼리",
-          "데이터 탐색 및 해석",
-          "패턴 및 불일치 식별",
-          "데이터 정제 및 품질 관리",
-          "보고서 및 지표",
-          "의사결정 지원",
-        ],
-      },
-      {
-        title: "자동화 및 운영 인텔리전스",
-        badge: "실무 경험",
-        description: "반복 작업과 수작업 오류가 생기기 쉬운 단계를 줄입니다.",
-        items: [
-          "업무 프로세스 자동화",
-          "API 연동",
-          "사내 도구 개발",
-          "정보 처리",
-          "운영 업무 최적화",
-          "수작업 오류 감소",
-        ],
-      },
-      {
-        title: "무결성, 보안 및 예방",
-        badge: "역량 개발 중",
-        description:
-          "관심을 갖고 공부하고 있는 분야로, 이미 프로젝트의 의사결정에 반영하고 있습니다. 정확한 데이터, 통제된 접근, 예측된 장애를 지향합니다.",
-        items: [
-          "정보 무결성",
-          "접근 제어",
-          "개인정보 보호 및 데이터 보호",
-          "취약점 식별",
-          "운영 장애 예방",
-          "추적성 및 리스크 분석",
-        ],
-      },
-    ],
   },
   experience: {
     label: "경력",
     title: "경력 사항",
-    jobs: [
-      {
-        title: "등록 담당자 — 디지털 인증서 부서",
-        organization: "RV Unitas Administradora e Corretora de Seguros (보험 중개사)",
-        period: "2025년 7월 — 현재",
-        place: "브라질 자보치카바우 · 상주 근무",
-        description:
-          "디지털 인증서 업무(고객 응대, 서류 검증, 인증서 발급)를 담당하는 동시에, 이 업무를 뒷받침하는 기술 영역도 맡고 있습니다. 시스템 간 통합, 데이터 정리, 반복 업무 자동화가 주요 업무입니다.",
-        columns: [
-          {
-            title: "데이터 및 분석",
-            items: [
-              "PostgreSQL SQL 쿼리 및 뷰 작성",
-              "상태·유형·지표별 인증서 갱신 보고서",
-              "중복 레코드 식별",
-              "분류 불일치 수정",
-              "정보 정리 및 정제",
-            ],
-          },
-          {
-            title: "시스템 및 자동화",
-            items: [
-              "CRM 도입 및 연동",
-              "CRM, 사내 시스템, 웹 애플리케이션 간 통합",
-              "자동화 개발 및 연동",
-              "회사 웹사이트 유입 리드 수집 및 정리",
-              "운영 지원용 사내 도구",
-            ],
-          },
-        ],
-        tags: ["PostgreSQL", "SQL", "CRM", "REST API", "자동화"],
-      },
-      {
-        title: "풀스택 개발자 및 IT 지원",
-        organization: "Maxcon Consórcios",
-        period: "2025년 1월 — 2025년 7월",
-        place: "브라질 히베이랑프레투",
-        description:
-          "브라질식 공동구매 금융(consórcio)의 비즈니스 규칙을 자동 계산으로 구현하는 도구를 개발했습니다. 원하는 금액에 맞는 지분 조합을 찾아 주는 신용장 조합기와, 낙찰된 신용장의 최종 비용을 계산하는 재고 관리 시스템을 만들었습니다. 요구사항 수집부터 유지보수까지 참여했으며 API 연동, 관계형 데이터베이스, Python 자동화를 다뤘습니다.",
-        columns: [],
-        tags: ["Python", "JavaScript", "SQL", "PHP", "REST API", "WordPress"],
-      },
-      {
-        title: "학내 프로젝트, 산학 연계 활동, 해커톤",
-        organization: "Centro Universitário Barão de Mauá · Senac",
-        period: "2019년 — 현재",
-        place: "학업 및 대회",
-        description:
-          "다학제 팀에서 요구사항 분석, 데이터 모델링, 프로토타이핑, 개발을 맡았습니다. 항상 실제 문제에서 출발했습니다. 레스토랑 주문 시스템(Kiosk by F.I.R.M.A.), 식자재 구매 협상(BARGANHA), ABA 치료 클리닉 관리(L.U.M.E.) 등이 있습니다.",
-        columns: [],
-        tags: ["요구사항 분석", "Figma", "Next.js", "React", "Supabase"],
-      },
-    ],
   },
   skills: {
     label: "역량",
     title: "사용 맥락별 도구",
-    intro: "해결하는 문제의 종류에 따라 묶었습니다. 표시는 숙련도 퍼센트가 아니라 각 도구를 어디에서 사용했는지를 나타냅니다.",
     levels: { 3: "실무 사용", 2: "개인·학업 프로젝트", 1: "학습 중" },
-    groups: {
-      data: { title: "데이터 및 데이터베이스", description: "정보를 조회하고, 교차 검증하고, 해석합니다." },
-      systems: { title: "시스템 및 통합", description: "애플리케이션을 연결하고 데이터를 구조화합니다." },
-      automation: { title: "자동화", description: "반복 작업과 수작업 오류를 줄입니다." },
-      development: { title: "개발", description: "해결책을 구현합니다." },
-      infra: { title: "인프라 및 도구", description: "버전 관리, 패키징, 프로토타이핑." },
-      method: { title: "분석 및 방법론", description: "코드 이전에 하는 일." },
-    },
-    names: {
-      restApis: "REST API",
-      crm: "CRM 연동",
-      dataModeling: "데이터 모델링",
-      architecture: "시스템 아키텍처",
-      htmlCss: "HTML 및 CSS",
-      git: "Git 및 GitHub",
-      requirements: "요구사항 분석",
-      processes: "프로세스 분석",
-      inconsistencies: "데이터 불일치 처리",
-      testing: "자동화 테스트",
-      ux: "UX 및 프로토타이핑",
-    },
   },
   projects: {
     label: "프로젝트",
@@ -285,29 +116,12 @@ const ko: Dictionary = {
   about: {
     label: "소개",
     title: "해결책보다 문제를 먼저 이해합니다",
-    intro:
-      "Centro Universitário Barão de Mauá에서 컴퓨터공학을 전공하고 있으며, Senac에서 정보기술 기술 과정을 수료한 Nicollas Andreas입니다.",
-    paragraphs: [
-      "소프트웨어 개발로 시작해 고객과 학내 프로젝트를 위한 웹사이트, 시스템, 자동화 도구를 만들어 왔습니다.",
-      "일을 하면서 제가 가장 몰입하는 부분은 코드를 작성하기 전 단계라는 것을 깨달았습니다. 두 시스템이 같은 고객에 대해 서로 다른 정보를 갖는 이유, 보고서 숫자가 맞지 않는 이유, 어떤 레코드가 어느 단계에서 잘못 분류되었는지를 찾아내는 일입니다. 지금은 디지털 인증서 부서에서 SQL, PostgreSQL, CRM 연동, 업무 자동화를 통해 바로 그 영역을 맡고 있습니다.",
-      "그래서 정보의 품질과 무결성, 보안, 리스크 예방에 특히 주목하며 시스템 분석과 데이터 분석으로 커리어 방향을 잡고 있습니다. 또한 심리학과 인간 행동에도 관심이 있는데, 이는 사람들이 정보를 읽고, 인터페이스를 사용하고, 시스템 안에서 결정을 내리는 방식을 이해하는 데 도움이 됩니다.",
-      "프로그래밍은 여전히 제 역량의 중심이지만, 목적이 아닌 수단입니다. 조사하고, 가설을 검증하고, 프로세스를 더 신뢰할 수 있게 만드는 것을 구현하기 위해 사용합니다.",
-    ],
     interestsTitle: "현재 관심사",
-    interests: ["데이터 품질", "프로세스 분석", "정보 보안", "개인정보 보호", "인간 행동", "운영 인텔리전스"],
     profilesTitle: "프로필",
   },
   education: {
     label: "학력",
     title: "학력 및 수상",
-    items: [
-      { period: "2026년 4월", title: "Hack Barão 2026 — 종합 2위", detail: "F.I.R.M.A. 팀, BARGANHA 프로젝트로 수상.", tag: "수상" },
-      { period: "2024년 — 현재", title: "컴퓨터공학 학사 과정", detail: "Centro Universitário Barão de Mauá · 브라질 히베이랑프레투", tag: "학사" },
-      { period: "2021년 — 2023년", title: "정보기술 기술 과정 수료", detail: "Senac", tag: "기술 과정" },
-      { period: "2024년", title: "인공지능 및 컴퓨터 비전 연구실 (PDI)", detail: "Centro Universitário Barão de Mauá", tag: "연구" },
-      { period: "2025년", title: "기술과 정신건강 해커톤", detail: "Centro Universitário Barão de Mauá", tag: "해커톤" },
-      { period: "2024년", title: "교육 기술 해커톤", detail: "Centro Universitário Barão de Mauá", tag: "해커톤" },
-    ],
   },
   testimonials: {
     label: "추천사",

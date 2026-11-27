@@ -1,0 +1,142 @@
+{
+  "pt": {
+    "order": 9,
+    "category": "professional",
+    "featured": false,
+    "confidential": false,
+    "links": [
+      {
+        "kind": "page",
+        "url": "https://www.maxconconsorcios.com.br/cartas-contempladas/"
+      }
+    ],
+    "pending": [
+      "Análise realizada",
+      "Decisões técnicas",
+      "Aprendizados"
+    ],
+    "image": "/src/assets/projects/maxcon-estoque.jpg",
+    "title": "Sistema de Estoque Financeiro",
+    "status": "Em produção",
+    "year": "2025",
+    "role": "Desenvolvedor full stack",
+    "organization": "Maxcon Consórcios",
+    "areas": [
+      "Consistência de dados",
+      "Gestão operacional"
+    ],
+    "summary": "Controle do estoque de cartas contempladas com soma automática de valores e cálculo do custo final, substituindo controles manuais.",
+    "alt": "Painel do sistema de estoque financeiro",
+    "context": "A gestão das cartas contempladas exigia controlar valores e custos de forma centralizada.",
+    "problem": "Somar valores e calcular custos manualmente, em planilhas, abre espaço para divergências entre o estoque real e o informado.",
+    "objective": "Manter os valores do estoque consistentes e fáceis de atualizar, com totais calculados automaticamente.",
+    "analysis": null,
+    "solution": [
+      "Controle de estoque com soma automática de valores.",
+      "Cálculo automático do custo final, integrado ao ambiente da empresa."
+    ],
+    "stack": [
+      "PHP",
+      "SQL",
+      "WordPress"
+    ],
+    "decisions": null,
+    "result": [
+      "Sistema publicado e em uso no site da empresa."
+    ],
+    "learnings": null
+  },
+  "en": {
+    "title": "Financial Inventory System",
+    "status": "In production",
+    "year": "2025",
+    "role": "Full stack developer",
+    "organization": "Maxcon Consórcios",
+    "areas": [
+      "Data consistency",
+      "Operations management"
+    ],
+    "summary": "Inventory control for awarded credit letters with automatic value totals and final cost calculation, replacing manual tracking.",
+    "alt": "Financial inventory system dashboard",
+    "context": "Managing awarded credit letters required tracking values and costs in a centralized way.",
+    "problem": "Adding up values and calculating costs manually in spreadsheets leaves room for mismatches between the actual inventory and what is reported.",
+    "objective": "Keep inventory values consistent and easy to update, with totals calculated automatically.",
+    "analysis": null,
+    "solution": [
+      "Inventory control with automatic value totals.",
+      "Automatic final cost calculation, integrated into the company's environment."
+    ],
+    "stack": [
+      "PHP",
+      "SQL",
+      "WordPress"
+    ],
+    "decisions": null,
+    "result": [
+      "System published and in use on the company website."
+    ],
+    "learnings": null
+  },
+  "es": {
+    "title": "Sistema de Inventario Financiero",
+    "status": "En producción",
+    "year": "2025",
+    "role": "Desarrollador full stack",
+    "organization": "Maxcon Consórcios",
+    "areas": [
+      "Consistencia de datos",
+      "Gestión operativa"
+    ],
+    "summary": "Control del inventario de cartas adjudicadas con suma automática de valores y cálculo del costo final, en reemplazo de controles manuales.",
+    "alt": "Panel del sistema de inventario financiero",
+    "context": "La gestión de las cartas adjudicadas exigía controlar valores y costos de forma centralizada.",
+    "problem": "Sumar valores y calcular costos manualmente, en planillas, deja margen para diferencias entre el inventario real y el informado.",
+    "objective": "Mantener los valores del inventario consistentes y fáciles de actualizar, con totales calculados automáticamente.",
+    "analysis": null,
+    "solution": [
+      "Control de inventario con suma automática de valores.",
+      "Cálculo automático del costo final, integrado al entorno de la empresa."
+    ],
+    "stack": [
+      "PHP",
+      "SQL",
+      "WordPress"
+    ],
+    "decisions": null,
+    "result": [
+      "Sistema publicado y en uso en el sitio de la empresa."
+    ],
+    "learnings": null
+  },
+  "ko": {
+    "title": "금융 재고 관리 시스템",
+    "status": "운영 중",
+    "year": "2025",
+    "role": "풀스택 개발자",
+    "organization": "Maxcon Consórcios",
+    "areas": [
+      "데이터 일관성",
+      "운영 관리"
+    ],
+    "summary": "낙찰된 신용장 재고를 관리하며 금액 합계와 최종 비용을 자동으로 계산해 수작업 관리를 대체했습니다.",
+    "alt": "금융 재고 관리 시스템 대시보드",
+    "context": "낙찰된 신용장을 관리하려면 금액과 비용을 한곳에서 통제할 필요가 있었습니다.",
+    "problem": "스프레드시트에서 금액을 합산하고 비용을 수작업으로 계산하면 실제 재고와 보고된 재고 사이에 차이가 생길 여지가 있습니다.",
+    "objective": "합계를 자동으로 계산해 재고 금액을 일관되고 쉽게 갱신할 수 있도록 하는 것.",
+    "analysis": null,
+    "solution": [
+      "금액 합계를 자동 계산하는 재고 관리.",
+      "회사 환경에 통합된 최종 비용 자동 계산."
+    ],
+    "stack": [
+      "PHP",
+      "SQL",
+      "WordPress"
+    ],
+    "decisions": null,
+    "result": [
+      "회사 웹사이트에 공개되어 사용 중."
+    ],
+    "learnings": null
+  }
+}

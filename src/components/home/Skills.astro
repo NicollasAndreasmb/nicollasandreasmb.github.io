@@ -4,13 +4,13 @@
  * ----------------------------------------------------------------------------
  * Seção 04 — Competências agrupadas por contexto de uso. O indicador de três
  * traços mostra onde a ferramenta foi usada (profissional, projetos, estudo),
- * nunca um percentual de domínio. Níveis em data/profile.ts; nomes e
- * rótulos no dicionário.
+ * nunca um percentual de domínio. Grupos, nomes e níveis em
+ * src/content/home; rótulos da legenda no dicionário.
  * ============================================================================ */
 
 import SectionHead from "@/components/SectionHead.astro";
 import { useTranslations, type Lang } from "@/i18n";
-import { skillGroups, skillName, type SkillLevel } from "@/data/profile";
+
 
 interface Props {
   lang: Lang;
@@ -18,7 +18,7 @@ interface Props {
 
 const dict = useTranslations(Astro.props.lang);
 const t = dict.skills;
-const legend = ([3, 2, 1] as SkillLevel[]).map((level) => ({ level, label: t.levels[level] }));
+const legend = ([3, 2, 1] as const).map((level) => ({ level, label: t.levels[level] }));
 ---
 
 <section class="section reveal" id="competencias" aria-labelledby="competencias-title">
@@ -42,14 +42,14 @@ const legend = ([3, 2, 1] as SkillLevel[]).map((level) => ({ level, label: t.lev
 
     <div class="skill-groups">
       {
-        skillGroups.map((group) => (
+        t.groups.map((group) => (
           <div class="skill-group">
-            <h3>{t.groups[group.id].title}</h3>
-            <p>{t.groups[group.id].description}</p>
+            <h3>{group.title}</h3>
+            <p>{group.description}</p>
             <ul class="skill-list">
-              {group.skills.map(([name, level]) => (
+              {group.skills.map(({ name, level }) => (
                 <li>
-                  <span>{skillName(name, dict)}</span>
+                  <span>{name}</span>
                   <span class="level" data-level={level} role="img" aria-label={t.levels[level]}>
                     <i />
                     <i />

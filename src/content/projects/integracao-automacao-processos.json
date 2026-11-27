@@ -1,0 +1,169 @@
+{
+  "pt": {
+    "order": 1,
+    "category": "professional",
+    "featured": true,
+    "confidential": true,
+    "links": [],
+    "pending": [
+      "Decisões técnicas (por que views, como as integrações foram desenhadas)",
+      "Resultado comprovado (ex.: volume de registros tratados, tempo economizado)",
+      "Aprendizados"
+    ],
+    "image": null,
+    "title": "Integração de Sistemas e Automação de Processos",
+    "status": "Em andamento",
+    "year": "2025 – atual",
+    "role": "Agente de Registro — Certificação Digital",
+    "organization": "RV Unitas Administradora e Corretora de Seguros",
+    "areas": [
+      "Dados",
+      "Integração",
+      "Processos"
+    ],
+    "summary": "Consultas, relatórios e integrações que conectam CRM, sistemas internos e PostgreSQL para acompanhar renovações de certificados digitais e tratar inconsistências nos registros.",
+    "alt": "",
+    "context": "O setor de Certificação Digital lida com emissões, validações documentais e renovações de certificados. As informações de clientes e pedidos circulam entre CRM, sistemas internos, aplicações web e banco de dados, e precisam estar coerentes entre si para que o acompanhamento das renovações funcione.",
+    "problem": "Com informações distribuídas em mais de um sistema, surgiam registros duplicados e classificações divergentes, o que dificultava saber com segurança quais certificados estavam próximos da renovação e em qual situação estavam.",
+    "objective": "Centralizar informações, automatizar etapas operacionais e melhorar a consistência dos dados usados no acompanhamento das renovações.",
+    "analysis": [
+      "Levantamento de como as informações circulam entre CRM, sistemas internos, site institucional e banco de dados.",
+      "Consultas SQL para cruzar registros, localizar duplicidades e identificar classificações inconsistentes.",
+      "Recortes das renovações por status e por tipo de certificado."
+    ],
+    "solution": [
+      "Integração entre CRM, sistemas internos e aplicações web, com APIs para a comunicação entre aplicações.",
+      "Consultas, views e relatórios em PostgreSQL para acompanhamento das renovações, classificadas por status e tipo.",
+      "Tratamento de registros duplicados e correção de inconsistências de classificação.",
+      "Captura e organização de leads a partir do site institucional.",
+      "Automação de etapas operacionais e dos fluxos de informação entre sistemas."
+    ],
+    "stack": [
+      "PostgreSQL",
+      "SQL",
+      "APIs REST",
+      "Integração com CRM",
+      "Automação de processos"
+    ],
+    "decisions": null,
+    "result": null,
+    "learnings": null
+  },
+  "en": {
+    "title": "Systems Integration and Process Automation",
+    "status": "Ongoing",
+    "year": "2025 – present",
+    "role": "Registration Agent — Digital Certification",
+    "organization": "RV Unitas Administradora e Corretora de Seguros",
+    "areas": [
+      "Data",
+      "Integration",
+      "Processes"
+    ],
+    "summary": "Queries, reports and integrations connecting the CRM, internal systems and PostgreSQL to track digital certificate renewals and fix inconsistencies in the records.",
+    "alt": "",
+    "context": "The Digital Certification department handles certificate issuance, document validation and renewals. Customer and order information flows between the CRM, internal systems, web applications and the database, and it has to stay consistent for renewal tracking to work.",
+    "problem": "With information spread across more than one system, duplicate records and conflicting classifications appeared, making it hard to know reliably which certificates were close to renewal and what state they were in.",
+    "objective": "Centralize information, automate operational steps and improve the consistency of the data used to track renewals.",
+    "analysis": [
+      "Mapping how information flows between the CRM, internal systems, the company website and the database.",
+      "SQL queries to cross-check records, find duplicates and identify inconsistent classifications.",
+      "Breakdowns of renewals by status and by certificate type."
+    ],
+    "solution": [
+      "Integration between the CRM, internal systems and web applications, with APIs for communication between applications.",
+      "Queries, views and reports in PostgreSQL to track renewals, classified by status and type.",
+      "Handling of duplicate records and correction of classification inconsistencies.",
+      "Capturing and organizing leads from the company website.",
+      "Automation of operational steps and of the information flows between systems."
+    ],
+    "stack": [
+      "PostgreSQL",
+      "SQL",
+      "REST APIs",
+      "CRM integration",
+      "Process automation"
+    ],
+    "decisions": null,
+    "result": null,
+    "learnings": null
+  },
+  "es": {
+    "title": "Integración de Sistemas y Automatización de Procesos",
+    "status": "En curso",
+    "year": "2025 – actualidad",
+    "role": "Agente de Registro — Certificación Digital",
+    "organization": "RV Unitas Administradora e Corretora de Seguros",
+    "areas": [
+      "Datos",
+      "Integración",
+      "Procesos"
+    ],
+    "summary": "Consultas, informes e integraciones que conectan el CRM, los sistemas internos y PostgreSQL para dar seguimiento a las renovaciones de certificados digitales y corregir inconsistencias en los registros.",
+    "alt": "",
+    "context": "El área de Certificación Digital gestiona emisiones, validaciones documentales y renovaciones de certificados. La información de clientes y pedidos circula entre el CRM, los sistemas internos, las aplicaciones web y la base de datos, y debe ser coherente para que el seguimiento de las renovaciones funcione.",
+    "problem": "Con la información distribuida en más de un sistema, aparecían registros duplicados y clasificaciones divergentes, lo que dificultaba saber con certeza qué certificados estaban próximos a renovarse y en qué estado se encontraban.",
+    "objective": "Centralizar la información, automatizar etapas operativas y mejorar la consistencia de los datos usados en el seguimiento de las renovaciones.",
+    "analysis": [
+      "Relevamiento de cómo circula la información entre el CRM, los sistemas internos, el sitio institucional y la base de datos.",
+      "Consultas SQL para cruzar registros, localizar duplicados e identificar clasificaciones inconsistentes.",
+      "Desgloses de las renovaciones por estado y por tipo de certificado."
+    ],
+    "solution": [
+      "Integración entre el CRM, los sistemas internos y las aplicaciones web, con APIs para la comunicación entre aplicaciones.",
+      "Consultas, vistas e informes en PostgreSQL para el seguimiento de las renovaciones, clasificadas por estado y tipo.",
+      "Tratamiento de registros duplicados y corrección de inconsistencias de clasificación.",
+      "Captura y organización de leads desde el sitio institucional.",
+      "Automatización de etapas operativas y de los flujos de información entre sistemas."
+    ],
+    "stack": [
+      "PostgreSQL",
+      "SQL",
+      "APIs REST",
+      "Integración con CRM",
+      "Automatización de procesos"
+    ],
+    "decisions": null,
+    "result": null,
+    "learnings": null
+  },
+  "ko": {
+    "title": "시스템 통합 및 업무 프로세스 자동화",
+    "status": "진행 중",
+    "year": "2025 – 현재",
+    "role": "등록 담당자 — 디지털 인증서 부서",
+    "organization": "RV Unitas Administradora e Corretora de Seguros",
+    "areas": [
+      "데이터",
+      "시스템 통합",
+      "프로세스"
+    ],
+    "summary": "CRM, 사내 시스템, PostgreSQL을 연결하는 쿼리·보고서·연동 작업으로 디지털 인증서 갱신 현황을 추적하고 레코드의 불일치를 바로잡습니다.",
+    "alt": "",
+    "context": "디지털 인증서 부서는 인증서 발급, 서류 검증, 갱신 업무를 담당합니다. 고객과 주문 정보가 CRM, 사내 시스템, 웹 애플리케이션, 데이터베이스 사이를 오가기 때문에, 갱신 현황을 제대로 추적하려면 이 정보들이 서로 일치해야 합니다.",
+    "problem": "정보가 여러 시스템에 흩어져 있다 보니 중복 레코드와 서로 다른 분류가 생겼고, 어떤 인증서가 갱신 시점에 가까운지, 현재 어떤 상태인지 확실하게 파악하기 어려웠습니다.",
+    "objective": "정보를 한곳에 모으고, 운영 단계를 자동화하며, 갱신 추적에 쓰이는 데이터의 일관성을 높이는 것.",
+    "analysis": [
+      "CRM, 사내 시스템, 회사 웹사이트, 데이터베이스 사이에서 정보가 어떻게 흐르는지 파악.",
+      "SQL 쿼리로 레코드를 교차 검증하고 중복과 일관되지 않은 분류를 식별.",
+      "상태별·인증서 유형별 갱신 현황 분류."
+    ],
+    "solution": [
+      "CRM, 사내 시스템, 웹 애플리케이션 간 통합 및 애플리케이션 간 통신을 위한 API 구성.",
+      "상태와 유형별로 분류된 갱신 추적용 PostgreSQL 쿼리, 뷰, 보고서.",
+      "중복 레코드 처리 및 분류 불일치 수정.",
+      "회사 웹사이트로 유입되는 리드 수집 및 정리.",
+      "운영 단계와 시스템 간 정보 흐름의 자동화."
+    ],
+    "stack": [
+      "PostgreSQL",
+      "SQL",
+      "REST API",
+      "CRM 연동",
+      "프로세스 자동화"
+    ],
+    "decisions": null,
+    "result": null,
+    "learnings": null
+  }
+}

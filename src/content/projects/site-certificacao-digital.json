@@ -1,0 +1,146 @@
+{
+  "pt": {
+    "order": 10,
+    "category": "professional",
+    "featured": false,
+    "confidential": false,
+    "links": [
+      {
+        "kind": "site",
+        "url": "https://vllnet.com.br/"
+      }
+    ],
+    "pending": [
+      "Problema identificado",
+      "Decisões técnicas",
+      "Aprendizados"
+    ],
+    "image": "/src/assets/projects/vll-certificacao.jpg",
+    "title": "Site de Certificação Digital",
+    "status": "Publicado",
+    "year": "2024",
+    "role": "Design e desenvolvimento front-end",
+    "organization": "VLL",
+    "areas": [
+      "Arquitetura de informação",
+      "Captação"
+    ],
+    "summary": "Site informativo de quatro páginas que explica a certificação digital e capta contatos de interessados por meio de formulário.",
+    "alt": "Página do site de certificação digital",
+    "context": "O cliente precisava explicar o que é certificação digital e captar contatos de potenciais interessados.",
+    "problem": null,
+    "objective": "Organizar a informação em poucas páginas claras e transformar visitas em contatos.",
+    "analysis": null,
+    "solution": [
+      "Layout desenhado no Figma.",
+      "Site informativo de quatro páginas com formulário de contato integrado."
+    ],
+    "stack": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "Figma"
+    ],
+    "decisions": null,
+    "result": [
+      "Site publicado."
+    ],
+    "learnings": null
+  },
+  "en": {
+    "title": "Digital Certification Website",
+    "status": "Published",
+    "year": "2024",
+    "role": "Design and front-end development",
+    "organization": "VLL",
+    "areas": [
+      "Information architecture",
+      "Lead capture"
+    ],
+    "summary": "A four-page informational website that explains digital certificates and captures leads through a contact form.",
+    "alt": "Digital certification website page",
+    "context": "The client needed to explain what a digital certificate is and capture contacts from potential customers.",
+    "problem": null,
+    "objective": "Organize the information into a few clear pages and turn visits into contacts.",
+    "analysis": null,
+    "solution": [
+      "Layout designed in Figma.",
+      "Four-page informational website with an integrated contact form."
+    ],
+    "stack": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "Figma"
+    ],
+    "decisions": null,
+    "result": [
+      "Website published."
+    ],
+    "learnings": null
+  },
+  "es": {
+    "title": "Sitio de Certificación Digital",
+    "status": "Publicado",
+    "year": "2024",
+    "role": "Diseño y desarrollo front-end",
+    "organization": "VLL",
+    "areas": [
+      "Arquitectura de información",
+      "Captación"
+    ],
+    "summary": "Sitio informativo de cuatro páginas que explica la certificación digital y capta contactos de interesados mediante un formulario.",
+    "alt": "Página del sitio de certificación digital",
+    "context": "El cliente necesitaba explicar qué es la certificación digital y captar contactos de posibles interesados.",
+    "problem": null,
+    "objective": "Organizar la información en pocas páginas claras y convertir visitas en contactos.",
+    "analysis": null,
+    "solution": [
+      "Diseño creado en Figma.",
+      "Sitio informativo de cuatro páginas con formulario de contacto integrado."
+    ],
+    "stack": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "Figma"
+    ],
+    "decisions": null,
+    "result": [
+      "Sitio publicado."
+    ],
+    "learnings": null
+  },
+  "ko": {
+    "title": "디지털 인증서 안내 웹사이트",
+    "status": "공개",
+    "year": "2024",
+    "role": "디자인 및 프런트엔드 개발",
+    "organization": "VLL",
+    "areas": [
+      "정보 구조",
+      "잠재 고객 확보"
+    ],
+    "summary": "디지털 인증서를 설명하고 문의 양식을 통해 관심 고객의 연락처를 받는 4페이지 안내 웹사이트입니다.",
+    "alt": "디지털 인증서 웹사이트 페이지",
+    "context": "고객사는 디지털 인증서가 무엇인지 설명하고 잠재 고객의 연락처를 받을 수 있는 사이트가 필요했습니다.",
+    "problem": null,
+    "objective": "정보를 몇 개의 명확한 페이지로 정리하고, 방문을 문의로 이어지게 하는 것.",
+    "analysis": null,
+    "solution": [
+      "Figma로 레이아웃 디자인.",
+      "문의 양식이 통합된 4페이지 안내 웹사이트."
+    ],
+    "stack": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "Figma"
+    ],
+    "decisions": null,
+    "result": [
+      "웹사이트 공개."
+    ],
+    "learnings": null
+  }
+}

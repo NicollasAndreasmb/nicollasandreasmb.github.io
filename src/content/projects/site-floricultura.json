@@ -1,0 +1,125 @@
+{
+  "pt": {
+    "order": 11,
+    "category": "professional",
+    "featured": false,
+    "confidential": false,
+    "links": [
+      {
+        "kind": "site",
+        "url": "https://bothanicafloricultura.com/"
+      }
+    ],
+    "pending": [
+      "Problema identificado",
+      "Aprendizados"
+    ],
+    "image": "/src/assets/projects/floricultura.jpg",
+    "title": "Site Institucional de Floricultura",
+    "status": "Publicado",
+    "year": "2024",
+    "role": "Desenvolvedor WordPress",
+    "organization": "Bothânica Floricultura",
+    "areas": [
+      "Presença digital"
+    ],
+    "summary": "Site de quatro páginas com informações institucionais e catálogo para uma floricultura local.",
+    "alt": "Página inicial do site da floricultura",
+    "context": "A floricultura precisava de presença online própria para apresentar a marca e os produtos.",
+    "problem": null,
+    "objective": "Entregar um site institucional simples de manter, com identidade alinhada à marca.",
+    "analysis": null,
+    "solution": [
+      "Site de quatro páginas em WordPress com informações institucionais e catálogo."
+    ],
+    "stack": [
+      "WordPress"
+    ],
+    "decisions": null,
+    "result": [
+      "Site publicado."
+    ],
+    "learnings": null
+  },
+  "en": {
+    "title": "Florist Company Website",
+    "status": "Published",
+    "year": "2024",
+    "role": "WordPress developer",
+    "organization": "Bothânica Floricultura",
+    "areas": [
+      "Online presence"
+    ],
+    "summary": "A four-page website with company information and a product catalog for a local florist.",
+    "alt": "Florist website home page",
+    "context": "The florist needed its own online presence to showcase the brand and products.",
+    "problem": null,
+    "objective": "Deliver a company website that is easy to maintain, with an identity aligned to the brand.",
+    "analysis": null,
+    "solution": [
+      "Four-page WordPress website with company information and a catalog."
+    ],
+    "stack": [
+      "WordPress"
+    ],
+    "decisions": null,
+    "result": [
+      "Website published."
+    ],
+    "learnings": null
+  },
+  "es": {
+    "title": "Sitio Institucional de Floristería",
+    "status": "Publicado",
+    "year": "2024",
+    "role": "Desarrollador WordPress",
+    "organization": "Bothânica Floricultura",
+    "areas": [
+      "Presencia digital"
+    ],
+    "summary": "Sitio de cuatro páginas con información institucional y catálogo para una floristería local.",
+    "alt": "Página de inicio del sitio de la floristería",
+    "context": "La floristería necesitaba presencia propia en internet para presentar la marca y los productos.",
+    "problem": null,
+    "objective": "Entregar un sitio institucional fácil de mantener, con una identidad alineada a la marca.",
+    "analysis": null,
+    "solution": [
+      "Sitio de cuatro páginas en WordPress con información institucional y catálogo."
+    ],
+    "stack": [
+      "WordPress"
+    ],
+    "decisions": null,
+    "result": [
+      "Sitio publicado."
+    ],
+    "learnings": null
+  },
+  "ko": {
+    "title": "꽃집 회사 웹사이트",
+    "status": "공개",
+    "year": "2024",
+    "role": "WordPress 개발자",
+    "organization": "Bothânica Floricultura",
+    "areas": [
+      "온라인 존재감"
+    ],
+    "summary": "지역 꽃집을 위한 회사 소개와 상품 카탈로그를 담은 4페이지 웹사이트입니다.",
+    "alt": "꽃집 웹사이트 첫 화면",
+    "context": "꽃집은 브랜드와 상품을 소개할 자체 웹사이트가 필요했습니다.",
+    "problem": null,
+    "objective": "브랜드에 맞는 디자인으로, 유지 관리가 쉬운 회사 웹사이트를 제공하는 것.",
+    "analysis": null,
+    "solution": [
+      "회사 소개와 카탈로그를 담은 4페이지 WordPress 웹사이트."
+    ],
+    "stack": [
+      "WordPress"
+    ],
+    "decisions": null,
+    "result": [
+      "웹사이트 공개."
+    ],
+    "learnings": null
+  }
+}

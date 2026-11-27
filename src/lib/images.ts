@@ -1,9 +1,10 @@
 /* ============================================================================
  * lib/images.ts
  * ----------------------------------------------------------------------------
- * Resolve o nome de imagem declarado em data/projects.ts para o arquivo em
- * src/assets/projects/, permitindo que o Astro otimize (WebP, dimensões,
- * lazy loading) e falhe o build se o arquivo não existir.
+ * Resolve a imagem de um projeto (campo "image" em src/content/projects,
+ * gravado pelo painel como /src/assets/projects/<arquivo>) para o arquivo
+ * importado, permitindo que o Astro otimize (AVIF/WebP, dimensões, lazy
+ * loading) e falhe o build se o arquivo não existir.
  * ============================================================================ */
 
 import type { ImageMetadata } from "astro";
@@ -12,9 +13,10 @@ const files = import.meta.glob<{ default: ImageMetadata }>("../assets/projects/*
   eager: true,
 });
 
-export function projectImage(name: string | null): ImageMetadata | null {
-  if (!name) return null;
-  const match = Object.entries(files).find(([path]) => path.endsWith(`/${name}`));
+export function projectImage(path: string | null): ImageMetadata | null {
+  if (!path) return null;
+  const name = path.split("/").pop();
+  const match = Object.entries(files).find(([file]) => file.endsWith(`/${name}`));
   if (!match) throw new Error(`Imagem de projeto não encontrada: src/assets/projects/${name}`);
   return match[1].default;
 }

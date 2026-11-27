@@ -1,0 +1,274 @@
+# ============================================================================
+# admin/config.yml
+# ----------------------------------------------------------------------------
+# Configuração do Sveltia CMS (painel em /admin). Cada alteração salva vira
+# um commit na main, e o Cloudflare Workers publica o site em seguida. Os
+# campos espelham os esquemas de src/lib/content/schema.ts: o que o painel
+# aceitar, o build também precisa aceitar. Ao mudar um, mude o outro.
+#
+# Idiomas: pt, en, es e ko são obrigatórios. Campos "i18n: true" têm texto
+# próprio em cada idioma; listas "i18n: duplicate" mantêm os mesmos itens em
+# todos os idiomas (datas, níveis e destaques iguais, só o texto traduzido);
+# campos "i18n: false" existem só em português.
+# ============================================================================
+
+backend:
+  name: github
+  repo: NicollasAndreasmb/nicollasandreasmb.github.io
+  branch: main
+  auth_methods: [token]
+
+site_url: https://nicollasdev.com.br
+display_url: https://nicollasdev.com.br
+
+media_folder: /src/assets/projects
+public_folder: /src/assets/projects
+
+slug:
+  encoding: ascii
+  clean_accents: true
+  sanitize_replacement: "-"
+
+i18n:
+  structure: single_file
+  locales: [pt, en, es, ko]
+  default_locale: pt
+
+collections:
+  - name: projects
+    label: Projetos
+    label_singular: Projeto
+    description: Estudos de caso. A ordem define a posição na listagem; "Destaque" coloca o projeto no carrossel da home.
+    folder: src/content/projects
+    format: json
+    extension: json
+    i18n: true
+    identifier_field: title
+    slug: "{{slug}}"
+    summary: "{{order}}. {{title}}"
+    sortable_fields: [order, title]
+    fields:
+      - { name: order, label: Ordem, widget: number, value_type: int, min: 1, i18n: false }
+      - name: category
+        label: Tipo
+        widget: select
+        i18n: false
+        options:
+          - { label: Profissional, value: professional }
+          - { label: Acadêmico, value: academic }
+          - { label: Pessoal, value: personal }
+          - { label: Experimental, value: experimental }
+      - { name: featured, label: Destaque na home, widget: boolean, required: false, i18n: false }
+      - { name: confidential, label: Confidencial (sem telas nem dados de clientes), widget: boolean, required: false, i18n: false }
+      - { name: image, label: Imagem de capa, widget: image, required: false, i18n: false }
+      - name: links
+        label: Links
+        widget: list
+        required: false
+        i18n: false
+        fields:
+          - name: kind
+            label: Tipo
+            widget: select
+            options:
+              - { label: Demonstração, value: demo }
+              - { label: Código, value: code }
+              - { label: Ferramenta, value: live }
+              - { label: Site, value: site }
+              - { label: Página, value: page }
+          - { name: url, label: URL, widget: string, pattern: ["^https://", "Use um endereço https://"] }
+      - { name: pending, label: Pendências (só para você; não aparece no site), widget: list, required: false, i18n: false }
+      - { name: title, label: Título, widget: string, i18n: true }
+      - { name: status, label: Situação, widget: string, i18n: true }
+      - { name: year, label: Período, widget: string, i18n: true }
+      - { name: role, label: Papel, widget: string, i18n: true }
+      - { name: organization, label: Organização, widget: string, required: false, i18n: true }
+      - { name: areas, label: Áreas, widget: list, i18n: true }
+      - { name: summary, label: Resumo, widget: text, i18n: true }
+      - { name: alt, label: Descrição da imagem (texto alternativo), widget: string, required: false, i18n: true }
+      - { name: context, label: Contexto, widget: text, required: false, i18n: true }
+      - { name: problem, label: Problema identificado, widget: text, required: false, i18n: true }
+      - { name: objective, label: Objetivo, widget: text, required: false, i18n: true }
+      - { name: analysis, label: Análise realizada, widget: list, required: false, i18n: true }
+      - { name: solution, label: Solução proposta, widget: list, required: false, i18n: true }
+      - { name: stack, label: Tecnologias utilizadas, widget: list, i18n: true }
+      - { name: decisions, label: Decisões técnicas, widget: list, required: false, i18n: true }
+      - { name: result, label: Resultado comprovado (só o que pode ser verificado), widget: list, required: false, i18n: true }
+      - { name: learnings, label: Aprendizados, widget: list, required: false, i18n: true }
+
+  - name: pages
+    label: Página inicial
+    i18n: true
+    files:
+      - name: home
+        label: Conteúdo da home
+        file: src/content/home.json
+        format: json
+        i18n: true
+        fields:
+          - name: hero
+            label: Apresentação
+            widget: object
+            i18n: true
+            fields:
+              - { name: availability, label: Disponibilidade (aparece com "Aberto a oportunidades" ligado), widget: string, i18n: true }
+              - { name: location, label: Local e modalidade, widget: string, i18n: true }
+              - { name: roles, label: Posicionamento, widget: list, min: 1, i18n: true }
+              - { name: statement, label: Frase-conceito (2 linhas), widget: list, min: 2, max: 2, i18n: true }
+              - { name: lead, label: Resumo, widget: text, i18n: true }
+              - { name: focus, label: Áreas de foco, widget: list, i18n: true }
+              - { name: status, label: Legenda do retrato, widget: string, i18n: true }
+              - name: facts
+                label: Ficha resumida
+                widget: list
+                i18n: duplicate
+                fields:
+                  - { name: label, label: Rótulo, widget: string, i18n: true }
+                  - { name: value, label: Valor, widget: string, i18n: true }
+                  - { name: detail, label: Detalhe, widget: string, required: false, i18n: true }
+          - name: profile
+            label: Como penso e atuo
+            widget: object
+            i18n: true
+            fields:
+              - { name: intro, label: Introdução, widget: text, i18n: true }
+              - name: pillars
+                label: Movimentos
+                widget: list
+                i18n: duplicate
+                fields:
+                  - { name: title, label: Título, widget: string, i18n: true }
+                  - { name: lead, label: Frase, widget: string, i18n: true }
+                  - { name: detail, label: Detalhe, widget: text, i18n: true }
+              - { name: insightTitle, label: Destaque — título, widget: string, i18n: true }
+              - { name: insightText, label: Destaque — texto, widget: text, i18n: true }
+          - name: areas
+            label: Áreas de atuação
+            widget: object
+            i18n: true
+            fields:
+              - { name: intro, label: Introdução, widget: text, i18n: true }
+              - name: items
+                label: Áreas
+                widget: list
+                i18n: duplicate
+                fields:
+                  - { name: title, label: Título, widget: string, i18n: true }
+                  - { name: badge, label: Selo, widget: string, i18n: true }
+                  - { name: emphasis, label: Selo em destaque (prática consolidada), widget: boolean, required: false }
+                  - { name: description, label: Descrição, widget: text, i18n: true }
+                  - { name: items, label: Itens, widget: list, i18n: true }
+          - name: experience
+            label: Experiência
+            widget: object
+            i18n: true
+            fields:
+              - name: jobs
+                label: Experiências
+                widget: list
+                i18n: duplicate
+                fields:
+                  - { name: title, label: Cargo, widget: string, i18n: true }
+                  - { name: organization, label: Organização, widget: string, i18n: true }
+                  - { name: period, label: Período (como aparece no site), widget: string, i18n: true }
+                  - { name: start, label: Início (AAAA ou AAAA-MM), widget: string, pattern: ["^\\d{4}(-\\d{2})?$", "Use AAAA ou AAAA-MM"] }
+                  - { name: place, label: Local, widget: string, i18n: true }
+                  - { name: description, label: Descrição, widget: text, i18n: true }
+                  - name: columns
+                    label: Colunas de atividades
+                    widget: list
+                    required: false
+                    fields:
+                      - { name: title, label: Título, widget: string, i18n: true }
+                      - { name: items, label: Itens, widget: list, i18n: true }
+                  - { name: tags, label: Tecnologias, widget: list, required: false, i18n: true }
+          - name: skills
+            label: Competências
+            widget: object
+            i18n: true
+            fields:
+              - { name: intro, label: Introdução, widget: text, i18n: true }
+              - name: groups
+                label: Grupos
+                widget: list
+                i18n: duplicate
+                fields:
+                  - { name: title, label: Título, widget: string, i18n: true }
+                  - { name: description, label: Descrição, widget: string, i18n: true }
+                  - name: skills
+                    label: Competências
+                    widget: list
+                    fields:
+                      - { name: name, label: Nome, widget: string, i18n: true }
+                      - name: level
+                        label: Onde foi usada
+                        widget: select
+                        options:
+                          - { label: Uso profissional, value: 3 }
+                          - { label: Projetos próprios ou acadêmicos, value: 2 }
+                          - { label: Em estudo, value: 1 }
+          - name: about
+            label: Sobre
+            widget: object
+            i18n: true
+            fields:
+              - { name: intro, label: Abertura (em negrito), widget: text, i18n: true }
+              - { name: paragraphs, label: Parágrafos, widget: list, field: { name: paragraph, label: Parágrafo, widget: text }, min: 1, i18n: true }
+              - { name: interests, label: Interesses atuais, widget: list, i18n: true }
+          - name: education
+            label: Formação e conquistas
+            widget: object
+            i18n: true
+            fields:
+              - name: items
+                label: Itens
+                widget: list
+                i18n: duplicate
+                fields:
+                  - { name: period, label: Período, widget: string, i18n: true }
+                  - { name: title, label: Título, widget: string, i18n: true }
+                  - { name: detail, label: Detalhe, widget: string, i18n: true }
+                  - { name: tag, label: Selo, widget: string, i18n: true }
+                  - { name: highlight, label: Destaque, widget: boolean, required: false }
+
+  - name: settings
+    label: Configurações
+    files:
+      - name: settings
+        label: Contato e disponibilidade
+        file: src/content/settings.json
+        format: json
+        fields:
+          - { name: openToWork, label: Aberto a oportunidades, widget: boolean, required: false }
+          - { name: jobTitle, label: Cargo atual (dados estruturados), widget: string }
+          - { name: employer, label: Empresa atual, widget: string }
+          - { name: email, label: E-mail, widget: string, pattern: ["^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$", "E-mail inválido"] }
+          - name: whatsapp
+            label: WhatsApp
+            widget: object
+            fields:
+              - { name: label, label: Número exibido, widget: string }
+              - { name: url, label: Link (https://wa.me/...), widget: string, pattern: ["^https://", "Use um endereço https://"] }
+          - name: profiles
+            label: Perfis
+            widget: list
+            hint: Os perfis com id linkedin e github são obrigatórios (aparecem no contato).
+            fields:
+              - { name: id, label: Identificador, widget: string }
+              - { name: label, label: Nome, widget: string }
+              - { name: url, label: URL, widget: string, pattern: ["^https://", "Use um endereço https://"] }
+              - { name: detail, label: Usuário exibido, widget: string }
+      - name: testimonials
+        label: Depoimentos
+        file: src/content/testimonials.json
+        format: json
+        fields:
+          - name: items
+            label: Depoimentos
+            widget: list
+            hint: Só aparecem no site com "Aprovado" ligado. Use o texto real enviado pelo cliente, no idioma em que foi escrito.
+            fields:
+              - { name: author, label: Cliente, widget: string }
+              - { name: role, label: Descrição, widget: string, required: false }
+              - { name: quote, label: Depoimento, widget: text, required: false }
+              - { name: approved, label: Aprovado pelo cliente, widget: boolean, required: false }

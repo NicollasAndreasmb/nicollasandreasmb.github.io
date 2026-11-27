@@ -1,0 +1,159 @@
+{
+  "pt": {
+    "order": 4,
+    "category": "personal",
+    "featured": false,
+    "confidential": false,
+    "links": [],
+    "pending": [
+      "Problema identificado (qual dor operacional originou o projeto)",
+      "Análise realizada",
+      "Resultado e estágio atual",
+      "Aprendizados",
+      "Link do repositório (se for público) e imagem de capa"
+    ],
+    "image": null,
+    "title": "CotaCore",
+    "status": "Em desenvolvimento",
+    "year": "2026",
+    "role": "Autor — arquitetura e desenvolvimento backend",
+    "organization": null,
+    "areas": [
+      "Sistemas",
+      "Modelagem de dados",
+      "Regras de negócio"
+    ],
+    "summary": "Plataforma para gestão operacional de cotas de consórcio: centraliza informações, organiza o estoque de cotas e apoia corretores na análise e combinação de oportunidades.",
+    "alt": "",
+    "context": "No segmento de consórcios, corretores trabalham com estoques de cotas que precisam ser organizados, analisados e combinados para atender ao valor de crédito que cada cliente procura.",
+    "problem": null,
+    "objective": "Centralizar as informações operacionais das cotas e estruturar as regras de gestão e combinação em uma aplicação preparada para evoluir.",
+    "analysis": null,
+    "solution": [
+      "Aplicação em arquitetura Modular Monolith, com regras de negócio organizadas por módulo.",
+      "APIs REST para comunicação entre módulos e serviços.",
+      "Modelagem de dados para gestão de cotas e informações operacionais.",
+      "Integração planejada com ferramentas de processamento e análise de dados em Python."
+    ],
+    "stack": [
+      "C#",
+      "ASP.NET Core",
+      "PostgreSQL",
+      "APIs REST"
+    ],
+    "decisions": [
+      "Modular Monolith em vez de microsserviços: separação de responsabilidades sem o custo operacional de vários serviços.",
+      "Arquitetura concebida para uma futura evolução como plataforma SaaS multi-tenant."
+    ],
+    "result": null,
+    "learnings": null
+  },
+  "en": {
+    "title": "CotaCore",
+    "status": "In development",
+    "year": "2026",
+    "role": "Author — architecture and backend development",
+    "organization": null,
+    "areas": [
+      "Systems",
+      "Data modeling",
+      "Business rules"
+    ],
+    "summary": "Platform for the operational management of consórcio (pooled credit) quotas: centralizes information, organizes quota inventory and helps brokers analyze and combine opportunities.",
+    "alt": "",
+    "context": "In the consórcio market, brokers work with quota inventories that need to be organized, analyzed and combined to match the credit amount each client is looking for.",
+    "problem": null,
+    "objective": "Centralize operational quota information and structure the management and combination rules in an application built to evolve.",
+    "analysis": null,
+    "solution": [
+      "Application with a Modular Monolith architecture, with business rules organized by module.",
+      "REST APIs for communication between modules and services.",
+      "Data modeling for quota management and operational information.",
+      "Planned integration with Python data processing and analysis tools."
+    ],
+    "stack": [
+      "C#",
+      "ASP.NET Core",
+      "PostgreSQL",
+      "REST APIs"
+    ],
+    "decisions": [
+      "Modular Monolith instead of microservices: separation of concerns without the operational cost of many services.",
+      "Architecture designed for a future evolution into a multi-tenant SaaS platform."
+    ],
+    "result": null,
+    "learnings": null
+  },
+  "es": {
+    "title": "CotaCore",
+    "status": "En desarrollo",
+    "year": "2026",
+    "role": "Autor — arquitectura y desarrollo backend",
+    "organization": null,
+    "areas": [
+      "Sistemas",
+      "Modelado de datos",
+      "Reglas de negocio"
+    ],
+    "summary": "Plataforma para la gestión operativa de cuotas de consorcio: centraliza la información, organiza el inventario de cuotas y ayuda a los corredores a analizar y combinar oportunidades.",
+    "alt": "",
+    "context": "En el mercado de consorcios, los corredores trabajan con inventarios de cuotas que deben organizarse, analizarse y combinarse para alcanzar el monto de crédito que busca cada cliente.",
+    "problem": null,
+    "objective": "Centralizar la información operativa de las cuotas y estructurar las reglas de gestión y combinación en una aplicación preparada para evolucionar.",
+    "analysis": null,
+    "solution": [
+      "Aplicación con arquitectura Modular Monolith, con las reglas de negocio organizadas por módulo.",
+      "APIs REST para la comunicación entre módulos y servicios.",
+      "Modelado de datos para la gestión de cuotas e información operativa.",
+      "Integración prevista con herramientas de procesamiento y análisis de datos en Python."
+    ],
+    "stack": [
+      "C#",
+      "ASP.NET Core",
+      "PostgreSQL",
+      "APIs REST"
+    ],
+    "decisions": [
+      "Modular Monolith en lugar de microservicios: separación de responsabilidades sin el costo operativo de varios servicios.",
+      "Arquitectura pensada para una futura evolución hacia una plataforma SaaS multi-tenant."
+    ],
+    "result": null,
+    "learnings": null
+  },
+  "ko": {
+    "title": "CotaCore",
+    "status": "개발 중",
+    "year": "2026",
+    "role": "제작자 — 아키텍처 및 백엔드 개발",
+    "organization": null,
+    "areas": [
+      "시스템",
+      "데이터 모델링",
+      "비즈니스 규칙"
+    ],
+    "summary": "브라질식 공동구매 금융(consórcio) 지분을 운영·관리하는 플랫폼입니다. 정보를 한곳에 모으고, 지분 재고를 정리하며, 중개인이 기회를 분석하고 조합하도록 돕습니다.",
+    "alt": "",
+    "context": "consórcio 시장의 중개인은 고객마다 원하는 신용 금액에 맞춰 지분 재고를 정리하고, 분석하고, 조합해야 합니다.",
+    "problem": null,
+    "objective": "지분의 운영 정보를 한곳에 모으고, 관리와 조합 규칙을 확장 가능한 애플리케이션 구조로 설계하는 것.",
+    "analysis": null,
+    "solution": [
+      "모듈별로 비즈니스 규칙을 구성한 모듈러 모놀리스(Modular Monolith) 아키텍처.",
+      "모듈과 서비스 간 통신을 위한 REST API.",
+      "지분 관리와 운영 정보를 위한 데이터 모델링.",
+      "Python 데이터 처리·분석 도구와의 연동 계획."
+    ],
+    "stack": [
+      "C#",
+      "ASP.NET Core",
+      "PostgreSQL",
+      "REST API"
+    ],
+    "decisions": [
+      "마이크로서비스 대신 모듈러 모놀리스: 여러 서비스를 운영하는 비용 없이 책임을 분리.",
+      "향후 멀티 테넌트 SaaS 플랫폼으로 발전할 수 있도록 설계."
+    ],
+    "result": null,
+    "learnings": null
+  }
+}

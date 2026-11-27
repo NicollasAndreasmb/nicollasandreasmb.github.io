@@ -1,0 +1,161 @@
+{
+  "pt": {
+    "order": 6,
+    "category": "academic",
+    "featured": true,
+    "confidential": false,
+    "links": [],
+    "pending": [
+      "Decisões técnicas",
+      "Aprendizados",
+      "Problema validado com o restaurante (confirmar descrição)"
+    ],
+    "image": "/src/assets/projects/kiosk.jpg",
+    "title": "Kiosk by F.I.R.M.A.",
+    "status": "Apresentado",
+    "year": "2026",
+    "role": "Desenvolvedor — equipe F.I.R.M.A.",
+    "organization": "Centro Universitário Barão de Mauá · Fábrica de Software III",
+    "areas": [
+      "Requisitos",
+      "Sistemas",
+      "Experiência de uso"
+    ],
+    "summary": "Sistema de atendimento e gestão para restaurantes, com módulos separados de atendimento e administração, criado a partir de uma necessidade observada no Riomar Oriental.",
+    "alt": "Capa do projeto Kiosk by F.I.R.M.A.",
+    "context": "Projeto da disciplina Fábrica de Software III, construído a partir de uma necessidade real observada no restaurante Riomar Oriental: modernizar o atendimento e a gestão.",
+    "problem": "O processo de pedidos precisava ser digitalizado para dar mais controle à operação e reduzir erros no atendimento.",
+    "objective": "Digitalizar o processo de pedidos e dar mais controle à operação, mantendo o uso simples para a equipe do restaurante.",
+    "analysis": [
+      "Levantamento de requisitos com base na operação real do restaurante.",
+      "Separação entre quem faz o pedido e quem administra o cardápio e a operação."
+    ],
+    "solution": [
+      "Módulo de atendimento para o cliente e módulo administrativo para a equipe.",
+      "Banco de dados PostgreSQL via Supabase para pedidos, cardápio e operação."
+    ],
+    "stack": [
+      "Next.js",
+      "TypeScript",
+      "Supabase",
+      "PostgreSQL",
+      "Tailwind CSS"
+    ],
+    "decisions": null,
+    "result": [
+      "Projeto apresentado a professores, colegas e visitantes do curso."
+    ],
+    "learnings": null
+  },
+  "en": {
+    "title": "Kiosk by F.I.R.M.A.",
+    "status": "Presented",
+    "year": "2026",
+    "role": "Developer — F.I.R.M.A. team",
+    "organization": "Centro Universitário Barão de Mauá · Software Factory III",
+    "areas": [
+      "Requirements",
+      "Systems",
+      "User experience"
+    ],
+    "summary": "Ordering and management system for restaurants, with separate customer and admin modules, created from a need observed at Riomar Oriental.",
+    "alt": "Kiosk by F.I.R.M.A. project cover",
+    "context": "Project for the Software Factory III course, built from a real need observed at the Riomar Oriental restaurant: modernizing ordering and management.",
+    "problem": "The ordering process needed to be digitized to give the operation more control and reduce service errors.",
+    "objective": "Digitize the ordering process and give the operation more control, while keeping it simple for the restaurant staff.",
+    "analysis": [
+      "Requirements gathering based on the restaurant's actual operation.",
+      "Separation between who places the order and who manages the menu and the operation."
+    ],
+    "solution": [
+      "Ordering module for customers and an admin module for staff.",
+      "PostgreSQL database via Supabase for orders, menu and operations."
+    ],
+    "stack": [
+      "Next.js",
+      "TypeScript",
+      "Supabase",
+      "PostgreSQL",
+      "Tailwind CSS"
+    ],
+    "decisions": null,
+    "result": [
+      "Project presented to professors, classmates and visitors."
+    ],
+    "learnings": null
+  },
+  "es": {
+    "title": "Kiosk by F.I.R.M.A.",
+    "status": "Presentado",
+    "year": "2026",
+    "role": "Desarrollador — equipo F.I.R.M.A.",
+    "organization": "Centro Universitário Barão de Mauá · Fábrica de Software III",
+    "areas": [
+      "Requisitos",
+      "Sistemas",
+      "Experiencia de uso"
+    ],
+    "summary": "Sistema de atención y gestión para restaurantes, con módulos separados de atención y administración, creado a partir de una necesidad observada en Riomar Oriental.",
+    "alt": "Portada del proyecto Kiosk by F.I.R.M.A.",
+    "context": "Proyecto de la asignatura Fábrica de Software III, construido a partir de una necesidad real observada en el restaurante Riomar Oriental: modernizar la atención y la gestión.",
+    "problem": "El proceso de pedidos debía digitalizarse para dar más control a la operación y reducir errores en la atención.",
+    "objective": "Digitalizar el proceso de pedidos y dar más control a la operación, manteniendo un uso sencillo para el equipo del restaurante.",
+    "analysis": [
+      "Levantamiento de requisitos basado en la operación real del restaurante.",
+      "Separación entre quien hace el pedido y quien administra el menú y la operación."
+    ],
+    "solution": [
+      "Módulo de atención para el cliente y módulo administrativo para el equipo.",
+      "Base de datos PostgreSQL mediante Supabase para pedidos, menú y operación."
+    ],
+    "stack": [
+      "Next.js",
+      "TypeScript",
+      "Supabase",
+      "PostgreSQL",
+      "Tailwind CSS"
+    ],
+    "decisions": null,
+    "result": [
+      "Proyecto presentado a profesores, compañeros y visitantes."
+    ],
+    "learnings": null
+  },
+  "ko": {
+    "title": "Kiosk by F.I.R.M.A.",
+    "status": "발표 완료",
+    "year": "2026",
+    "role": "개발자 — F.I.R.M.A. 팀",
+    "organization": "Centro Universitário Barão de Mauá · 소프트웨어 팩토리 III",
+    "areas": [
+      "요구사항",
+      "시스템",
+      "사용자 경험"
+    ],
+    "summary": "레스토랑을 위한 주문 및 관리 시스템으로, 고객용 주문 모듈과 관리자 모듈을 분리했습니다. Riomar Oriental에서 확인한 실제 필요에서 출발했습니다.",
+    "alt": "Kiosk by F.I.R.M.A. 프로젝트 표지",
+    "context": "소프트웨어 팩토리 III 과목 프로젝트로, Riomar Oriental 레스토랑에서 확인한 실제 필요, 즉 주문과 관리 방식의 현대화를 바탕으로 만들었습니다.",
+    "problem": "운영을 더 체계적으로 관리하고 주문 응대 중 실수를 줄이려면 주문 절차를 디지털화해야 했습니다.",
+    "objective": "레스토랑 직원이 쉽게 쓸 수 있도록 유지하면서, 주문 절차를 디지털화하고 운영 통제를 강화하는 것.",
+    "analysis": [
+      "레스토랑의 실제 운영을 바탕으로 요구사항 수집.",
+      "주문하는 사람과 메뉴·운영을 관리하는 사람의 역할 분리."
+    ],
+    "solution": [
+      "고객용 주문 모듈과 직원용 관리 모듈.",
+      "주문, 메뉴, 운영 데이터를 위한 Supabase 기반 PostgreSQL 데이터베이스."
+    ],
+    "stack": [
+      "Next.js",
+      "TypeScript",
+      "Supabase",
+      "PostgreSQL",
+      "Tailwind CSS"
+    ],
+    "decisions": null,
+    "result": [
+      "교수진, 동료 학생, 방문객 앞에서 프로젝트 발표."
+    ],
+    "learnings": null
+  }
+}

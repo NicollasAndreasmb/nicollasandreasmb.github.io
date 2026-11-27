@@ -9,7 +9,7 @@
  *   2. âncoras (#secao e /#secao) existem na página de destino;
  *   3. não há <script> inline executável nem atributo style (exigência da
  *      CSP em public/_headers);
- *   4. cada projeto de src/content/projects/base.ts tem página em cada idioma
+ *   4. cada projeto de src/content/projects/*.json tem página em cada idioma
  *      (pt, en, es, ko) e todas estão no sitemap;
  *   5. cada página tem <title>, meta description e o atributo lang correto;
  *      páginas indexáveis têm um único canonical absoluto e declaram hreflang
@@ -111,12 +111,15 @@ for (const file of pages) {
   }
 }
 
-const source = readFileSync(join(root, "src/content/projects/base.ts"), "utf8");
-const slugs = [...source.matchAll(/^\s{4}slug: "([^"]+)"/gm)].map((m) => m[1]);
+const projectsDir = join(root, "src/content/projects");
+const projects = readdirSync(projectsDir)
+  .filter((name) => name.endsWith(".json"))
+  .map((name) => ({ slug: name.replace(/\.json$/, ""), ...JSON.parse(readFileSync(join(projectsDir, name), "utf8")) }))
+  .sort((a, b) => a.pt.order - b.pt.order);
+const slugs = projects.map((project) => project.slug);
 const sitemap = existsSync(join(dist, "sitemap-0.xml")) ? readFileSync(join(dist, "sitemap-0.xml"), "utf8") : "";
 const sections = { pt: "projetos", en: "en/projects", es: "es/proyectos", ko: "ko/projects" };
 const htmlLang = { pt: "pt-BR", en: "en", es: "es", ko: "ko" };
-if (new Set(slugs).size !== slugs.length) errors.push("base.ts: slugs duplicados");
 for (const [lang, section] of Object.entries(sections)) {
   for (const slug of slugs) {
     const file = join(dist, section, `${slug}.html`);
@@ -133,7 +136,7 @@ const hreflangs = new Map();
 for (const file of pages) {
   const name = relative(dist, file);
   const html = readFileSync(file, "utf8");
-  if (/name="robots" content="noindex"/.test(html)) continue;
+  if (/name="robots" content="noindex/.test(html)) continue;
   const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
   const alts = Object.fromEntries([...html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"/g)].map((m) => [m[1], m[2]]));
   for (const code of [...Object.values(htmlLang), "x-default"]) {
@@ -176,9 +179,7 @@ for (const canonical of hreflangs.keys()) {
   if (!sitemapSet.has(canonical)) errors.push(`sitemap: página indexável ${canonical} ausente`);
 }
 
-const pending = [...source.matchAll(/slug: "([^"]+)",[\s\S]*?pending: \[([\s\S]*?)\]/g)]
-  .map(([, title, list]) => [title, [...list.matchAll(/"([^"]+)"/g)].map((m) => m[1])])
-  .filter(([, list]) => list.length);
+const pending = projects.map((project) => [project.slug, project.pt.pending ?? []]).filter(([, list]) => list.length);
 if (pending.length) {
   console.log("Conteúdo a complementar (aviso):");
   for (const [title, list] of pending) console.log(`  · ${title}: ${list.join("; ")}`);

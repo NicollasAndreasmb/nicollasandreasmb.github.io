@@ -1,0 +1,117 @@
+{
+  "pt": {
+    "order": 12,
+    "category": "experimental",
+    "featured": false,
+    "confidential": false,
+    "links": [],
+    "pending": [
+      "Origem do projeto (confirmar se foi o Hackathon Tecnologia na Educação 2024)",
+      "Resultado",
+      "Aprendizados"
+    ],
+    "image": "/src/assets/projects/projeto-educacional.jpg",
+    "title": "Aplicativo Educacional Infantil",
+    "status": "Protótipo",
+    "year": "2024",
+    "role": "UX/UI",
+    "organization": null,
+    "areas": [
+      "Experiência de uso",
+      "Prototipação"
+    ],
+    "summary": "Protótipo navegável no Figma de um aplicativo que cobre as matérias gerais do ensino fundamental, pensado para o público infantil.",
+    "alt": "Telas do protótipo do aplicativo educacional",
+    "context": "Conceito para tornar o estudo das matérias do ensino fundamental mais atrativo para crianças.",
+    "problem": null,
+    "objective": "Criar uma interface intuitiva e lúdica, adequada a quem ainda está aprendendo a ler e navegar.",
+    "analysis": null,
+    "solution": [
+      "Protótipo navegável no Figma cobrindo as matérias gerais, com foco em usabilidade infantil."
+    ],
+    "stack": [
+      "Figma"
+    ],
+    "decisions": null,
+    "result": null,
+    "learnings": null
+  },
+  "en": {
+    "title": "Educational App for Children",
+    "status": "Prototype",
+    "year": "2024",
+    "role": "UX/UI",
+    "organization": null,
+    "areas": [
+      "User experience",
+      "Prototyping"
+    ],
+    "summary": "A clickable Figma prototype of an app covering the core elementary school subjects, designed for children.",
+    "alt": "Screens of the educational app prototype",
+    "context": "A concept to make studying elementary school subjects more engaging for children.",
+    "problem": null,
+    "objective": "Create an intuitive, playful interface suited to users who are still learning to read and navigate.",
+    "analysis": null,
+    "solution": [
+      "Clickable Figma prototype covering the core subjects, focused on usability for children."
+    ],
+    "stack": [
+      "Figma"
+    ],
+    "decisions": null,
+    "result": null,
+    "learnings": null
+  },
+  "es": {
+    "title": "Aplicación Educativa Infantil",
+    "status": "Prototipo",
+    "year": "2024",
+    "role": "UX/UI",
+    "organization": null,
+    "areas": [
+      "Experiencia de uso",
+      "Prototipado"
+    ],
+    "summary": "Prototipo navegable en Figma de una aplicación que cubre las materias generales de la educación primaria, pensada para niños.",
+    "alt": "Pantallas del prototipo de la aplicación educativa",
+    "context": "Concepto para hacer más atractivo el estudio de las materias de primaria para los niños.",
+    "problem": null,
+    "objective": "Crear una interfaz intuitiva y lúdica, adecuada para quienes todavía están aprendiendo a leer y navegar.",
+    "analysis": null,
+    "solution": [
+      "Prototipo navegable en Figma con las materias generales, enfocado en la usabilidad infantil."
+    ],
+    "stack": [
+      "Figma"
+    ],
+    "decisions": null,
+    "result": null,
+    "learnings": null
+  },
+  "ko": {
+    "title": "어린이 교육용 앱",
+    "status": "프로토타입",
+    "year": "2024",
+    "role": "UX/UI",
+    "organization": null,
+    "areas": [
+      "사용자 경험",
+      "프로토타이핑"
+    ],
+    "summary": "초등학교 주요 과목을 다루는 어린이용 앱을 Figma로 만든 클릭 가능한 프로토타입입니다.",
+    "alt": "교육용 앱 프로토타입 화면",
+    "context": "어린이들이 초등학교 과목을 더 즐겁게 공부할 수 있도록 하기 위한 콘셉트입니다.",
+    "problem": null,
+    "objective": "아직 글 읽기와 화면 탐색을 배우는 아이들에게 맞는 직관적이고 재미있는 인터페이스를 만드는 것.",
+    "analysis": null,
+    "solution": [
+      "어린이 사용성에 초점을 맞춰 주요 과목을 다룬 Figma 클릭형 프로토타입."
+    ],
+    "stack": [
+      "Figma"
+    ],
+    "decisions": null,
+    "result": null,
+    "learnings": null
+  }
+}

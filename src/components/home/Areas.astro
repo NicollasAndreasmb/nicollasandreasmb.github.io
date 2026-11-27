@@ -3,12 +3,11 @@
  * components/home/Areas.astro
  * ----------------------------------------------------------------------------
  * Seção 02 — Áreas de atuação. O selo de cada área diz se ela é prática
- * consolidada ou interesse em desenvolvimento (data/profile.ts → areaMeta).
+ * consolidada ou interesse em desenvolvimento (campo emphasis em src/content/home).
  * ============================================================================ */
 
 import SectionHead from "@/components/SectionHead.astro";
 import { useTranslations, type Lang } from "@/i18n";
-import { areaMeta } from "@/data/profile";
 
 interface Props {
   lang: Lang;
@@ -27,10 +26,10 @@ const t = useTranslations(Astro.props.lang).areas;
           <article class="area">
             <div class="area-head">
               <div>
-                <span class="area-letter">{areaMeta[i]?.letter}</span>
+                <span class="area-letter">{String.fromCharCode(65 + i)}</span>
                 <h3>{area.title}</h3>
               </div>
-              <span class:list={["tag", { "tag-accent": areaMeta[i]?.emphasis }]}>{area.badge}</span>
+              <span class:list={["tag", { "tag-accent": area.emphasis }]}>{area.badge}</span>
             </div>
             <p class="area-desc">{area.description}</p>
             <ul class="checklist">

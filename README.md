@@ -19,6 +19,7 @@ dados**. Publicado em [nicollasdev.com.br](https://nicollasdev.com.br).
 - **FormSubmit** (contato), **Plausible** (analytics)
 - **Cloudflare Workers** (hospedagem estática; cabeçalhos de segurança e cache em `public/_headers`)
 - **GitHub Actions**: checagem de tipos, build e validação a cada push e PR
+- **Sveltia CMS** em `/admin`: painel para editar o conteúdo, salvo como commit no GitHub
 
 ## Estrutura
 
@@ -27,21 +28,20 @@ dados**. Publicado em [nicollasdev.com.br](https://nicollasdev.com.br).
 ├── astro.config.mjs          Site, formato das URLs, prefetch, sitemap, sem inline de scripts (CSP)
 ├── tsconfig.json             TypeScript strict + alias @/ → src/
 ├── public/                   _headers (CSP/cache), robots.txt, manifest, og-image por idioma, currículo
+│   └── admin/                Painel (Sveltia CMS): index.html e config.yml
 ├── scripts/validate.mjs      Valida dist/: links, âncoras, CSP, páginas × idiomas, hreflang, sitemap
 └── src/
     ├── i18n/
     │   ├── config.ts         Idiomas, rotas localizadas (/projetos, /en/projects, /es/proyectos, /ko/projects)
     │   ├── index.ts          useTranslations(lang), format()
-    │   └── locales/          pt.ts (referência e tipo Dictionary), en.ts, es.ts, ko.ts
-    ├── content/projects/
-    │   ├── base.ts           Parte fixa: slug, tipo, imagem, links, pendências
-    │   ├── pt.ts en.ts es.ts ko.ts   Texto de cada estudo de caso por idioma
-    │   ├── types.ts          Project, ProjectText, blocos do estudo de caso
-    │   └── index.ts          getProjects(lang), getFeaturedProjects(lang)
-    ├── data/
-    │   ├── site.ts           Identidade, contatos, perfis
-    │   ├── profile.ts        Estrutura da home independente de idioma (níveis, datas…)
-    │   └── testimonials.ts   Depoimentos (só os aprovados aparecem)
+    │   └── locales/          Textos de interface: pt.ts (referência), en.ts, es.ts, ko.ts
+    ├── content/              Conteúdo editável no painel (JSON, 4 idiomas por arquivo)
+    │   ├── projects/<slug>.json   Um estudo de caso por arquivo
+    │   ├── home.json         Apresentação, perfil, áreas, experiência, competências, sobre, formação
+    │   ├── settings.json     Aberto a oportunidades, cargo, contatos, perfis
+    │   └── testimonials.json Depoimentos (só os aprovados aparecem)
+    ├── lib/content/          Esquemas Zod (schema.ts) e leitura do conteúdo; validam no build
+    ├── data/site.ts          Identidade fixa (URL, nome) + configurações de settings.json
     ├── views/                HomePage, ProjectsPage, CasePage (recebem lang)
     ├── pages/
     │   ├── index.astro, projetos.astro, projetos/[slug].astro     português (raiz)
@@ -94,13 +94,9 @@ páginas.
 
 | O que mudar | Onde |
 | --- | --- |
-| Textos da home e da interface | `src/i18n/locales/<idioma>.ts` |
-| Estudos de caso | `src/content/projects/<idioma>.ts` (+ `base.ts` para links e imagem) |
-| Projetos em destaque na home | `featured: true` em `content/projects/base.ts` |
-| Capa de um projeto | arquivo em `src/assets/projects/` + campo `image` em `base.ts` |
-| Níveis de competências, datas | `src/data/profile.ts` |
-| Contatos e perfis | `src/data/site.ts` |
-| Depoimentos | `src/data/testimonials.ts` (`approved: true`) |
+| Conteúdo da home, estudos de caso, contatos, depoimentos, "aberto a oportunidades" | Painel em `/admin` (ou os JSON em `src/content/`) |
+| Textos de interface (botões, títulos de seção, metadados, formulário) | `src/i18n/locales/<idioma>.ts` |
+| Capa de um projeto | Campo "Imagem de capa" no painel (grava em `src/assets/projects/`) |
 | Cores, fontes e espaçamentos | `:root` e `.theme-light` em `src/styles/global.css` |
 | Novo serviço externo (script, fonte, formulário) | CSP em `public/_headers` |
 | Currículo | substituir `public/assets/curriculo-nicollas-andreas.pdf` |
@@ -109,7 +105,7 @@ páginas.
 
 Cada projeto segue a mesma sequência: contexto, problema identificado,
 objetivo, análise realizada, solução proposta, tecnologias, decisões
-técnicas, resultado comprovado e aprendizados. Blocos `null` não aparecem.
+técnicas, resultado comprovado e aprendizados. Blocos vazios não aparecem.
 O campo `pending` registra o que falta complementar, e `npm run validate`
 lista essas pendências.
 
@@ -118,15 +114,20 @@ Regra: nenhum resultado, métrica ou funcionalidade é inventado. Só entra em
 
 ### Traduções
 
-`pt.ts` é a referência: ele define o tipo `Dictionary`, e `en.ts`, `es.ts` e
-`ko.ts` precisam ter exatamente as mesmas chaves. O mesmo vale para os
-estudos de caso (`Record<ProjectSlug, ProjectText>`). Uma tradução faltando
-quebra `npm run check` em vez de aparecer vazia no site.
+Textos de interface: `pt.ts` define o tipo, e `en.ts`, `es.ts` e `ko.ts`
+precisam ter exatamente as mesmas chaves (`npm run check` falha se faltar).
+
+Conteúdo (`src/content/`): cada arquivo traz os quatro idiomas e é validado
+por `src/lib/content/schema.ts` no build. Idioma ausente, campo vazio ou
+estrutura diferente entre idiomas na home (quantidade de itens, datas,
+níveis, destaques) faz o build falhar com o arquivo e o campo, em vez de
+publicar o site incompleto.
 
 Para adicionar um idioma: inclua o código em `langs` e `langMeta`
 (`src/i18n/config.ts`), o segmento da listagem em `projectsSegment`, o
-código em `prefixedLangs`, um dicionário em `locales/` e os textos em
-`content/projects/`.
+código em `prefixedLangs`, um dicionário em `locales/`, o idioma nos esquemas de
+`src/lib/content/` e em `public/admin/config.yml`, e os textos nos JSON de
+`src/content/`.
 
 O currículo em PDF existe só em português; as versões traduzidas indicam
 isso no botão.
@@ -135,6 +136,24 @@ isso no botão.
 
 O nível indica onde a ferramenta foi usada (3 = uso profissional,
 2 = projetos próprios ou acadêmicos, 1 = em estudo), nunca um percentual.
+
+## Painel de conteúdo (/admin)
+
+Painel [Sveltia CMS](https://sveltiacms.app) em `https://nicollasdev.com.br/admin/`.
+Cada alteração salva vira um commit na `main` com a sua conta do GitHub, e o
+Cloudflare Workers republica o site em cerca de um minuto. Sem banco de
+dados: o site continua estático.
+
+- **Entrar:** "Entrar Usando Token de Acesso", com um token *fine-grained* do
+  GitHub restrito a este repositório, permissão **Contents: Read and write**.
+  O token fica só no navegador em que foi usado.
+- **Idiomas:** campos traduzíveis precisam ser preenchidos em pt, en, es e ko
+  antes de salvar.
+- **Testar sem publicar:** `npm run dev`, abra `http://localhost:4321/admin/index.html`
+  e use "Trabalhar com Repositório Local" (Chrome ou Edge). As alterações
+  ficam só nos arquivos locais.
+- Se o painel aceitar algo que o build recusa, o deploy falha e o site
+  publicado continua o anterior: corrija pelo painel e salve de novo.
 
 ## Contato
 

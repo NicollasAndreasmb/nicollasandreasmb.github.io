@@ -24,7 +24,10 @@ const a11y = useTranslations(lang).a11y;
 <section class="hero" id="top" aria-labelledby="hero-title">
   <div class="container hero-grid">
     <div class="hero-text">
-      <p class="hero-kicker"><span class="status-dot" aria-hidden="true"></span> {t.kicker}</p>
+      <p class="hero-kicker">
+        {site.openToWork && <span class="status-dot" aria-hidden="true" />}
+        {site.openToWork ? ` ${t.availability} · ${t.location}` : t.location}
+      </p>
       <h1 id="hero-title">{site.name}</h1>
       <p class="hero-role">
         {

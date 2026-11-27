@@ -1,0 +1,158 @@
+{
+  "pt": {
+    "order": 5,
+    "category": "professional",
+    "featured": true,
+    "confidential": false,
+    "links": [
+      {
+        "kind": "live",
+        "url": "https://www.maxconconsorcios.com.br/busque-cotas-imoveis/"
+      }
+    ],
+    "pending": [
+      "Análise realizada (como o espaço de combinações foi limitado, critérios de ordenação)",
+      "Decisões técnicas",
+      "Aprendizados"
+    ],
+    "image": "/src/assets/projects/maxcon-combinador.jpg",
+    "title": "Combinador de Cartas de Crédito",
+    "status": "Em produção",
+    "year": "2025",
+    "role": "Desenvolvedor full stack",
+    "organization": "Maxcon Consórcios",
+    "areas": [
+      "Regras de negócio",
+      "Processamento de dados"
+    ],
+    "summary": "Ferramenta que gera combinações de cotas contempladas que atendem ao crédito procurado pelo cliente, com cálculo de valores e filtros, integrada ao site da empresa.",
+    "alt": "Tela do combinador de cartas de crédito",
+    "context": "A Maxcon trabalha com cartas de crédito de consórcio contempladas. Um cliente raramente encontra uma única carta com o valor exato de que precisa.",
+    "problem": "Encontrar, manualmente, quais cotas somadas chegam ao valor desejado é um trabalho combinatório lento e sujeito a erro.",
+    "objective": "Permitir que o próprio cliente encontre combinações de cotas que atendam ao valor procurado, a partir do catálogo disponível.",
+    "analysis": null,
+    "solution": [
+      "Geração das combinações possíveis a partir do catálogo de cotas, com cálculo dos valores resultantes.",
+      "Filtros interativos por valor.",
+      "Integração ao site WordPress já existente da empresa."
+    ],
+    "stack": [
+      "JavaScript",
+      "Python",
+      "SQL",
+      "HTML",
+      "CSS",
+      "WordPress"
+    ],
+    "decisions": null,
+    "result": [
+      "Ferramenta publicada e em uso no site da empresa."
+    ],
+    "learnings": null
+  },
+  "en": {
+    "title": "Credit Letter Combiner",
+    "status": "In production",
+    "year": "2025",
+    "role": "Full stack developer",
+    "organization": "Maxcon Consórcios",
+    "areas": [
+      "Business rules",
+      "Data processing"
+    ],
+    "summary": "A tool that generates combinations of awarded consórcio quotas matching the credit a customer is looking for, with value calculation and filters, integrated into the company website.",
+    "alt": "Credit letter combiner screen",
+    "context": "Maxcon works with awarded consórcio credit letters. A customer rarely finds a single letter with exactly the amount they need.",
+    "problem": "Manually finding which quotas add up to the desired amount is slow, error-prone combinatorial work.",
+    "objective": "Let customers find quota combinations that meet the amount they're looking for, based on the available catalog.",
+    "analysis": null,
+    "solution": [
+      "Generation of possible combinations from the quota catalog, with calculation of the resulting values.",
+      "Interactive filters by value.",
+      "Integration into the company's existing WordPress site."
+    ],
+    "stack": [
+      "JavaScript",
+      "Python",
+      "SQL",
+      "HTML",
+      "CSS",
+      "WordPress"
+    ],
+    "decisions": null,
+    "result": [
+      "Tool published and in use on the company website."
+    ],
+    "learnings": null
+  },
+  "es": {
+    "title": "Combinador de Cartas de Crédito",
+    "status": "En producción",
+    "year": "2025",
+    "role": "Desarrollador full stack",
+    "organization": "Maxcon Consórcios",
+    "areas": [
+      "Reglas de negocio",
+      "Procesamiento de datos"
+    ],
+    "summary": "Herramienta que genera combinaciones de cuotas de consorcio adjudicadas que alcanzan el crédito buscado por el cliente, con cálculo de valores y filtros, integrada al sitio de la empresa.",
+    "alt": "Pantalla del combinador de cartas de crédito",
+    "context": "Maxcon trabaja con cartas de crédito de consorcio adjudicadas. Es raro que un cliente encuentre una sola carta con el valor exacto que necesita.",
+    "problem": "Encontrar manualmente qué cuotas suman el valor deseado es un trabajo combinatorio lento y propenso a errores.",
+    "objective": "Permitir que el propio cliente encuentre combinaciones de cuotas que alcancen el valor buscado, a partir del catálogo disponible.",
+    "analysis": null,
+    "solution": [
+      "Generación de las combinaciones posibles a partir del catálogo de cuotas, con cálculo de los valores resultantes.",
+      "Filtros interactivos por valor.",
+      "Integración al sitio WordPress existente de la empresa."
+    ],
+    "stack": [
+      "JavaScript",
+      "Python",
+      "SQL",
+      "HTML",
+      "CSS",
+      "WordPress"
+    ],
+    "decisions": null,
+    "result": [
+      "Herramienta publicada y en uso en el sitio de la empresa."
+    ],
+    "learnings": null
+  },
+  "ko": {
+    "title": "신용장 조합기",
+    "status": "운영 중",
+    "year": "2025",
+    "role": "풀스택 개발자",
+    "organization": "Maxcon Consórcios",
+    "areas": [
+      "비즈니스 규칙",
+      "데이터 처리"
+    ],
+    "summary": "고객이 원하는 신용 금액에 맞는 낙찰 지분 조합을 만들어 주는 도구로, 금액 계산과 필터 기능을 갖추고 회사 웹사이트에 통합되어 있습니다.",
+    "alt": "신용장 조합기 화면",
+    "context": "Maxcon은 낙찰된 consórcio 신용장을 취급합니다. 고객이 필요한 금액과 정확히 일치하는 신용장 한 장을 찾는 경우는 드뭅니다.",
+    "problem": "어떤 지분을 합쳐야 원하는 금액이 되는지 수작업으로 찾는 일은 느리고 실수하기 쉬운 조합 문제입니다.",
+    "objective": "고객이 직접, 보유 목록을 바탕으로 원하는 금액에 맞는 지분 조합을 찾을 수 있도록 하는 것.",
+    "analysis": null,
+    "solution": [
+      "지분 목록에서 가능한 조합을 생성하고 결과 금액을 계산.",
+      "금액 기준 인터랙티브 필터.",
+      "회사의 기존 WordPress 사이트에 통합."
+    ],
+    "stack": [
+      "JavaScript",
+      "Python",
+      "SQL",
+      "HTML",
+      "CSS",
+      "WordPress"
+    ],
+    "decisions": null,
+    "result": [
+      "회사 웹사이트에 공개되어 사용 중."
+    ],
+    "learnings": null
+  }
+}

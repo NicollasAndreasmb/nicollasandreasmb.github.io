@@ -1,0 +1,220 @@
+{
+  "pt": {
+    "order": 3,
+    "category": "personal",
+    "featured": true,
+    "confidential": false,
+    "links": [
+      {
+        "kind": "code",
+        "url": "https://github.com/NicollasAndreasmb/insureflow"
+      }
+    ],
+    "pending": [
+      "Aprendizados"
+    ],
+    "image": "/src/assets/projects/insureflow.jpg",
+    "title": "InsureFlow",
+    "status": "Concluído",
+    "year": "2026",
+    "role": "Autor — análise, modelagem e desenvolvimento",
+    "organization": null,
+    "areas": [
+      "Sistemas",
+      "Modelagem de dados",
+      "Integridade"
+    ],
+    "summary": "Sistema de gestão para corretoras de seguros — clientes, apólices, parcelas, sinistros e auditoria — com as regras do negócio garantidas pela aplicação e pelo próprio banco de dados.",
+    "alt": "Dashboard do InsureFlow com indicadores da carteira de apólices",
+    "context": "Uma corretora acompanha centenas de apólices de várias seguradoras, cada uma com vigência, parcelas e, às vezes, sinistros em andamento.",
+    "problem": "Em planilhas e e-mails, renovações passam do prazo, parcelas atrasadas não são percebidas e não existe registro de quem alterou o quê.",
+    "objective": "Reunir a carteira em um só lugar e garantir as regras do negócio de forma que nenhuma via de escrita consiga burlá-las.",
+    "analysis": [
+      "Modelagem do domínio em torno da apólice, que liga cliente, seguradora, modalidade e corretor e concentra coberturas, parcelas e sinistros.",
+      "Mapeamento das transições de status válidas para apólices e sinistros, incluindo condições que dependem de datas.",
+      "Identificação de dados que, se gravados à parte, poderiam divergir: comissão e situação de atraso das parcelas."
+    ],
+    "solution": [
+      "API REST em Laravel com SPA em Vue no mesmo domínio, autenticação por sessão (Sanctum) e três perfis com permissões aplicadas no backend.",
+      "Parcelas geradas a partir do prêmio, com arredondamento controlado para que a soma sempre feche.",
+      "Sinistros aceitos apenas dentro da vigência, com protocolo sequencial e histórico de status imutável.",
+      "Trilha de auditoria de todas as operações, com usuário e campos alterados.",
+      "Dashboard com indicadores calculados no banco e expiração automática diária das apólices vencidas."
+    ],
+    "stack": [
+      "PHP",
+      "Laravel",
+      "Vue 3",
+      "PostgreSQL",
+      "Docker",
+      "PHPUnit",
+      "Vitest"
+    ],
+    "decisions": [
+      "PostgreSQL como guardião das invariantes: CHECK constraints, índices únicos parciais, coluna gerada e triggers, cobertos por testes que tentam gravar dados inválidos.",
+      "Comissão como coluna gerada (prêmio × taxa), para que o valor nunca diverja dos dados de origem.",
+      "Situação \"atrasada\" derivada na consulta, nunca gravada, para não depender de um job que pode falhar.",
+      "Transições de status definidas nos enums, como fonte única da máquina de estados.",
+      "A API informa quais ações são possíveis em cada registro; o frontend não replica regras de negócio.",
+      "Sessão em cookie HttpOnly com CSRF, sem tokens expostos ao JavaScript."
+    ],
+    "result": [
+      "Sistema completo e documentado (arquitetura, regras de domínio, decisões e segurança) com ambiente reproduzível em Docker.",
+      "Testes automatizados no backend (PHPUnit) e no frontend (Vitest), incluindo testes de autorização por perfil."
+    ],
+    "learnings": null
+  },
+  "en": {
+    "title": "InsureFlow",
+    "status": "Completed",
+    "year": "2026",
+    "role": "Author — analysis, modeling and development",
+    "organization": null,
+    "areas": [
+      "Systems",
+      "Data modeling",
+      "Integrity"
+    ],
+    "summary": "Management system for insurance brokerages — clients, policies, installments, claims and audit trail — with business rules enforced by both the application and the database itself.",
+    "alt": "InsureFlow dashboard showing portfolio indicators",
+    "context": "A brokerage tracks hundreds of policies from several insurers, each with its coverage period, installments and, sometimes, ongoing claims.",
+    "problem": "With spreadsheets and email, renewals miss their deadlines, overdue installments go unnoticed and there is no record of who changed what.",
+    "objective": "Bring the portfolio together in one place and enforce business rules so that no write path can bypass them.",
+    "analysis": [
+      "Domain modeling around the policy, which links client, insurer, line of business and broker and holds coverages, installments and claims.",
+      "Mapping valid status transitions for policies and claims, including date-dependent conditions.",
+      "Identifying data that could drift if stored separately: commission and installment overdue status."
+    ],
+    "solution": [
+      "REST API in Laravel with a Vue SPA on the same domain, session authentication (Sanctum) and three roles with permissions enforced on the backend.",
+      "Installments generated from the premium, with controlled rounding so the total always matches.",
+      "Claims accepted only within the coverage period, with sequential protocol numbers and an immutable status history.",
+      "Audit trail of every operation, with user and changed fields.",
+      "Dashboard with indicators computed in the database and daily automatic expiration of expired policies."
+    ],
+    "stack": [
+      "PHP",
+      "Laravel",
+      "Vue 3",
+      "PostgreSQL",
+      "Docker",
+      "PHPUnit",
+      "Vitest"
+    ],
+    "decisions": [
+      "PostgreSQL as the guardian of invariants: CHECK constraints, partial unique indexes, a generated column and triggers, covered by tests that try to write invalid data.",
+      "Commission as a generated column (premium × rate), so the value can never drift from its source data.",
+      "\"Overdue\" status derived at query time, never stored, so it doesn't depend on a job that might fail.",
+      "Status transitions defined in enums, as the single source of the state machine.",
+      "The API states which actions are possible on each record; the frontend does not replicate business rules.",
+      "Session in an HttpOnly cookie with CSRF protection, with no tokens exposed to JavaScript."
+    ],
+    "result": [
+      "Complete, documented system (architecture, domain rules, decisions and security) with a reproducible Docker environment.",
+      "Automated tests on the backend (PHPUnit) and frontend (Vitest), including authorization tests per role."
+    ],
+    "learnings": null
+  },
+  "es": {
+    "title": "InsureFlow",
+    "status": "Finalizado",
+    "year": "2026",
+    "role": "Autor — análisis, modelado y desarrollo",
+    "organization": null,
+    "areas": [
+      "Sistemas",
+      "Modelado de datos",
+      "Integridad"
+    ],
+    "summary": "Sistema de gestión para corredoras de seguros — clientes, pólizas, cuotas, siniestros y auditoría — con las reglas del negocio garantizadas por la aplicación y por la propia base de datos.",
+    "alt": "Panel de InsureFlow con los indicadores de la cartera",
+    "context": "Una corredora da seguimiento a cientos de pólizas de varias aseguradoras, cada una con su vigencia, cuotas y, a veces, siniestros en curso.",
+    "problem": "Con planillas y correos, las renovaciones vencen, las cuotas atrasadas pasan desapercibidas y no queda registro de quién modificó qué.",
+    "objective": "Reunir la cartera en un solo lugar y garantizar las reglas del negocio de forma que ninguna vía de escritura pueda eludirlas.",
+    "analysis": [
+      "Modelado del dominio en torno a la póliza, que vincula cliente, aseguradora, ramo y corredor y concentra coberturas, cuotas y siniestros.",
+      "Mapeo de las transiciones de estado válidas para pólizas y siniestros, incluidas las condiciones que dependen de fechas.",
+      "Identificación de datos que, si se guardaran por separado, podrían divergir: comisión y estado de atraso de las cuotas."
+    ],
+    "solution": [
+      "API REST en Laravel con SPA en Vue en el mismo dominio, autenticación por sesión (Sanctum) y tres perfiles con permisos aplicados en el backend.",
+      "Cuotas generadas a partir de la prima, con redondeo controlado para que la suma siempre cierre.",
+      "Siniestros aceptados solo dentro de la vigencia, con número de protocolo secuencial e historial de estados inmutable.",
+      "Registro de auditoría de todas las operaciones, con usuario y campos modificados.",
+      "Panel con indicadores calculados en la base de datos y vencimiento automático diario de las pólizas vencidas."
+    ],
+    "stack": [
+      "PHP",
+      "Laravel",
+      "Vue 3",
+      "PostgreSQL",
+      "Docker",
+      "PHPUnit",
+      "Vitest"
+    ],
+    "decisions": [
+      "PostgreSQL como guardián de las invariantes: restricciones CHECK, índices únicos parciales, columna generada y triggers, cubiertos por pruebas que intentan grabar datos inválidos.",
+      "Comisión como columna generada (prima × tasa), para que el valor nunca diverja de los datos de origen.",
+      "Estado \"atrasado\" derivado en la consulta, nunca grabado, para no depender de un proceso que puede fallar.",
+      "Transiciones de estado definidas en los enums, como fuente única de la máquina de estados.",
+      "La API indica qué acciones son posibles en cada registro; el frontend no replica reglas de negocio.",
+      "Sesión en cookie HttpOnly con protección CSRF, sin tokens expuestos a JavaScript."
+    ],
+    "result": [
+      "Sistema completo y documentado (arquitectura, reglas de dominio, decisiones y seguridad) con entorno reproducible en Docker.",
+      "Pruebas automatizadas en el backend (PHPUnit) y en el frontend (Vitest), incluidas pruebas de autorización por perfil."
+    ],
+    "learnings": null
+  },
+  "ko": {
+    "title": "InsureFlow",
+    "status": "완료",
+    "year": "2026",
+    "role": "제작자 — 분석, 모델링, 개발",
+    "organization": null,
+    "areas": [
+      "시스템",
+      "데이터 모델링",
+      "무결성"
+    ],
+    "summary": "보험 중개사를 위한 관리 시스템입니다. 고객, 보험 계약, 분할 납입, 보험금 청구, 감사 기록을 다루며, 비즈니스 규칙을 애플리케이션과 데이터베이스 양쪽에서 보장합니다.",
+    "alt": "포트폴리오 지표를 보여 주는 InsureFlow 대시보드",
+    "context": "보험 중개사는 여러 보험사의 계약 수백 건을 관리하며, 각 계약에는 보장 기간, 분할 납입, 때로는 진행 중인 보험금 청구가 있습니다.",
+    "problem": "스프레드시트와 이메일로 관리하면 갱신 기한을 놓치고, 연체된 납입을 알아차리지 못하며, 누가 무엇을 바꿨는지 기록이 남지 않습니다.",
+    "objective": "계약 정보를 한곳에 모으고, 어떤 쓰기 경로로도 우회할 수 없도록 비즈니스 규칙을 보장하는 것.",
+    "analysis": [
+      "고객, 보험사, 보험 종목, 담당 중개인을 연결하고 보장 내역·분할 납입·보험금 청구를 담는 '보험 계약'을 중심으로 도메인 모델링.",
+      "날짜에 따른 조건을 포함해 계약과 보험금 청구의 유효한 상태 전환 정리.",
+      "따로 저장하면 어긋날 수 있는 데이터 식별: 수수료와 분할 납입의 연체 여부."
+    ],
+    "solution": [
+      "같은 도메인에서 동작하는 Laravel REST API와 Vue SPA, 세션 인증(Sanctum), 백엔드에서 권한을 적용하는 세 가지 역할.",
+      "보험료를 기준으로 분할 납입을 생성하며, 반올림을 제어해 합계가 항상 일치.",
+      "보장 기간 내에서만 보험금 청구를 접수하며, 순차 접수 번호와 변경 불가능한 상태 이력을 기록.",
+      "모든 작업에 대해 사용자와 변경된 필드를 남기는 감사 기록.",
+      "데이터베이스에서 계산한 지표를 보여 주는 대시보드와, 만료된 계약을 매일 자동으로 만료 처리."
+    ],
+    "stack": [
+      "PHP",
+      "Laravel",
+      "Vue 3",
+      "PostgreSQL",
+      "Docker",
+      "PHPUnit",
+      "Vitest"
+    ],
+    "decisions": [
+      "PostgreSQL이 불변 조건을 지키도록 설계: CHECK 제약 조건, 부분 고유 인덱스, 생성 열, 트리거를 사용하고, 잘못된 데이터를 기록하려는 테스트로 검증.",
+      "수수료를 생성 열(보험료 × 요율)로 정의해 원본 데이터와 값이 어긋나지 않도록 함.",
+      "'연체' 상태는 저장하지 않고 조회 시점에 계산해, 실패할 수 있는 배치 작업에 의존하지 않음.",
+      "상태 전환을 enum에 정의해 상태 머신의 유일한 기준으로 사용.",
+      "각 레코드에서 가능한 작업을 API가 알려 주며, 프런트엔드는 비즈니스 규칙을 중복 구현하지 않음.",
+      "CSRF 보호가 적용된 HttpOnly 쿠키 세션을 사용해 JavaScript에 토큰을 노출하지 않음."
+    ],
+    "result": [
+      "Docker로 재현 가능한 환경과 함께 아키텍처, 도메인 규칙, 설계 결정, 보안을 문서화한 완성된 시스템.",
+      "역할별 권한 테스트를 포함한 백엔드(PHPUnit)와 프런트엔드(Vitest) 자동화 테스트."
+    ],
+    "learnings": null
+  }
+}

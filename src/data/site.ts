@@ -1,10 +1,14 @@
 /* ============================================================================
  * data/site.ts
  * ----------------------------------------------------------------------------
- * Identidade e contatos que não mudam com o idioma: URL, nomes, e-mail,
- * WhatsApp, perfis externos, currículo e endpoint do formulário. Textos
- * traduzíveis ficam em src/i18n/locales.
+ * Identidade e contatos que não mudam com o idioma. URL, nomes, currículo e
+ * endpoint do formulário ficam aqui; cargo, empregador, e-mail, WhatsApp,
+ * perfis externos e "aberto a oportunidades" vêm de src/content/settings.json
+ * (editável no painel). Textos traduzíveis ficam em src/i18n/locales e
+ * src/content/home.
  * ============================================================================ */
+
+import { settings } from "@/lib/content/settings";
 
 export const site = {
   url: "https://nicollasdev.com.br",
@@ -12,20 +16,16 @@ export const site = {
   fullName: "Nicollas Andreas Marques Barros",
   handle: "nicollasdev",
   location: { city: "Jaboticabal", region: "SP", country: "BR" },
-  email: "contatonicdev@gmail.com",
-  whatsapp: { label: "+55 14 99181-7771", url: "https://wa.me/5514991817771" },
+  email: settings.email,
+  whatsapp: settings.whatsapp,
   resume: "/assets/curriculo-nicollas-andreas.pdf",
   portrait: "/assets/img/nicollas-retrato.jpg",
   formEndpoint: "https://formsubmit.co/contatonicdev@gmail.com",
-  employer: "RV Unitas Administradora e Corretora de Seguros",
-  jobTitle: "Agente de Registro",
-  profiles: [
-    { id: "linkedin", label: "LinkedIn", url: "https://www.linkedin.com/in/nicollas-andreas-marques-barros-131034263/", detail: "Nicollas Andreas Marques Barros" },
-    { id: "github", label: "GitHub", url: "https://github.com/NicollasAndreasmb", detail: "NicollasAndreasmb" },
-    { id: "huggingface", label: "Hugging Face", url: "https://huggingface.co/NicollasMarques", detail: "NicollasMarques" },
-    { id: "figma", label: "Figma", url: "https://www.figma.com/@nicollasamb", detail: "@nicollasamb" },
-  ],
-} as const;
+  employer: settings.employer,
+  jobTitle: settings.jobTitle,
+  openToWork: settings.openToWork,
+  profiles: settings.profiles,
+};
 
 export function ogImageFor(lang: string): string {
   return lang === "pt" ? "/assets/og-image.png" : `/assets/og-image-${lang}.png`;

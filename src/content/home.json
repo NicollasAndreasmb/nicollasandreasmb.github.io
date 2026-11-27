@@ -1,0 +1,1854 @@
+{
+  "pt": {
+    "hero": {
+      "availability": "Aberto a oportunidades",
+      "location": "Jaboticabal, SP · remoto",
+      "roles": [
+        "Analista de Sistemas",
+        "Analista de Dados",
+        "Desenvolvedor"
+      ],
+      "statement": [
+        "Compreender sistemas. Interpretar dados.",
+        "Antecipar problemas."
+      ],
+      "lead": "Estudante de Ciência da Computação com experiência prática em integração de sistemas, bancos de dados e automação. Antes de construir uma solução, procuro entender o processo: por onde a informação passa, onde ela se perde ou se contradiz e o que pode dar errado no caminho.",
+      "focus": [
+        "Análise de Sistemas",
+        "Inteligência de Dados",
+        "Automação",
+        "Integridade da Informação"
+      ],
+      "status": "Em atividade",
+      "facts": [
+        {
+          "label": "Atual",
+          "value": "Agente de Registro",
+          "detail": "Certificação Digital · RV Unitas"
+        },
+        {
+          "label": "Formação",
+          "value": "Ciência da Computação",
+          "detail": "Centro Universitário Barão de Mauá"
+        },
+        {
+          "label": "Base técnica",
+          "value": "SQL · PostgreSQL · Python · APIs REST",
+          "detail": ""
+        },
+        {
+          "label": "Destaque",
+          "value": "Hack Barão 2026",
+          "detail": "2º lugar geral"
+        }
+      ]
+    },
+    "profile": {
+      "intro": "Uma solução só é tão boa quanto o entendimento do problema que a originou. Meu trabalho segue quatro movimentos, nessa ordem.",
+      "pillars": [
+        {
+          "title": "Observar",
+          "lead": "Compreender sistemas, processos e fluxos de informação.",
+          "detail": "Quem usa o sistema, de onde vem cada dado e em que etapa ele é criado, alterado ou consultado."
+        },
+        {
+          "title": "Analisar",
+          "lead": "Interpretar dados, identificar padrões e investigar inconsistências.",
+          "detail": "Cruzar registros com SQL, comparar o que o sistema diz com o que de fato acontece e entender a causa da divergência."
+        },
+        {
+          "title": "Antecipar",
+          "lead": "Reconhecer vulnerabilidades, possíveis falhas e riscos operacionais.",
+          "detail": "Perguntar o que acontece quando o dado chega incompleto, duplicado, desatualizado ou de uma fonte que não deveria."
+        },
+        {
+          "title": "Aprimorar",
+          "lead": "Desenvolver soluções e tornar os sistemas mais confiáveis.",
+          "detail": "Automatizar o que é repetitivo e transformar conferências manuais em regras que o próprio sistema garante."
+        }
+      ],
+      "insightTitle": "Sistemas são operados por pessoas",
+      "insightText": "Me interessa entender como alguém lê uma tela, interpreta um status e decide o próximo passo, porque muitas inconsistências nascem nesse ponto e não no código. Estudar comportamento humano me ajuda a desenhar fluxos que reduzem a margem para erro em vez de depender da atenção de quem usa."
+    },
+    "areas": {
+      "intro": "A programação atravessa todas elas, mas como ferramenta: para investigar, integrar, automatizar e transformar informação em resultado.",
+      "items": [
+        {
+          "title": "Análise de Sistemas",
+          "badge": "Prática",
+          "emphasis": true,
+          "description": "Entender como um sistema funciona, como ele se conecta a outros e onde ele falha.",
+          "items": [
+            "Levantamento e análise de requisitos",
+            "Integração entre sistemas",
+            "Modelagem e organização de dados",
+            "Arquitetura de aplicações",
+            "Identificação de falhas e inconsistências",
+            "Análise de processos e fluxos operacionais"
+          ]
+        },
+        {
+          "title": "Análise de Dados",
+          "badge": "Prática e estudo",
+          "emphasis": true,
+          "description": "Fazer perguntas aos dados e verificar se as respostas são confiáveis antes de usá-las.",
+          "items": [
+            "Consultas SQL",
+            "Exploração e interpretação de dados",
+            "Identificação de padrões e de inconsistências",
+            "Tratamento e qualidade de dados",
+            "Relatórios e indicadores",
+            "Apoio à tomada de decisões"
+          ]
+        },
+        {
+          "title": "Automação e Inteligência Operacional",
+          "badge": "Prática",
+          "emphasis": true,
+          "description": "Tirar do caminho o trabalho repetitivo e as etapas em que o erro manual é mais provável.",
+          "items": [
+            "Automação de processos",
+            "Integração de APIs",
+            "Desenvolvimento de ferramentas internas",
+            "Processamento de informações",
+            "Otimização de atividades operacionais",
+            "Redução de erros manuais"
+          ]
+        },
+        {
+          "title": "Integridade, Segurança e Prevenção",
+          "badge": "Em desenvolvimento",
+          "emphasis": false,
+          "description": "Área de interesse e estudo, que já orienta decisões nos meus projetos: dados corretos, acessos controlados e falhas previstas.",
+          "items": [
+            "Integridade das informações",
+            "Controle de acesso",
+            "Privacidade e proteção de dados",
+            "Identificação de vulnerabilidades",
+            "Prevenção de falhas operacionais",
+            "Rastreabilidade e análise de riscos"
+          ]
+        }
+      ]
+    },
+    "experience": {
+      "jobs": [
+        {
+          "title": "Agente de Registro — Certificação Digital",
+          "organization": "RV Unitas Administradora e Corretora de Seguros",
+          "period": "Jul 2025 — atual",
+          "start": "2025-07",
+          "place": "Jaboticabal, SP · presencial",
+          "description": "Atuo nos processos de certificação digital (atendimento, validação documental e emissão) e, ao mesmo tempo, na camada técnica que sustenta essa operação: integração entre sistemas, organização dos dados e automação de rotinas.",
+          "columns": [
+            {
+              "title": "Dados e análise",
+              "items": [
+                "Consultas SQL e views em PostgreSQL",
+                "Relatórios de renovações por status, tipo e indicadores",
+                "Identificação de registros duplicados",
+                "Correção de inconsistências de classificação",
+                "Organização e tratamento de informações"
+              ]
+            },
+            {
+              "title": "Sistemas e automação",
+              "items": [
+                "Implementação e integração do CRM",
+                "Integração entre CRM, sistemas internos e aplicações web",
+                "Desenvolvimento e integração de automações",
+                "Captura e organização de leads do site institucional",
+                "Ferramentas internas de apoio à operação"
+              ]
+            }
+          ],
+          "tags": [
+            "PostgreSQL",
+            "SQL",
+            "CRM",
+            "APIs REST",
+            "Automação"
+          ]
+        },
+        {
+          "title": "Desenvolvedor Full Stack e Suporte de TI",
+          "organization": "Maxcon Consórcios",
+          "period": "Jan 2025 — Jul 2025",
+          "start": "2025-01",
+          "place": "Ribeirão Preto, SP",
+          "description": "Desenvolvimento de ferramentas que traduzem regras de negócio do consórcio em cálculos automáticos: um combinador de cartas de crédito que encontra combinações de cotas para o valor procurado e um controle de estoque de cartas contempladas com cálculo do custo final. Participação do levantamento de requisitos à manutenção, com integração de APIs, bancos de dados relacionais e automações em Python.",
+          "columns": [],
+          "tags": [
+            "Python",
+            "JavaScript",
+            "SQL",
+            "PHP",
+            "APIs REST",
+            "WordPress"
+          ]
+        },
+        {
+          "title": "Projetos acadêmicos, extensão e hackathons",
+          "organization": "Centro Universitário Barão de Mauá · Senac",
+          "period": "2019 — atual",
+          "start": "2019",
+          "place": "Acadêmico e competições",
+          "description": "Análise de requisitos, modelagem de dados, prototipação e desenvolvimento em equipes multidisciplinares, sempre a partir de um problema real: atendimento em restaurantes (Kiosk by F.I.R.M.A.), negociação de insumos (BARGANHA) e gestão de clínicas ABA (L.U.M.E.).",
+          "columns": [],
+          "tags": [
+            "Análise de requisitos",
+            "Figma",
+            "Next.js",
+            "React",
+            "Supabase"
+          ]
+        }
+      ]
+    },
+    "skills": {
+      "intro": "Agrupadas pelo tipo de problema que ajudam a resolver. O indicador mostra onde cada uma foi usada, não um percentual de domínio.",
+      "groups": [
+        {
+          "title": "Dados e bancos de dados",
+          "description": "Consultar, cruzar e interpretar informação.",
+          "skills": [
+            {
+              "name": "SQL",
+              "level": 3
+            },
+            {
+              "name": "PostgreSQL",
+              "level": 3
+            },
+            {
+              "name": "Python",
+              "level": 3
+            },
+            {
+              "name": "MySQL",
+              "level": 2
+            },
+            {
+              "name": "Pandas",
+              "level": 2
+            },
+            {
+              "name": "Matplotlib",
+              "level": 2
+            },
+            {
+              "name": "BigQuery",
+              "level": 2
+            },
+            {
+              "name": "Power BI",
+              "level": 2
+            }
+          ]
+        },
+        {
+          "title": "Sistemas e integrações",
+          "description": "Conectar aplicações e estruturar dados.",
+          "skills": [
+            {
+              "name": "Integração com CRM",
+              "level": 3
+            },
+            {
+              "name": "APIs REST",
+              "level": 3
+            },
+            {
+              "name": "Modelagem de dados",
+              "level": 2
+            },
+            {
+              "name": "Arquitetura de sistemas",
+              "level": 2
+            },
+            {
+              "name": "Supabase",
+              "level": 2
+            },
+            {
+              "name": "Laravel",
+              "level": 2
+            },
+            {
+              "name": "ASP.NET Core",
+              "level": 2
+            }
+          ]
+        },
+        {
+          "title": "Automação",
+          "description": "Reduzir trabalho repetitivo e erro manual.",
+          "skills": [
+            {
+              "name": "Python",
+              "level": 3
+            },
+            {
+              "name": "JavaScript",
+              "level": 3
+            },
+            {
+              "name": "TypeScript",
+              "level": 3
+            },
+            {
+              "name": "n8n",
+              "level": 1
+            },
+            {
+              "name": "Power Automate",
+              "level": 2
+            }
+          ]
+        },
+        {
+          "title": "Desenvolvimento",
+          "description": "Construir as soluções.",
+          "skills": [
+            {
+              "name": "JavaScript",
+              "level": 3
+            },
+            {
+              "name": "PHP",
+              "level": 3
+            },
+            {
+              "name": "HTML e CSS",
+              "level": 3
+            },
+            {
+              "name": "TypeScript",
+              "level": 3
+            },
+            {
+              "name": "React · Next.js",
+              "level": 2
+            },
+            {
+              "name": "Vue · Angular",
+              "level": 2
+            },
+            {
+              "name": "C#",
+              "level": 2
+            },
+            {
+              "name": "Java · C++",
+              "level": 1
+            }
+          ]
+        },
+        {
+          "title": "Infraestrutura e ferramentas",
+          "description": "Versionar, empacotar e prototipar.",
+          "skills": [
+            {
+              "name": "Git e GitHub",
+              "level": 3
+            },
+            {
+              "name": "Figma",
+              "level": 3
+            },
+            {
+              "name": "Docker",
+              "level": 2
+            },
+            {
+              "name": "GitHub Actions",
+              "level": 2
+            },
+            {
+              "name": "Linux",
+              "level": 1
+            }
+          ]
+        },
+        {
+          "title": "Análise e método",
+          "description": "O que vem antes do código.",
+          "skills": [
+            {
+              "name": "Análise de requisitos",
+              "level": 3
+            },
+            {
+              "name": "Análise de processos",
+              "level": 3
+            },
+            {
+              "name": "Tratamento de inconsistências",
+              "level": 3
+            },
+            {
+              "name": "Testes automatizados",
+              "level": 2
+            },
+            {
+              "name": "UX e prototipação",
+              "level": 2
+            }
+          ]
+        }
+      ]
+    },
+    "about": {
+      "intro": "Sou Nicollas Andreas, estudante de Ciência da Computação no Centro Universitário Barão de Mauá e técnico em Informática pelo Senac.",
+      "paragraphs": [
+        "Comecei pelo desenvolvimento de software, construindo sites, sistemas e automações para clientes e projetos acadêmicos.",
+        "Com o tempo, percebi que a parte do trabalho que mais me prende acontece antes do código: descobrir por que dois sistemas discordam sobre o mesmo cliente, por que um relatório não fecha ou em que etapa um registro foi classificado errado. Hoje, no setor de Certificação Digital, trabalho exatamente nessa camada, com SQL, PostgreSQL, integração com CRM e automação de rotinas.",
+        "Por isso estou direcionando a carreira para análise de sistemas e de dados, com atenção especial à qualidade e à integridade da informação, à segurança e à prevenção de riscos. Também me interesso por psicologia e comportamento humano, que ajudam a entender como as pessoas leem informações, usam interfaces e tomam decisões dentro de um sistema.",
+        "A programação continua sendo parte central da minha formação, mas como meio: para investigar, testar hipóteses e construir o que torna um processo mais confiável."
+      ],
+      "interests": [
+        "Qualidade de dados",
+        "Análise de processos",
+        "Segurança da informação",
+        "Privacidade",
+        "Comportamento humano",
+        "Inteligência operacional"
+      ]
+    },
+    "education": {
+      "items": [
+        {
+          "period": "Abr 2026",
+          "title": "Hack Barão 2026 — 2º lugar geral",
+          "detail": "Equipe F.I.R.M.A., com o projeto BARGANHA.",
+          "tag": "Conquista",
+          "highlight": true
+        },
+        {
+          "period": "2024 — atual",
+          "title": "Bacharelado em Ciência da Computação",
+          "detail": "Centro Universitário Barão de Mauá · Ribeirão Preto, SP",
+          "tag": "Graduação",
+          "highlight": false
+        },
+        {
+          "period": "2021 — 2023",
+          "title": "Técnico em Informática",
+          "detail": "Senac",
+          "tag": "Técnico",
+          "highlight": false
+        },
+        {
+          "period": "2024",
+          "title": "Laboratório de Inteligência Artificial e Visão Computacional (PDI)",
+          "detail": "Centro Universitário Barão de Mauá",
+          "tag": "Pesquisa",
+          "highlight": false
+        },
+        {
+          "period": "2025",
+          "title": "Hackathon Tecnologia e Saúde Mental",
+          "detail": "Centro Universitário Barão de Mauá",
+          "tag": "Hackathon",
+          "highlight": false
+        },
+        {
+          "period": "2024",
+          "title": "Hackathon Tecnologia na Educação",
+          "detail": "Centro Universitário Barão de Mauá",
+          "tag": "Hackathon",
+          "highlight": false
+        }
+      ]
+    }
+  },
+  "en": {
+    "hero": {
+      "availability": "Open to opportunities",
+      "location": "Jaboticabal, Brazil · remote",
+      "roles": [
+        "Systems Analyst",
+        "Data Analyst",
+        "Developer"
+      ],
+      "statement": [
+        "Understand systems. Interpret data.",
+        "Anticipate problems."
+      ],
+      "lead": "Computer Science student with hands-on experience in systems integration, databases and automation. Before building a solution, I try to understand the process: where information flows, where it gets lost or contradicts itself, and what can go wrong along the way.",
+      "focus": [
+        "Systems Analysis",
+        "Data Intelligence",
+        "Automation",
+        "Information Integrity"
+      ],
+      "status": "Currently working",
+      "facts": [
+        {
+          "label": "Current",
+          "value": "Registration Agent",
+          "detail": "Digital Certification · RV Unitas"
+        },
+        {
+          "label": "Education",
+          "value": "Computer Science",
+          "detail": "Centro Universitário Barão de Mauá"
+        },
+        {
+          "label": "Core skills",
+          "value": "SQL · PostgreSQL · Python · REST APIs",
+          "detail": ""
+        },
+        {
+          "label": "Highlight",
+          "value": "Hack Barão 2026",
+          "detail": "2nd place overall"
+        }
+      ]
+    },
+    "profile": {
+      "intro": "A solution is only as good as the understanding of the problem behind it. My work follows four steps, in this order.",
+      "pillars": [
+        {
+          "title": "Observe",
+          "lead": "Understand systems, processes and information flows.",
+          "detail": "Who uses the system, where each piece of data comes from and at which step it is created, changed or read."
+        },
+        {
+          "title": "Analyze",
+          "lead": "Interpret data, identify patterns and investigate inconsistencies.",
+          "detail": "Cross-check records with SQL, compare what the system says with what actually happens and find the cause of the mismatch."
+        },
+        {
+          "title": "Anticipate",
+          "lead": "Recognize vulnerabilities, potential failures and operational risks.",
+          "detail": "Ask what happens when data arrives incomplete, duplicated, outdated or from a source it shouldn't come from."
+        },
+        {
+          "title": "Improve",
+          "lead": "Build solutions and make systems more reliable.",
+          "detail": "Automate what is repetitive and turn manual checks into rules the system itself enforces."
+        }
+      ],
+      "insightTitle": "Systems are operated by people",
+      "insightText": "I care about how someone reads a screen, interprets a status and decides the next step, because many inconsistencies are born there, not in the code. Studying human behavior helps me design flows that reduce the room for error instead of relying on the user's attention."
+    },
+    "areas": {
+      "intro": "Programming runs through all of them, but as a tool: to investigate, integrate, automate and turn information into results.",
+      "items": [
+        {
+          "title": "Systems Analysis",
+          "badge": "Hands-on",
+          "emphasis": true,
+          "description": "Understanding how a system works, how it connects to others and where it fails.",
+          "items": [
+            "Requirements gathering and analysis",
+            "Systems integration",
+            "Data modeling and organization",
+            "Application architecture",
+            "Identifying failures and inconsistencies",
+            "Process and operational flow analysis"
+          ]
+        },
+        {
+          "title": "Data Analysis",
+          "badge": "Hands-on and studying",
+          "emphasis": true,
+          "description": "Asking questions of the data and checking whether the answers are reliable before using them.",
+          "items": [
+            "SQL queries",
+            "Data exploration and interpretation",
+            "Identifying patterns and inconsistencies",
+            "Data cleaning and quality",
+            "Reports and indicators",
+            "Decision support"
+          ]
+        },
+        {
+          "title": "Automation and Operational Intelligence",
+          "badge": "Hands-on",
+          "emphasis": true,
+          "description": "Removing repetitive work and the steps where manual errors are most likely.",
+          "items": [
+            "Process automation",
+            "API integration",
+            "Internal tools development",
+            "Information processing",
+            "Optimizing operational tasks",
+            "Reducing manual errors"
+          ]
+        },
+        {
+          "title": "Integrity, Security and Prevention",
+          "badge": "In development",
+          "emphasis": false,
+          "description": "An area of interest and study that already guides decisions in my projects: correct data, controlled access and anticipated failures.",
+          "items": [
+            "Information integrity",
+            "Access control",
+            "Privacy and data protection",
+            "Identifying vulnerabilities",
+            "Preventing operational failures",
+            "Traceability and risk analysis"
+          ]
+        }
+      ]
+    },
+    "experience": {
+      "jobs": [
+        {
+          "title": "Registration Agent — Digital Certification",
+          "organization": "RV Unitas Administradora e Corretora de Seguros (insurance brokerage)",
+          "period": "Jul 2025 — present",
+          "start": "2025-07",
+          "place": "Jaboticabal, Brazil · on-site",
+          "description": "I work on digital certificate processes (customer service, document validation and issuance) and, at the same time, on the technical layer behind that operation: systems integration, data organization and routine automation.",
+          "columns": [
+            {
+              "title": "Data and analysis",
+              "items": [
+                "SQL queries and views in PostgreSQL",
+                "Renewal reports by status, type and indicators",
+                "Identifying duplicate records",
+                "Fixing classification inconsistencies",
+                "Organizing and cleaning information"
+              ]
+            },
+            {
+              "title": "Systems and automation",
+              "items": [
+                "CRM implementation and integration",
+                "Integration between the CRM, internal systems and web applications",
+                "Building and integrating automations",
+                "Capturing and organizing leads from the company website",
+                "Internal tools to support operations"
+              ]
+            }
+          ],
+          "tags": [
+            "PostgreSQL",
+            "SQL",
+            "CRM",
+            "REST APIs",
+            "Automation"
+          ]
+        },
+        {
+          "title": "Full Stack Developer and IT Support",
+          "organization": "Maxcon Consórcios",
+          "period": "Jan 2025 — Jul 2025",
+          "start": "2025-01",
+          "place": "Ribeirão Preto, Brazil",
+          "description": "Built tools that turn consórcio (pooled credit) business rules into automatic calculations: a credit letter combiner that finds quota combinations for the desired amount and an inventory control for awarded credit letters with final cost calculation. Involved from requirements gathering to maintenance, with API integration, relational databases and Python automations.",
+          "columns": [],
+          "tags": [
+            "Python",
+            "JavaScript",
+            "SQL",
+            "PHP",
+            "REST APIs",
+            "WordPress"
+          ]
+        },
+        {
+          "title": "Academic projects, extension and hackathons",
+          "organization": "Centro Universitário Barão de Mauá · Senac",
+          "period": "2019 — present",
+          "start": "2019",
+          "place": "Academic and competitions",
+          "description": "Requirements analysis, data modeling, prototyping and development in multidisciplinary teams, always starting from a real problem: restaurant ordering (Kiosk by F.I.R.M.A.), ingredient purchasing (BARGANHA) and management for ABA therapy clinics (L.U.M.E.).",
+          "columns": [],
+          "tags": [
+            "Requirements analysis",
+            "Figma",
+            "Next.js",
+            "React",
+            "Supabase"
+          ]
+        }
+      ]
+    },
+    "skills": {
+      "intro": "Grouped by the kind of problem they help solve. The indicator shows where each one has been used, not a proficiency percentage.",
+      "groups": [
+        {
+          "title": "Data and databases",
+          "description": "Query, cross-check and interpret information.",
+          "skills": [
+            {
+              "name": "SQL",
+              "level": 3
+            },
+            {
+              "name": "PostgreSQL",
+              "level": 3
+            },
+            {
+              "name": "Python",
+              "level": 3
+            },
+            {
+              "name": "MySQL",
+              "level": 2
+            },
+            {
+              "name": "Pandas",
+              "level": 2
+            },
+            {
+              "name": "Matplotlib",
+              "level": 2
+            },
+            {
+              "name": "BigQuery",
+              "level": 2
+            },
+            {
+              "name": "Power BI",
+              "level": 2
+            }
+          ]
+        },
+        {
+          "title": "Systems and integrations",
+          "description": "Connect applications and structure data.",
+          "skills": [
+            {
+              "name": "CRM integration",
+              "level": 3
+            },
+            {
+              "name": "REST APIs",
+              "level": 3
+            },
+            {
+              "name": "Data modeling",
+              "level": 2
+            },
+            {
+              "name": "Systems architecture",
+              "level": 2
+            },
+            {
+              "name": "Supabase",
+              "level": 2
+            },
+            {
+              "name": "Laravel",
+              "level": 2
+            },
+            {
+              "name": "ASP.NET Core",
+              "level": 2
+            }
+          ]
+        },
+        {
+          "title": "Automation",
+          "description": "Reduce repetitive work and manual errors.",
+          "skills": [
+            {
+              "name": "Python",
+              "level": 3
+            },
+            {
+              "name": "JavaScript",
+              "level": 3
+            },
+            {
+              "name": "TypeScript",
+              "level": 3
+            },
+            {
+              "name": "n8n",
+              "level": 1
+            },
+            {
+              "name": "Power Automate",
+              "level": 2
+            }
+          ]
+        },
+        {
+          "title": "Development",
+          "description": "Build the solutions.",
+          "skills": [
+            {
+              "name": "JavaScript",
+              "level": 3
+            },
+            {
+              "name": "PHP",
+              "level": 3
+            },
+            {
+              "name": "HTML and CSS",
+              "level": 3
+            },
+            {
+              "name": "TypeScript",
+              "level": 3
+            },
+            {
+              "name": "React · Next.js",
+              "level": 2
+            },
+            {
+              "name": "Vue · Angular",
+              "level": 2
+            },
+            {
+              "name": "C#",
+              "level": 2
+            },
+            {
+              "name": "Java · C++",
+              "level": 1
+            }
+          ]
+        },
+        {
+          "title": "Infrastructure and tools",
+          "description": "Version, package and prototype.",
+          "skills": [
+            {
+              "name": "Git and GitHub",
+              "level": 3
+            },
+            {
+              "name": "Figma",
+              "level": 3
+            },
+            {
+              "name": "Docker",
+              "level": 2
+            },
+            {
+              "name": "GitHub Actions",
+              "level": 2
+            },
+            {
+              "name": "Linux",
+              "level": 1
+            }
+          ]
+        },
+        {
+          "title": "Analysis and method",
+          "description": "What comes before the code.",
+          "skills": [
+            {
+              "name": "Requirements analysis",
+              "level": 3
+            },
+            {
+              "name": "Process analysis",
+              "level": 3
+            },
+            {
+              "name": "Handling inconsistencies",
+              "level": 3
+            },
+            {
+              "name": "Automated testing",
+              "level": 2
+            },
+            {
+              "name": "UX and prototyping",
+              "level": 2
+            }
+          ]
+        }
+      ]
+    },
+    "about": {
+      "intro": "I'm Nicollas Andreas, a Computer Science student at Centro Universitário Barão de Mauá with a technical degree in IT from Senac.",
+      "paragraphs": [
+        "I started in software development, building websites, systems and automations for clients and academic projects.",
+        "Over time I realized that the part of the work that hooks me happens before the code: finding out why two systems disagree about the same customer, why a report doesn't add up or at which step a record was misclassified. Today, in the Digital Certification department, I work precisely on that layer, with SQL, PostgreSQL, CRM integration and routine automation.",
+        "That's why I'm steering my career toward systems and data analysis, with special attention to information quality and integrity, security and risk prevention. I'm also interested in psychology and human behavior, which help explain how people read information, use interfaces and make decisions inside a system.",
+        "Programming remains a central part of my education, but as a means: to investigate, test hypotheses and build what makes a process more reliable."
+      ],
+      "interests": [
+        "Data quality",
+        "Process analysis",
+        "Information security",
+        "Privacy",
+        "Human behavior",
+        "Operational intelligence"
+      ]
+    },
+    "education": {
+      "items": [
+        {
+          "period": "Apr 2026",
+          "title": "Hack Barão 2026 — 2nd place overall",
+          "detail": "Team F.I.R.M.A., with the BARGANHA project.",
+          "tag": "Award",
+          "highlight": true
+        },
+        {
+          "period": "2024 — present",
+          "title": "Bachelor's in Computer Science",
+          "detail": "Centro Universitário Barão de Mauá · Ribeirão Preto, Brazil",
+          "tag": "Degree",
+          "highlight": false
+        },
+        {
+          "period": "2021 — 2023",
+          "title": "IT Technician (technical degree)",
+          "detail": "Senac",
+          "tag": "Technical",
+          "highlight": false
+        },
+        {
+          "period": "2024",
+          "title": "Artificial Intelligence and Computer Vision Lab (PDI)",
+          "detail": "Centro Universitário Barão de Mauá",
+          "tag": "Research",
+          "highlight": false
+        },
+        {
+          "period": "2025",
+          "title": "Technology and Mental Health Hackathon",
+          "detail": "Centro Universitário Barão de Mauá",
+          "tag": "Hackathon",
+          "highlight": false
+        },
+        {
+          "period": "2024",
+          "title": "Technology in Education Hackathon",
+          "detail": "Centro Universitário Barão de Mauá",
+          "tag": "Hackathon",
+          "highlight": false
+        }
+      ]
+    }
+  },
+  "es": {
+    "hero": {
+      "availability": "Abierto a oportunidades",
+      "location": "Jaboticabal, Brasil · remoto",
+      "roles": [
+        "Analista de Sistemas",
+        "Analista de Datos",
+        "Desarrollador"
+      ],
+      "statement": [
+        "Comprender sistemas. Interpretar datos.",
+        "Anticipar problemas."
+      ],
+      "lead": "Estudiante de Ciencias de la Computación con experiencia práctica en integración de sistemas, bases de datos y automatización. Antes de construir una solución, busco entender el proceso: por dónde pasa la información, dónde se pierde o se contradice y qué puede salir mal en el camino.",
+      "focus": [
+        "Análisis de Sistemas",
+        "Inteligencia de Datos",
+        "Automatización",
+        "Integridad de la Información"
+      ],
+      "status": "En actividad",
+      "facts": [
+        {
+          "label": "Actual",
+          "value": "Agente de Registro",
+          "detail": "Certificación Digital · RV Unitas"
+        },
+        {
+          "label": "Formación",
+          "value": "Ciencias de la Computación",
+          "detail": "Centro Universitário Barão de Mauá"
+        },
+        {
+          "label": "Base técnica",
+          "value": "SQL · PostgreSQL · Python · APIs REST",
+          "detail": ""
+        },
+        {
+          "label": "Destacado",
+          "value": "Hack Barão 2026",
+          "detail": "2.º lugar general"
+        }
+      ]
+    },
+    "profile": {
+      "intro": "Una solución es tan buena como la comprensión del problema que la originó. Mi trabajo sigue cuatro pasos, en este orden.",
+      "pillars": [
+        {
+          "title": "Observar",
+          "lead": "Comprender sistemas, procesos y flujos de información.",
+          "detail": "Quién usa el sistema, de dónde viene cada dato y en qué etapa se crea, se modifica o se consulta."
+        },
+        {
+          "title": "Analizar",
+          "lead": "Interpretar datos, identificar patrones e investigar inconsistencias.",
+          "detail": "Cruzar registros con SQL, comparar lo que dice el sistema con lo que realmente ocurre y entender la causa de la diferencia."
+        },
+        {
+          "title": "Anticipar",
+          "lead": "Reconocer vulnerabilidades, posibles fallas y riesgos operativos.",
+          "detail": "Preguntar qué pasa cuando el dato llega incompleto, duplicado, desactualizado o de una fuente que no debería."
+        },
+        {
+          "title": "Mejorar",
+          "lead": "Desarrollar soluciones y hacer los sistemas más confiables.",
+          "detail": "Automatizar lo repetitivo y convertir verificaciones manuales en reglas que el propio sistema garantiza."
+        }
+      ],
+      "insightTitle": "Los sistemas los operan personas",
+      "insightText": "Me interesa entender cómo alguien lee una pantalla, interpreta un estado y decide el siguiente paso, porque muchas inconsistencias nacen ahí y no en el código. Estudiar el comportamiento humano me ayuda a diseñar flujos que reducen el margen de error en lugar de depender de la atención de quien los usa."
+    },
+    "areas": {
+      "intro": "La programación atraviesa todas ellas, pero como herramienta: para investigar, integrar, automatizar y convertir información en resultados.",
+      "items": [
+        {
+          "title": "Análisis de Sistemas",
+          "badge": "Práctica",
+          "emphasis": true,
+          "description": "Entender cómo funciona un sistema, cómo se conecta con otros y dónde falla.",
+          "items": [
+            "Levantamiento y análisis de requisitos",
+            "Integración entre sistemas",
+            "Modelado y organización de datos",
+            "Arquitectura de aplicaciones",
+            "Identificación de fallas e inconsistencias",
+            "Análisis de procesos y flujos operativos"
+          ]
+        },
+        {
+          "title": "Análisis de Datos",
+          "badge": "Práctica y estudio",
+          "emphasis": true,
+          "description": "Hacer preguntas a los datos y verificar que las respuestas sean confiables antes de usarlas.",
+          "items": [
+            "Consultas SQL",
+            "Exploración e interpretación de datos",
+            "Identificación de patrones e inconsistencias",
+            "Tratamiento y calidad de datos",
+            "Informes e indicadores",
+            "Apoyo a la toma de decisiones"
+          ]
+        },
+        {
+          "title": "Automatización e Inteligencia Operativa",
+          "badge": "Práctica",
+          "emphasis": true,
+          "description": "Eliminar el trabajo repetitivo y las etapas donde el error manual es más probable.",
+          "items": [
+            "Automatización de procesos",
+            "Integración de APIs",
+            "Desarrollo de herramientas internas",
+            "Procesamiento de información",
+            "Optimización de actividades operativas",
+            "Reducción de errores manuales"
+          ]
+        },
+        {
+          "title": "Integridad, Seguridad y Prevención",
+          "badge": "En desarrollo",
+          "emphasis": false,
+          "description": "Área de interés y estudio que ya orienta decisiones en mis proyectos: datos correctos, accesos controlados y fallas previstas.",
+          "items": [
+            "Integridad de la información",
+            "Control de acceso",
+            "Privacidad y protección de datos",
+            "Identificación de vulnerabilidades",
+            "Prevención de fallas operativas",
+            "Trazabilidad y análisis de riesgos"
+          ]
+        }
+      ]
+    },
+    "experience": {
+      "jobs": [
+        {
+          "title": "Agente de Registro — Certificación Digital",
+          "organization": "RV Unitas Administradora e Corretora de Seguros (corredora de seguros)",
+          "period": "Jul 2025 — actualidad",
+          "start": "2025-07",
+          "place": "Jaboticabal, Brasil · presencial",
+          "description": "Trabajo en los procesos de certificación digital (atención, validación documental y emisión) y, al mismo tiempo, en la capa técnica que sostiene esa operación: integración entre sistemas, organización de los datos y automatización de rutinas.",
+          "columns": [
+            {
+              "title": "Datos y análisis",
+              "items": [
+                "Consultas SQL y vistas en PostgreSQL",
+                "Informes de renovaciones por estado, tipo e indicadores",
+                "Identificación de registros duplicados",
+                "Corrección de inconsistencias de clasificación",
+                "Organización y tratamiento de información"
+              ]
+            },
+            {
+              "title": "Sistemas y automatización",
+              "items": [
+                "Implementación e integración del CRM",
+                "Integración entre CRM, sistemas internos y aplicaciones web",
+                "Desarrollo e integración de automatizaciones",
+                "Captura y organización de leads del sitio institucional",
+                "Herramientas internas de apoyo a la operación"
+              ]
+            }
+          ],
+          "tags": [
+            "PostgreSQL",
+            "SQL",
+            "CRM",
+            "APIs REST",
+            "Automatización"
+          ]
+        },
+        {
+          "title": "Desarrollador Full Stack y Soporte de TI",
+          "organization": "Maxcon Consórcios",
+          "period": "Ene 2025 — Jul 2025",
+          "start": "2025-01",
+          "place": "Ribeirão Preto, Brasil",
+          "description": "Desarrollo de herramientas que convierten reglas de negocio del consorcio en cálculos automáticos: un combinador de cartas de crédito que encuentra combinaciones de cuotas para el monto buscado y un control de inventario de cartas adjudicadas con cálculo del costo final. Participación desde el levantamiento de requisitos hasta el mantenimiento, con integración de APIs, bases de datos relacionales y automatizaciones en Python.",
+          "columns": [],
+          "tags": [
+            "Python",
+            "JavaScript",
+            "SQL",
+            "PHP",
+            "APIs REST",
+            "WordPress"
+          ]
+        },
+        {
+          "title": "Proyectos académicos, extensión y hackathons",
+          "organization": "Centro Universitário Barão de Mauá · Senac",
+          "period": "2019 — actualidad",
+          "start": "2019",
+          "place": "Académico y competencias",
+          "description": "Análisis de requisitos, modelado de datos, prototipado y desarrollo en equipos multidisciplinarios, siempre a partir de un problema real: atención en restaurantes (Kiosk by F.I.R.M.A.), negociación de insumos (BARGANHA) y gestión de clínicas ABA (L.U.M.E.).",
+          "columns": [],
+          "tags": [
+            "Análisis de requisitos",
+            "Figma",
+            "Next.js",
+            "React",
+            "Supabase"
+          ]
+        }
+      ]
+    },
+    "skills": {
+      "intro": "Agrupadas por el tipo de problema que ayudan a resolver. El indicador muestra dónde se usó cada una, no un porcentaje de dominio.",
+      "groups": [
+        {
+          "title": "Datos y bases de datos",
+          "description": "Consultar, cruzar e interpretar información.",
+          "skills": [
+            {
+              "name": "SQL",
+              "level": 3
+            },
+            {
+              "name": "PostgreSQL",
+              "level": 3
+            },
+            {
+              "name": "Python",
+              "level": 3
+            },
+            {
+              "name": "MySQL",
+              "level": 2
+            },
+            {
+              "name": "Pandas",
+              "level": 2
+            },
+            {
+              "name": "Matplotlib",
+              "level": 2
+            },
+            {
+              "name": "BigQuery",
+              "level": 2
+            },
+            {
+              "name": "Power BI",
+              "level": 2
+            }
+          ]
+        },
+        {
+          "title": "Sistemas e integraciones",
+          "description": "Conectar aplicaciones y estructurar datos.",
+          "skills": [
+            {
+              "name": "Integración con CRM",
+              "level": 3
+            },
+            {
+              "name": "APIs REST",
+              "level": 3
+            },
+            {
+              "name": "Modelado de datos",
+              "level": 2
+            },
+            {
+              "name": "Arquitectura de sistemas",
+              "level": 2
+            },
+            {
+              "name": "Supabase",
+              "level": 2
+            },
+            {
+              "name": "Laravel",
+              "level": 2
+            },
+            {
+              "name": "ASP.NET Core",
+              "level": 2
+            }
+          ]
+        },
+        {
+          "title": "Automatización",
+          "description": "Reducir trabajo repetitivo y errores manuales.",
+          "skills": [
+            {
+              "name": "Python",
+              "level": 3
+            },
+            {
+              "name": "JavaScript",
+              "level": 3
+            },
+            {
+              "name": "TypeScript",
+              "level": 3
+            },
+            {
+              "name": "n8n",
+              "level": 1
+            },
+            {
+              "name": "Power Automate",
+              "level": 2
+            }
+          ]
+        },
+        {
+          "title": "Desarrollo",
+          "description": "Construir las soluciones.",
+          "skills": [
+            {
+              "name": "JavaScript",
+              "level": 3
+            },
+            {
+              "name": "PHP",
+              "level": 3
+            },
+            {
+              "name": "HTML y CSS",
+              "level": 3
+            },
+            {
+              "name": "TypeScript",
+              "level": 3
+            },
+            {
+              "name": "React · Next.js",
+              "level": 2
+            },
+            {
+              "name": "Vue · Angular",
+              "level": 2
+            },
+            {
+              "name": "C#",
+              "level": 2
+            },
+            {
+              "name": "Java · C++",
+              "level": 1
+            }
+          ]
+        },
+        {
+          "title": "Infraestructura y herramientas",
+          "description": "Versionar, empaquetar y prototipar.",
+          "skills": [
+            {
+              "name": "Git y GitHub",
+              "level": 3
+            },
+            {
+              "name": "Figma",
+              "level": 3
+            },
+            {
+              "name": "Docker",
+              "level": 2
+            },
+            {
+              "name": "GitHub Actions",
+              "level": 2
+            },
+            {
+              "name": "Linux",
+              "level": 1
+            }
+          ]
+        },
+        {
+          "title": "Análisis y método",
+          "description": "Lo que viene antes del código.",
+          "skills": [
+            {
+              "name": "Análisis de requisitos",
+              "level": 3
+            },
+            {
+              "name": "Análisis de procesos",
+              "level": 3
+            },
+            {
+              "name": "Tratamiento de inconsistencias",
+              "level": 3
+            },
+            {
+              "name": "Pruebas automatizadas",
+              "level": 2
+            },
+            {
+              "name": "UX y prototipado",
+              "level": 2
+            }
+          ]
+        }
+      ]
+    },
+    "about": {
+      "intro": "Soy Nicollas Andreas, estudiante de Ciencias de la Computación en el Centro Universitário Barão de Mauá y técnico en Informática por el Senac.",
+      "paragraphs": [
+        "Empecé por el desarrollo de software, construyendo sitios, sistemas y automatizaciones para clientes y proyectos académicos.",
+        "Con el tiempo me di cuenta de que la parte del trabajo que más me atrapa ocurre antes del código: descubrir por qué dos sistemas no coinciden sobre el mismo cliente, por qué un informe no cuadra o en qué etapa un registro se clasificó mal. Hoy, en el área de Certificación Digital, trabajo justamente en esa capa, con SQL, PostgreSQL, integración con CRM y automatización de rutinas.",
+        "Por eso estoy orientando mi carrera hacia el análisis de sistemas y de datos, con especial atención a la calidad y la integridad de la información, la seguridad y la prevención de riesgos. También me interesan la psicología y el comportamiento humano, que ayudan a entender cómo las personas leen la información, usan las interfaces y toman decisiones dentro de un sistema.",
+        "La programación sigue siendo una parte central de mi formación, pero como medio: para investigar, probar hipótesis y construir lo que hace que un proceso sea más confiable."
+      ],
+      "interests": [
+        "Calidad de datos",
+        "Análisis de procesos",
+        "Seguridad de la información",
+        "Privacidad",
+        "Comportamiento humano",
+        "Inteligencia operativa"
+      ]
+    },
+    "education": {
+      "items": [
+        {
+          "period": "Abr 2026",
+          "title": "Hack Barão 2026 — 2.º lugar general",
+          "detail": "Equipo F.I.R.M.A., con el proyecto BARGANHA.",
+          "tag": "Logro",
+          "highlight": true
+        },
+        {
+          "period": "2024 — actualidad",
+          "title": "Licenciatura en Ciencias de la Computación",
+          "detail": "Centro Universitário Barão de Mauá · Ribeirão Preto, Brasil",
+          "tag": "Grado",
+          "highlight": false
+        },
+        {
+          "period": "2021 — 2023",
+          "title": "Técnico en Informática",
+          "detail": "Senac",
+          "tag": "Técnico",
+          "highlight": false
+        },
+        {
+          "period": "2024",
+          "title": "Laboratorio de Inteligencia Artificial y Visión por Computadora (PDI)",
+          "detail": "Centro Universitário Barão de Mauá",
+          "tag": "Investigación",
+          "highlight": false
+        },
+        {
+          "period": "2025",
+          "title": "Hackathon Tecnología y Salud Mental",
+          "detail": "Centro Universitário Barão de Mauá",
+          "tag": "Hackathon",
+          "highlight": false
+        },
+        {
+          "period": "2024",
+          "title": "Hackathon Tecnología en la Educación",
+          "detail": "Centro Universitário Barão de Mauá",
+          "tag": "Hackathon",
+          "highlight": false
+        }
+      ]
+    }
+  },
+  "ko": {
+    "hero": {
+      "availability": "채용 제안 환영",
+      "location": "브라질 자보치카바우 · 원격 근무 가능",
+      "roles": [
+        "시스템 분석가",
+        "데이터 분석가",
+        "개발자"
+      ],
+      "statement": [
+        "시스템을 이해하고, 데이터를 해석하고,",
+        "문제를 미리 예측합니다."
+      ],
+      "lead": "시스템 통합, 데이터베이스, 자동화 실무 경험을 갖춘 컴퓨터공학 전공생입니다. 해결책을 만들기 전에 먼저 프로세스를 이해하려고 합니다. 정보가 어디를 거쳐 흐르는지, 어디에서 누락되거나 서로 어긋나는지, 그리고 그 과정에서 무엇이 잘못될 수 있는지를 살핍니다.",
+      "focus": [
+        "시스템 분석",
+        "데이터 인텔리전스",
+        "자동화",
+        "정보 무결성"
+      ],
+      "status": "재직 중",
+      "facts": [
+        {
+          "label": "현재",
+          "value": "등록 담당자 (Registration Agent)",
+          "detail": "디지털 인증서 부서 · RV Unitas"
+        },
+        {
+          "label": "학력",
+          "value": "컴퓨터공학 전공",
+          "detail": "Centro Universitário Barão de Mauá"
+        },
+        {
+          "label": "핵심 기술",
+          "value": "SQL · PostgreSQL · Python · REST API",
+          "detail": ""
+        },
+        {
+          "label": "수상",
+          "value": "Hack Barão 2026",
+          "detail": "종합 2위"
+        }
+      ]
+    },
+    "profile": {
+      "intro": "좋은 해결책은 문제를 얼마나 깊이 이해했는가에서 시작됩니다. 저는 다음 네 단계를 순서대로 따릅니다.",
+      "pillars": [
+        {
+          "title": "관찰",
+          "lead": "시스템, 프로세스, 정보의 흐름을 이해합니다.",
+          "detail": "누가 시스템을 사용하는지, 각 데이터가 어디에서 오는지, 어느 단계에서 생성·수정·조회되는지 파악합니다."
+        },
+        {
+          "title": "분석",
+          "lead": "데이터를 해석하고 패턴을 찾으며 불일치를 조사합니다.",
+          "detail": "SQL로 레코드를 교차 검증하고, 시스템이 말하는 내용과 실제 상황을 비교해 차이의 원인을 찾습니다."
+        },
+        {
+          "title": "예측",
+          "lead": "취약점, 잠재적 장애, 운영 리스크를 미리 파악합니다.",
+          "detail": "데이터가 누락되거나, 중복되거나, 오래되었거나, 잘못된 출처에서 들어올 때 어떤 일이 생기는지 질문합니다."
+        },
+        {
+          "title": "개선",
+          "lead": "해결책을 만들고 시스템의 신뢰성을 높입니다.",
+          "detail": "반복 작업은 자동화하고, 수작업 확인을 시스템이 스스로 보장하는 규칙으로 바꿉니다."
+        }
+      ],
+      "insightTitle": "시스템을 운영하는 것은 사람입니다",
+      "insightText": "사람이 화면을 어떻게 읽고, 상태 값을 어떻게 해석하며, 다음 행동을 어떻게 결정하는지에 관심이 많습니다. 많은 불일치가 코드가 아니라 바로 그 지점에서 생기기 때문입니다. 인간 행동을 공부하면서 사용자의 주의력에만 기대지 않고 실수의 여지를 줄이는 흐름을 설계하는 데 도움을 받고 있습니다."
+    },
+    "areas": {
+      "intro": "모든 분야에 프로그래밍이 쓰이지만, 어디까지나 도구로서입니다. 조사하고, 연결하고, 자동화하고, 정보를 결과로 바꾸기 위해 사용합니다.",
+      "items": [
+        {
+          "title": "시스템 분석",
+          "badge": "실무 경험",
+          "emphasis": true,
+          "description": "시스템이 어떻게 작동하고, 다른 시스템과 어떻게 연결되며, 어디에서 실패하는지 이해합니다.",
+          "items": [
+            "요구사항 수집 및 분석",
+            "시스템 간 통합",
+            "데이터 모델링 및 구조화",
+            "애플리케이션 아키텍처",
+            "장애 및 불일치 식별",
+            "업무 프로세스 및 운영 흐름 분석"
+          ]
+        },
+        {
+          "title": "데이터 분석",
+          "badge": "실무 및 학습 중",
+          "emphasis": true,
+          "description": "데이터에 질문을 던지고, 그 답을 사용하기 전에 신뢰할 수 있는지 검증합니다.",
+          "items": [
+            "SQL 쿼리",
+            "데이터 탐색 및 해석",
+            "패턴 및 불일치 식별",
+            "데이터 정제 및 품질 관리",
+            "보고서 및 지표",
+            "의사결정 지원"
+          ]
+        },
+        {
+          "title": "자동화 및 운영 인텔리전스",
+          "badge": "실무 경험",
+          "emphasis": true,
+          "description": "반복 작업과 수작업 오류가 생기기 쉬운 단계를 줄입니다.",
+          "items": [
+            "업무 프로세스 자동화",
+            "API 연동",
+            "사내 도구 개발",
+            "정보 처리",
+            "운영 업무 최적화",
+            "수작업 오류 감소"
+          ]
+        },
+        {
+          "title": "무결성, 보안 및 예방",
+          "badge": "역량 개발 중",
+          "emphasis": false,
+          "description": "관심을 갖고 공부하고 있는 분야로, 이미 프로젝트의 의사결정에 반영하고 있습니다. 정확한 데이터, 통제된 접근, 예측된 장애를 지향합니다.",
+          "items": [
+            "정보 무결성",
+            "접근 제어",
+            "개인정보 보호 및 데이터 보호",
+            "취약점 식별",
+            "운영 장애 예방",
+            "추적성 및 리스크 분석"
+          ]
+        }
+      ]
+    },
+    "experience": {
+      "jobs": [
+        {
+          "title": "등록 담당자 — 디지털 인증서 부서",
+          "organization": "RV Unitas Administradora e Corretora de Seguros (보험 중개사)",
+          "period": "2025년 7월 — 현재",
+          "start": "2025-07",
+          "place": "브라질 자보치카바우 · 상주 근무",
+          "description": "디지털 인증서 업무(고객 응대, 서류 검증, 인증서 발급)를 담당하는 동시에, 이 업무를 뒷받침하는 기술 영역도 맡고 있습니다. 시스템 간 통합, 데이터 정리, 반복 업무 자동화가 주요 업무입니다.",
+          "columns": [
+            {
+              "title": "데이터 및 분석",
+              "items": [
+                "PostgreSQL SQL 쿼리 및 뷰 작성",
+                "상태·유형·지표별 인증서 갱신 보고서",
+                "중복 레코드 식별",
+                "분류 불일치 수정",
+                "정보 정리 및 정제"
+              ]
+            },
+            {
+              "title": "시스템 및 자동화",
+              "items": [
+                "CRM 도입 및 연동",
+                "CRM, 사내 시스템, 웹 애플리케이션 간 통합",
+                "자동화 개발 및 연동",
+                "회사 웹사이트 유입 리드 수집 및 정리",
+                "운영 지원용 사내 도구"
+              ]
+            }
+          ],
+          "tags": [
+            "PostgreSQL",
+            "SQL",
+            "CRM",
+            "REST API",
+            "자동화"
+          ]
+        },
+        {
+          "title": "풀스택 개발자 및 IT 지원",
+          "organization": "Maxcon Consórcios",
+          "period": "2025년 1월 — 2025년 7월",
+          "start": "2025-01",
+          "place": "브라질 히베이랑프레투",
+          "description": "브라질식 공동구매 금융(consórcio)의 비즈니스 규칙을 자동 계산으로 구현하는 도구를 개발했습니다. 원하는 금액에 맞는 지분 조합을 찾아 주는 신용장 조합기와, 낙찰된 신용장의 최종 비용을 계산하는 재고 관리 시스템을 만들었습니다. 요구사항 수집부터 유지보수까지 참여했으며 API 연동, 관계형 데이터베이스, Python 자동화를 다뤘습니다.",
+          "columns": [],
+          "tags": [
+            "Python",
+            "JavaScript",
+            "SQL",
+            "PHP",
+            "REST API",
+            "WordPress"
+          ]
+        },
+        {
+          "title": "학내 프로젝트, 산학 연계 활동, 해커톤",
+          "organization": "Centro Universitário Barão de Mauá · Senac",
+          "period": "2019년 — 현재",
+          "start": "2019",
+          "place": "학업 및 대회",
+          "description": "다학제 팀에서 요구사항 분석, 데이터 모델링, 프로토타이핑, 개발을 맡았습니다. 항상 실제 문제에서 출발했습니다. 레스토랑 주문 시스템(Kiosk by F.I.R.M.A.), 식자재 구매 협상(BARGANHA), ABA 치료 클리닉 관리(L.U.M.E.) 등이 있습니다.",
+          "columns": [],
+          "tags": [
+            "요구사항 분석",
+            "Figma",
+            "Next.js",
+            "React",
+            "Supabase"
+          ]
+        }
+      ]
+    },
+    "skills": {
+      "intro": "해결하는 문제의 종류에 따라 묶었습니다. 표시는 숙련도 퍼센트가 아니라 각 도구를 어디에서 사용했는지를 나타냅니다.",
+      "groups": [
+        {
+          "title": "데이터 및 데이터베이스",
+          "description": "정보를 조회하고, 교차 검증하고, 해석합니다.",
+          "skills": [
+            {
+              "name": "SQL",
+              "level": 3
+            },
+            {
+              "name": "PostgreSQL",
+              "level": 3
+            },
+            {
+              "name": "Python",
+              "level": 3
+            },
+            {
+              "name": "MySQL",
+              "level": 2
+            },
+            {
+              "name": "Pandas",
+              "level": 2
+            },
+            {
+              "name": "Matplotlib",
+              "level": 2
+            },
+            {
+              "name": "BigQuery",
+              "level": 2
+            },
+            {
+              "name": "Power BI",
+              "level": 2
+            }
+          ]
+        },
+        {
+          "title": "시스템 및 통합",
+          "description": "애플리케이션을 연결하고 데이터를 구조화합니다.",
+          "skills": [
+            {
+              "name": "CRM 연동",
+              "level": 3
+            },
+            {
+              "name": "REST API",
+              "level": 3
+            },
+            {
+              "name": "데이터 모델링",
+              "level": 2
+            },
+            {
+              "name": "시스템 아키텍처",
+              "level": 2
+            },
+            {
+              "name": "Supabase",
+              "level": 2
+            },
+            {
+              "name": "Laravel",
+              "level": 2
+            },
+            {
+              "name": "ASP.NET Core",
+              "level": 2
+            }
+          ]
+        },
+        {
+          "title": "자동화",
+          "description": "반복 작업과 수작업 오류를 줄입니다.",
+          "skills": [
+            {
+              "name": "Python",
+              "level": 3
+            },
+            {
+              "name": "JavaScript",
+              "level": 3
+            },
+            {
+              "name": "TypeScript",
+              "level": 3
+            },
+            {
+              "name": "n8n",
+              "level": 1
+            },
+            {
+              "name": "Power Automate",
+              "level": 2
+            }
+          ]
+        },
+        {
+          "title": "개발",
+          "description": "해결책을 구현합니다.",
+          "skills": [
+            {
+              "name": "JavaScript",
+              "level": 3
+            },
+            {
+              "name": "PHP",
+              "level": 3
+            },
+            {
+              "name": "HTML 및 CSS",
+              "level": 3
+            },
+            {
+              "name": "TypeScript",
+              "level": 3
+            },
+            {
+              "name": "React · Next.js",
+              "level": 2
+            },
+            {
+              "name": "Vue · Angular",
+              "level": 2
+            },
+            {
+              "name": "C#",
+              "level": 2
+            },
+            {
+              "name": "Java · C++",
+              "level": 1
+            }
+          ]
+        },
+        {
+          "title": "인프라 및 도구",
+          "description": "버전 관리, 패키징, 프로토타이핑.",
+          "skills": [
+            {
+              "name": "Git 및 GitHub",
+              "level": 3
+            },
+            {
+              "name": "Figma",
+              "level": 3
+            },
+            {
+              "name": "Docker",
+              "level": 2
+            },
+            {
+              "name": "GitHub Actions",
+              "level": 2
+            },
+            {
+              "name": "Linux",
+              "level": 1
+            }
+          ]
+        },
+        {
+          "title": "분석 및 방법론",
+          "description": "코드 이전에 하는 일.",
+          "skills": [
+            {
+              "name": "요구사항 분석",
+              "level": 3
+            },
+            {
+              "name": "프로세스 분석",
+              "level": 3
+            },
+            {
+              "name": "데이터 불일치 처리",
+              "level": 3
+            },
+            {
+              "name": "자동화 테스트",
+              "level": 2
+            },
+            {
+              "name": "UX 및 프로토타이핑",
+              "level": 2
+            }
+          ]
+        }
+      ]
+    },
+    "about": {
+      "intro": "Centro Universitário Barão de Mauá에서 컴퓨터공학을 전공하고 있으며, Senac에서 정보기술 기술 과정을 수료한 Nicollas Andreas입니다.",
+      "paragraphs": [
+        "소프트웨어 개발로 시작해 고객과 학내 프로젝트를 위한 웹사이트, 시스템, 자동화 도구를 만들어 왔습니다.",
+        "일을 하면서 제가 가장 몰입하는 부분은 코드를 작성하기 전 단계라는 것을 깨달았습니다. 두 시스템이 같은 고객에 대해 서로 다른 정보를 갖는 이유, 보고서 숫자가 맞지 않는 이유, 어떤 레코드가 어느 단계에서 잘못 분류되었는지를 찾아내는 일입니다. 지금은 디지털 인증서 부서에서 SQL, PostgreSQL, CRM 연동, 업무 자동화를 통해 바로 그 영역을 맡고 있습니다.",
+        "그래서 정보의 품질과 무결성, 보안, 리스크 예방에 특히 주목하며 시스템 분석과 데이터 분석으로 커리어 방향을 잡고 있습니다. 또한 심리학과 인간 행동에도 관심이 있는데, 이는 사람들이 정보를 읽고, 인터페이스를 사용하고, 시스템 안에서 결정을 내리는 방식을 이해하는 데 도움이 됩니다.",
+        "프로그래밍은 여전히 제 역량의 중심이지만, 목적이 아닌 수단입니다. 조사하고, 가설을 검증하고, 프로세스를 더 신뢰할 수 있게 만드는 것을 구현하기 위해 사용합니다."
+      ],
+      "interests": [
+        "데이터 품질",
+        "프로세스 분석",
+        "정보 보안",
+        "개인정보 보호",
+        "인간 행동",
+        "운영 인텔리전스"
+      ]
+    },
+    "education": {
+      "items": [
+        {
+          "period": "2026년 4월",
+          "title": "Hack Barão 2026 — 종합 2위",
+          "detail": "F.I.R.M.A. 팀, BARGANHA 프로젝트로 수상.",
+          "tag": "수상",
+          "highlight": true
+        },
+        {
+          "period": "2024년 — 현재",
+          "title": "컴퓨터공학 학사 과정",
+          "detail": "Centro Universitário Barão de Mauá · 브라질 히베이랑프레투",
+          "tag": "학사",
+          "highlight": false
+        },
+        {
+          "period": "2021년 — 2023년",
+          "title": "정보기술 기술 과정 수료",
+          "detail": "Senac",
+          "tag": "기술 과정",
+          "highlight": false
+        },
+        {
+          "period": "2024년",
+          "title": "인공지능 및 컴퓨터 비전 연구실 (PDI)",
+          "detail": "Centro Universitário Barão de Mauá",
+          "tag": "연구",
+          "highlight": false
+        },
+        {
+          "period": "2025년",
+          "title": "기술과 정신건강 해커톤",
+          "detail": "Centro Universitário Barão de Mauá",
+          "tag": "해커톤",
+          "highlight": false
+        },
+        {
+          "period": "2024년",
+          "title": "교육 기술 해커톤",
+          "detail": "Centro Universitário Barão de Mauá",
+          "tag": "해커톤",
+          "highlight": false
+        }
+      ]
+    }
+  }
+}

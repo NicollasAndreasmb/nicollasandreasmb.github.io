@@ -55,7 +55,7 @@ const jsonLd = {
         { "@type": "CollegeOrUniversity", name: "Centro Universitário Barão de Mauá" },
         { "@type": "EducationalOrganization", name: "Senac" },
       ],
-      award: t.education.items[0]?.title,
+      award: t.education.items.find((item) => item.highlight)?.title,
       knowsLanguage: ["pt-BR"],
       knowsAbout: [...t.hero.focus, "SQL", "PostgreSQL", "REST APIs", ...t.about.interests],
       sameAs: site.profiles.map((profile) => profile.url),

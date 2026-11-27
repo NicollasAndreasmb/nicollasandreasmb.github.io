@@ -3,7 +3,7 @@
 import type { GetStaticPaths } from "astro";
 import CasePage from "@/views/CasePage.astro";
 import { prefixedLangs, projectsSegmentOf, type PrefixedLang } from "@/i18n";
-import { projectSlugs, type ProjectSlug } from "@/content/projects";
+import { projectSlugs, type ProjectSlug } from "@/lib/content/projects";
 
 export const getStaticPaths = (() =>
   prefixedLangs.flatMap((lang) =>
