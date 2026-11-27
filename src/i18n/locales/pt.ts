@@ -18,7 +18,7 @@ const pt = {
       "Estudante de Ciência da Computação com experiência em integração de sistemas, SQL, PostgreSQL, APIs REST e automação de processos. Conheça meus projetos.",
     projectsTitle: "Projetos e estudos de caso | Nicollas Andreas",
     projectsDescription:
-      "Estudos de caso de Nicollas Andreas: integração de sistemas, análise e qualidade de dados, automação de processos, modelagem de dados e aplicações web — profissionais, acadêmicos e pessoais.",
+      "Estudos de caso em integração de sistemas, qualidade de dados, automação de processos e modelagem de dados: projetos profissionais, acadêmicos e pessoais.",
     caseTitle: "estudo de caso",
     notFoundTitle: "Página não encontrada | Nicollas Andreas",
     ogAlt: "Nicollas Andreas — Analista de Sistemas, Analista de Dados e Desenvolvedor",

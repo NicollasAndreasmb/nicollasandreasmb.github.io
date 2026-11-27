@@ -19,7 +19,12 @@ const optionalList = z.preprocess(
   (value) => (value === undefined || (Array.isArray(value) && value.length === 0) ? null : value),
   z.array(text).nullable(),
 );
-const httpsUrl = z.url().refine((value) => value.startsWith("https://"), "precisa começar com https://");
+/** Largura aproximada no resultado de busca: Hangul/CJK ocupam duas posições. */
+export const displayWidth = (value: string) =>
+  [...value].reduce((width, char) => width + (/[ᄀ-ᇿ　-鿿가-힯＀-￯]/.test(char) ? 2 : 1), 0);
+export const metaDescriptionMax = 160;
+
+const httpsUrl =z.url().refine((value) => value.startsWith("https://"), "precisa começar com https://");
 
 export const categories = ["professional", "academic", "personal", "experimental"] as const;
 export const linkKinds = ["demo", "code", "live", "site", "page"] as const;
@@ -32,6 +37,10 @@ export const projectTextSchema = z.object({
   organization: optionalText,
   areas: z.array(text),
   summary: text,
+  description: optionalText.refine(
+    (value) => value === null || displayWidth(value) <= metaDescriptionMax,
+    `descrição para buscadores acima de ${metaDescriptionMax} caracteres (em coreano, cerca de 80)`,
+  ),
   alt: z.string().default(""),
   context: optionalText,
   problem: optionalText,

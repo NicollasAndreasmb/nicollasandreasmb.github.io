@@ -15,7 +15,9 @@
  *      páginas indexáveis têm um único canonical absoluto e declaram hreflang
  *      para os 4 idiomas e x-default, recíprocos; páginas noindex não têm
  *      canonical;
- *   6. o JSON-LD é JSON válido e usa URLs absolutas;
+ *   6. o JSON-LD é JSON válido e usa URLs absolutas; a meta description de
+ *      cada página indexável tem 70–160 caracteres (Hangul conta 2), está no
+ *      idioma da página e não se repete em outra página;
  *   7. o robots.txt aponta para um sitemap que existe, e o sitemap contém
  *      exatamente os canonicals das páginas indexáveis, sem duplicatas.
  * Ao final, lista o conteúdo pendente declarado nos projetos (aviso).
@@ -28,6 +30,25 @@ import { fileURLToPath } from "node:url";
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const dist = join(root, "dist");
 const origin = "https://nicollasdev.com.br";
+
+const metaRange = { min: 70, max: 160 };
+const metaWidth = (text) =>
+  [...text].reduce((width, char) => width + (/[ᄀ-ᇿ　-鿿가-힯＀-￯]/.test(char) ? 2 : 1), 0);
+const decode = (text) =>
+  text.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
+const latinMarkers = {
+  en: ["the", "and", "with", "of", "for", "to", "in", "by", "an", "into", "from", "that", "whether", "each", "my", "see"],
+  "pt-BR": ["da", "do", "das", "dos", "e", "com", "em", "no", "na", "os", "ao", "pelo", "pela", "um", "uma", "meus", "também", "conheça"],
+  es: ["del", "la", "el", "los", "las", "y", "con", "en", "al", "mis", "un", "una", "conoce", "también"],
+};
+function guessLatinLang(text) {
+  const words = text.toLowerCase().match(/[a-záéíóúâêôãõçñü]+/g) ?? [];
+  const scores = Object.entries(latinMarkers)
+    .map(([lang, markers]) => [lang, words.filter((word) => markers.includes(word)).length])
+    .sort((a, b) => b[1] - a[1]);
+  return scores[0][1] > scores[1][1] ? scores[0][0] : null;
+}
+const descriptions = new Map();
 const errors = [];
 
 if (!existsSync(dist)) {
@@ -66,6 +87,22 @@ for (const file of pages) {
   const canonicals = [...html.matchAll(/<link rel="canonical" href="([^"]+)"/g)].map((m) => m[1]);
   if (noindex && canonicals.length) errors.push(`${name}: página noindex não deve declarar canonical`);
   if (!noindex && canonicals.length !== 1) errors.push(`${name}: deve ter exatamente um canonical`);
+  if (!noindex) {
+    const description = decode(html.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? "").trim();
+    const pageLang = html.match(/<html lang="([^"]+)"/)?.[1];
+    const width = metaWidth(description);
+    if (width < metaRange.min || width > metaRange.max) {
+      errors.push(`${name}: meta description com ${width} caracteres (use ${metaRange.min}–${metaRange.max}; Hangul conta 2)`);
+    }
+    const hasHangul = /[가-힯]/.test(description);
+    if (pageLang === "ko" && !hasHangul) errors.push(`${name}: meta description sem texto em coreano`);
+    if (pageLang !== "ko" && hasHangul) errors.push(`${name}: meta description com coreano em página ${pageLang}`);
+    if (pageLang !== "ko" && guessLatinLang(description) !== pageLang) {
+      errors.push(`${name}: meta description não parece estar em ${pageLang}`);
+    }
+    descriptions.set(description, [...(descriptions.get(description) ?? []), name]);
+  }
+
   for (const url of canonicals) {
     if (!url.startsWith(`${origin}/`) || url.endsWith(".html") || (url !== `${origin}/` && url.endsWith("/"))) errors.push(`${name}: canonical fora do padrão (${url})`);
   }
@@ -159,6 +196,10 @@ for (const [canonical, alts] of hreflangs) {
     if (!back) errors.push(`hreflang ${code} de ${canonical} aponta para ${url}, que não existe`);
     else if (!Object.values(back).includes(canonical)) errors.push(`hreflang não recíproco: ${url} → ${canonical}`);
   }
+}
+
+for (const [description, files] of descriptions) {
+  if (files.length > 1) errors.push(`meta description repetida em ${files.join(", ")}: "${description.slice(0, 60)}…"`);
 }
 
 const robots = existsSync(join(dist, "robots.txt")) ? readFileSync(join(dist, "robots.txt"), "utf8") : "";

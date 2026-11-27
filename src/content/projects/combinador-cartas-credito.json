@@ -26,6 +26,7 @@
       "Processamento de dados"
     ],
     "summary": "Ferramenta que gera combinações de cotas contempladas que atendem ao crédito procurado pelo cliente, com cálculo de valores e filtros, integrada ao site da empresa.",
+    "description": "Ferramenta que gera combinações de cotas contempladas para o crédito procurado pelo cliente, com cálculo de valores e filtros, integrada ao site da empresa.",
     "alt": "Tela do combinador de cartas de crédito",
     "context": "A Maxcon trabalha com cartas de crédito de consórcio contempladas. Um cliente raramente encontra uma única carta com o valor exato de que precisa.",
     "problem": "Encontrar, manualmente, quais cotas somadas chegam ao valor desejado é um trabalho combinatório lento e sujeito a erro.",
@@ -61,6 +62,7 @@
       "Data processing"
     ],
     "summary": "A tool that generates combinations of awarded consórcio quotas matching the credit a customer is looking for, with value calculation and filters, integrated into the company website.",
+    "description": "Tool that finds combinations of awarded consórcio quotas for the credit a customer needs, with value calculation and filters, built into the company website.",
     "alt": "Credit letter combiner screen",
     "context": "Maxcon works with awarded consórcio credit letters. A customer rarely finds a single letter with exactly the amount they need.",
     "problem": "Manually finding which quotas add up to the desired amount is slow, error-prone combinatorial work.",
@@ -96,6 +98,7 @@
       "Procesamiento de datos"
     ],
     "summary": "Herramienta que genera combinaciones de cuotas de consorcio adjudicadas que alcanzan el crédito buscado por el cliente, con cálculo de valores y filtros, integrada al sitio de la empresa.",
+    "description": "Herramienta que combina cuotas de consorcio adjudicadas para el crédito que busca el cliente, con cálculo de valores y filtros, integrada al sitio web.",
     "alt": "Pantalla del combinador de cartas de crédito",
     "context": "Maxcon trabaja con cartas de crédito de consorcio adjudicadas. Es raro que un cliente encuentre una sola carta con el valor exacto que necesita.",
     "problem": "Encontrar manualmente qué cuotas suman el valor deseado es un trabajo combinatorio lento y propenso a errores.",

@@ -85,6 +85,12 @@ collections:
       - { name: organization, label: Organização, widget: string, required: false, i18n: true }
       - { name: areas, label: Áreas, widget: list, i18n: true }
       - { name: summary, label: Resumo, widget: text, i18n: true }
+      - name: description
+        label: Descrição para buscadores (opcional)
+        widget: text
+        required: false
+        i18n: true
+        hint: Texto do Google e das redes sociais. Se ficar vazio, usa o Resumo. Até 160 caracteres (em coreano, cerca de 80); se o Resumo passar disso, preencha aqui uma versão curta.
       - { name: alt, label: Descrição da imagem (texto alternativo), widget: string, required: false, i18n: true }
       - { name: context, label: Contexto, widget: text, required: false, i18n: true }
       - { name: problem, label: Problema identificado, widget: text, required: false, i18n: true }

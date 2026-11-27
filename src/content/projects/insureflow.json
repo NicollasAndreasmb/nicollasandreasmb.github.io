@@ -25,6 +25,7 @@
       "Integridade"
     ],
     "summary": "Sistema de gestão para corretoras de seguros — clientes, apólices, parcelas, sinistros e auditoria — com as regras do negócio garantidas pela aplicação e pelo próprio banco de dados.",
+    "description": "Sistema para corretoras de seguros — clientes, apólices, parcelas, sinistros e auditoria — com regras de negócio garantidas também no banco de dados.",
     "alt": "Dashboard do InsureFlow com indicadores da carteira de apólices",
     "context": "Uma corretora acompanha centenas de apólices de várias seguradoras, cada uma com vigência, parcelas e, às vezes, sinistros em andamento.",
     "problem": "Em planilhas e e-mails, renovações passam do prazo, parcelas atrasadas não são percebidas e não existe registro de quem alterou o quê.",
@@ -76,6 +77,7 @@
       "Integrity"
     ],
     "summary": "Management system for insurance brokerages — clients, policies, installments, claims and audit trail — with business rules enforced by both the application and the database itself.",
+    "description": "Management system for insurance brokerages — clients, policies, installments, claims and audit trail — with business rules enforced in the database too.",
     "alt": "InsureFlow dashboard showing portfolio indicators",
     "context": "A brokerage tracks hundreds of policies from several insurers, each with its coverage period, installments and, sometimes, ongoing claims.",
     "problem": "With spreadsheets and email, renewals miss their deadlines, overdue installments go unnoticed and there is no record of who changed what.",
@@ -127,6 +129,7 @@
       "Integridad"
     ],
     "summary": "Sistema de gestión para corredoras de seguros — clientes, pólizas, cuotas, siniestros y auditoría — con las reglas del negocio garantizadas por la aplicación y por la propia base de datos.",
+    "description": "Sistema de gestión para corredoras de seguros: clientes, pólizas, cuotas, siniestros y auditoría, con reglas de negocio aplicadas también en la base de datos.",
     "alt": "Panel de InsureFlow con los indicadores de la cartera",
     "context": "Una corredora da seguimiento a cientos de pólizas de varias aseguradoras, cada una con su vigencia, cuotas y, a veces, siniestros en curso.",
     "problem": "Con planillas y correos, las renovaciones vencen, las cuotas atrasadas pasan desapercibidas y no queda registro de quién modificó qué.",
@@ -178,6 +181,7 @@
       "무결성"
     ],
     "summary": "보험 중개사를 위한 관리 시스템입니다. 고객, 보험 계약, 분할 납입, 보험금 청구, 감사 기록을 다루며, 비즈니스 규칙을 애플리케이션과 데이터베이스 양쪽에서 보장합니다.",
+    "description": "보험 중개사를 위한 관리 시스템. 고객, 보험 계약, 분할 납입, 보험금 청구, 감사 기록을 다루며 비즈니스 규칙을 애플리케이션과 데이터베이스에서 보장합니다.",
     "alt": "포트폴리오 지표를 보여 주는 InsureFlow 대시보드",
     "context": "보험 중개사는 여러 보험사의 계약 수백 건을 관리하며, 각 계약에는 보장 기간, 분할 납입, 때로는 진행 중인 보험금 청구가 있습니다.",
     "problem": "스프레드시트와 이메일로 관리하면 갱신 기한을 놓치고, 연체된 납입을 알아차리지 못하며, 누가 무엇을 바꿨는지 기록이 남지 않습니다.",

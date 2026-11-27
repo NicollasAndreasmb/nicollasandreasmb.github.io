@@ -13,7 +13,7 @@ const en: Dictionary = {
       "Computer Science student with experience in systems integration, SQL, PostgreSQL, REST APIs and process automation. See my background and projects.",
     projectsTitle: "Projects and case studies | Nicollas Andreas",
     projectsDescription:
-      "Case studies by Nicollas Andreas: systems integration, data analysis and data quality, process automation, data modeling and web applications — professional, academic and personal.",
+      "Case studies in systems integration, data quality, process automation and data modeling: professional, academic and personal projects.",
     caseTitle: "case study",
     notFoundTitle: "Page not found | Nicollas Andreas",
     ogAlt: "Nicollas Andreas — Systems Analyst, Data Analyst and Developer",

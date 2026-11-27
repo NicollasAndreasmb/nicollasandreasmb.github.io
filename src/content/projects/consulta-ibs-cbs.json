@@ -30,6 +30,7 @@
       "Privacidade"
     ],
     "summary": "Consulta em lote da opção de empresas do Simples Nacional pelo regime regular do IBS e da CBS: recebe uma planilha de CNPJs e devolve a mesma planilha com o resultado de cada empresa.",
+    "description": "Verifica em lote se empresas do Simples Nacional optaram pelo regime regular do IBS e da CBS: recebe uma planilha de CNPJs e devolve o resultado de cada uma.",
     "alt": "",
     "context": "A partir de 2027, empresas do Simples Nacional podem optar por recolher o IBS e a CBS pelo regime regular. Escritórios contábeis, corretoras e equipes comerciais precisam saber quais clientes fizeram essa opção.",
     "problem": "O portal oficial consulta um CNPJ por vez e exige captcha, o que torna inviável conferir carteiras inteiras de clientes.",
@@ -82,6 +83,7 @@
       "Privacy"
     ],
     "summary": "Bulk lookup of whether Brazilian Simples Nacional companies opted into the regular IBS and CBS tax regime: upload a spreadsheet of CNPJs (company tax IDs) and get the same spreadsheet back with each company's result.",
+    "description": "Bulk check of whether Simples Nacional companies opted into Brazil's regular IBS and CBS tax regime: upload a spreadsheet of CNPJs, get each company's result.",
     "alt": "",
     "context": "Starting in 2027, companies under Brazil's Simples Nacional regime can choose to pay the new IBS and CBS taxes under the regular regime. Accounting firms, brokers and sales teams need to know which clients made that choice.",
     "problem": "The official portal checks one CNPJ at a time and requires a captcha, which makes checking entire client portfolios impractical.",
@@ -134,6 +136,7 @@
       "Privacidad"
     ],
     "summary": "Consulta masiva de la opción de empresas brasileñas del Simples Nacional por el régimen regular del IBS y la CBS: recibe una planilla de CNPJ (identificación fiscal) y devuelve la misma planilla con el resultado de cada empresa.",
+    "description": "Consulta masiva de si empresas del Simples Nacional optaron por el régimen regular del IBS y la CBS: sube una planilla de CNPJ y recibe el resultado.",
     "alt": "",
     "context": "A partir de 2027, las empresas del régimen Simples Nacional de Brasil pueden optar por pagar los nuevos tributos IBS y CBS en el régimen regular. Estudios contables, corredoras y equipos comerciales necesitan saber qué clientes tomaron esa opción.",
     "problem": "El portal oficial consulta un CNPJ a la vez y exige captcha, lo que hace inviable verificar carteras completas de clientes.",
@@ -186,6 +189,7 @@
       "개인정보 보호"
     ],
     "summary": "브라질 간이과세 제도(Simples Nacional) 기업이 IBS·CBS 일반 과세를 선택했는지 일괄 조회합니다. CNPJ(사업자 번호) 목록이 담긴 스프레드시트를 올리면 기업별 결과가 추가된 같은 파일을 돌려줍니다.",
+    "description": "브라질 간이과세 기업의 IBS·CBS 일반 과세 선택 여부를 일괄 조회합니다. CNPJ 목록 스프레드시트를 올리면 기업별 결과를 돌려줍니다.",
     "alt": "",
     "context": "2027년부터 브라질 간이과세 제도 기업은 새로운 세금인 IBS와 CBS를 일반 과세 방식으로 납부할지 선택할 수 있습니다. 회계 사무소, 보험 중개사, 영업팀은 어떤 고객이 이 선택을 했는지 알아야 합니다.",
     "problem": "정부 공식 포털은 한 번에 CNPJ 하나만 조회할 수 있고 캡차를 요구하기 때문에, 고객 목록 전체를 확인하는 것은 현실적으로 불가능했습니다.",

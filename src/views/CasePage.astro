@@ -74,7 +74,7 @@ const jsonLd = [
 <BaseLayout
   lang={lang}
   title={`${project.title} — ${t.meta.caseTitle} | ${site.name}`}
-  description={project.summary}
+  description={project.description ?? project.summary}
   alternates={alternatesFor((code) => routes.project(code, slug))}
   image={image ? image.src : undefined}
   imageAlt={project.alt || project.title}

@@ -24,6 +24,7 @@
       "Regras de negócio"
     ],
     "summary": "Plataforma para gestão operacional de cotas de consórcio: centraliza informações, organiza o estoque de cotas e apoia corretores na análise e combinação de oportunidades.",
+    "description": "Plataforma de gestão de cotas de consórcio: centraliza informações, organiza o estoque de cotas e apoia corretores na análise e combinação de oportunidades.",
     "alt": "",
     "context": "No segmento de consórcios, corretores trabalham com estoques de cotas que precisam ser organizados, analisados e combinados para atender ao valor de crédito que cada cliente procura.",
     "problem": null,
@@ -60,6 +61,7 @@
       "Business rules"
     ],
     "summary": "Platform for the operational management of consórcio (pooled credit) quotas: centralizes information, organizes quota inventory and helps brokers analyze and combine opportunities.",
+    "description": "Platform for managing consórcio quotas: centralizes information, organizes quota inventory and helps brokers analyze and combine opportunities.",
     "alt": "",
     "context": "In the consórcio market, brokers work with quota inventories that need to be organized, analyzed and combined to match the credit amount each client is looking for.",
     "problem": null,
@@ -96,6 +98,7 @@
       "Reglas de negocio"
     ],
     "summary": "Plataforma para la gestión operativa de cuotas de consorcio: centraliza la información, organiza el inventario de cuotas y ayuda a los corredores a analizar y combinar oportunidades.",
+    "description": "Plataforma de gestión de cuotas de consorcio: centraliza la información, organiza el inventario y ayuda a los corredores a analizar y combinar oportunidades.",
     "alt": "",
     "context": "En el mercado de consorcios, los corredores trabajan con inventarios de cuotas que deben organizarse, analizarse y combinarse para alcanzar el monto de crédito que busca cada cliente.",
     "problem": null,

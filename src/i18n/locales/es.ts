@@ -11,10 +11,10 @@ const es: Dictionary = {
   meta: {
     homeTitle: "Nicollas Andreas | Analista de Sistemas",
     homeDescription:
-      "Estudiante de Ciencias de la Computación con experiencia en integración de sistemas, SQL, PostgreSQL, APIs REST y automatización de procesos. Conoce mis proyectos.",
+      "Estudiante de Ciencias de la Computación con experiencia en integración de sistemas, SQL, PostgreSQL, APIs REST y automatización de procesos.",
     projectsTitle: "Proyectos y casos de estudio | Nicollas Andreas",
     projectsDescription:
-      "Casos de estudio de Nicollas Andreas: integración de sistemas, análisis y calidad de datos, automatización de procesos, modelado de datos y aplicaciones web — profesionales, académicos y personales.",
+      "Casos de estudio en integración de sistemas, calidad de datos, automatización y modelado de datos: proyectos profesionales, académicos y personales.",
     caseTitle: "caso de estudio",
     notFoundTitle: "Página no encontrada | Nicollas Andreas",
     ogAlt: "Nicollas Andreas — Analista de Sistemas, Analista de Datos y Desarrollador",

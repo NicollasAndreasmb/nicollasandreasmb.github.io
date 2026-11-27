@@ -22,6 +22,7 @@
       "Processos"
     ],
     "summary": "Consultas, relatórios e integrações que conectam CRM, sistemas internos e PostgreSQL para acompanhar renovações de certificados digitais e tratar inconsistências nos registros.",
+    "description": "Consultas, relatórios e integrações entre CRM, sistemas internos e PostgreSQL para acompanhar renovações de certificados digitais e tratar inconsistências.",
     "alt": "",
     "context": "O setor de Certificação Digital lida com emissões, validações documentais e renovações de certificados. As informações de clientes e pedidos circulam entre CRM, sistemas internos, aplicações web e banco de dados, e precisam estar coerentes entre si para que o acompanhamento das renovações funcione.",
     "problem": "Com informações distribuídas em mais de um sistema, surgiam registros duplicados e classificações divergentes, o que dificultava saber com segurança quais certificados estavam próximos da renovação e em qual situação estavam.",
@@ -61,6 +62,7 @@
       "Processes"
     ],
     "summary": "Queries, reports and integrations connecting the CRM, internal systems and PostgreSQL to track digital certificate renewals and fix inconsistencies in the records.",
+    "description": "Queries, reports and integrations linking the CRM, internal systems and PostgreSQL to track digital certificate renewals and fix inconsistent records.",
     "alt": "",
     "context": "The Digital Certification department handles certificate issuance, document validation and renewals. Customer and order information flows between the CRM, internal systems, web applications and the database, and it has to stay consistent for renewal tracking to work.",
     "problem": "With information spread across more than one system, duplicate records and conflicting classifications appeared, making it hard to know reliably which certificates were close to renewal and what state they were in.",
@@ -100,6 +102,7 @@
       "Procesos"
     ],
     "summary": "Consultas, informes e integraciones que conectan el CRM, los sistemas internos y PostgreSQL para dar seguimiento a las renovaciones de certificados digitales y corregir inconsistencias en los registros.",
+    "description": "Consultas, informes e integraciones entre CRM, sistemas internos y PostgreSQL para seguir renovaciones de certificados digitales y corregir inconsistencias.",
     "alt": "",
     "context": "El área de Certificación Digital gestiona emisiones, validaciones documentales y renovaciones de certificados. La información de clientes y pedidos circula entre el CRM, los sistemas internos, las aplicaciones web y la base de datos, y debe ser coherente para que el seguimiento de las renovaciones funcione.",
     "problem": "Con la información distribuida en más de un sistema, aparecían registros duplicados y clasificaciones divergentes, lo que dificultaba saber con certeza qué certificados estaban próximos a renovarse y en qué estado se encontraban.",
