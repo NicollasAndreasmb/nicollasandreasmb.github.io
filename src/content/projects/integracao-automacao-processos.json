@@ -44,6 +44,8 @@
       "TypeScript",
       "JavaScript",
       "Laravel",
+      "Next.js",
+      "Supabase",
       "Google Sheets",
       "Google Agenda",
       "Power BI",
@@ -51,6 +53,7 @@
     ],
     "decisions": [
       "Views no PostgreSQL para as consultas recorrentes: a lógica de cruzamento fica em um só lugar, os relatórios sempre refletem os dados atuais do banco e ninguém precisa reescrever ou colar comandos a cada consulta.",
+      "Banco em camadas, no conceito de data warehouse: as importações entram em staging, passam por normalização e validação e só então chegam à base consolidada usada nos relatórios.",
       "Código e no-code combinados: integrações em TypeScript, JavaScript e Laravel, junto com ferramentas no-code, para automatizar etapas de renovação, agendamentos e rotinas diárias do setor ligadas aos atendimentos, reduzindo a sobrecarga da equipe.",
       "Integração com Google Sheets, Google Agenda e Power BI."
     ],
@@ -104,6 +107,8 @@
       "TypeScript",
       "JavaScript",
       "Laravel",
+      "Next.js",
+      "Supabase",
       "Google Sheets",
       "Google Calendar",
       "Power BI",
@@ -111,6 +116,7 @@
     ],
     "decisions": [
       "PostgreSQL views for recurring queries: the cross-referencing logic lives in one place, reports always reflect the current data in the database, and no one has to rewrite or paste commands for each query.",
+      "Layered database following the data warehouse concept: imports land in staging, go through normalization and validation, and only then reach the consolidated base used for reporting.",
       "Code and no-code combined: integrations in TypeScript, JavaScript and Laravel, together with no-code tools, to automate renewal steps, scheduling and the team's daily routines tied to customer service, reducing the team's workload.",
       "Integration with Google Sheets, Google Calendar and Power BI."
     ],
@@ -164,6 +170,8 @@
       "TypeScript",
       "JavaScript",
       "Laravel",
+      "Next.js",
+      "Supabase",
       "Google Sheets",
       "Google Calendar",
       "Power BI",
@@ -171,6 +179,7 @@
     ],
     "decisions": [
       "Views en PostgreSQL para las consultas recurrentes: la lógica de cruce queda en un solo lugar, los informes siempre reflejan los datos actuales de la base y nadie necesita reescribir o pegar comandos en cada consulta.",
+      "Base de datos en capas, con el concepto de data warehouse: las importaciones entran en staging, pasan por normalización y validación y solo entonces llegan a la base consolidada usada en los informes.",
       "Código y no-code combinados: integraciones en TypeScript, JavaScript y Laravel, junto con herramientas no-code, para automatizar etapas de renovación, agendamientos y rutinas diarias del sector vinculadas a la atención, reduciendo la sobrecarga del equipo.",
       "Integración con Google Sheets, Google Calendar y Power BI."
     ],
@@ -223,6 +232,8 @@
       "TypeScript",
       "JavaScript",
       "Laravel",
+      "Next.js",
+      "Supabase",
       "Google 스프레드시트",
       "Google 캘린더",
       "Power BI",
@@ -230,6 +241,7 @@
     ],
     "decisions": [
       "반복 조회는 PostgreSQL 뷰로 구성: 데이터 교차 확인 로직을 한곳에서 관리하고, 보고서는 항상 데이터베이스의 최신 데이터를 반영하며, 조회할 때마다 명령어를 다시 작성하거나 붙여 넣을 필요가 없습니다.",
+      "데이터 웨어하우스 개념을 적용한 계층형 데이터베이스: 가져온 데이터는 스테이징을 거쳐 정규화와 검증을 마친 뒤에야 보고서용 통합 데이터베이스에 반영됩니다.",
       "코드와 노코드의 조합: TypeScript, JavaScript, Laravel로 만든 연동과 노코드 도구를 함께 사용해 갱신 절차, 일정 예약, 고객 응대와 연결된 부서의 일상 업무를 자동화하고 팀의 업무 부담을 줄였습니다.",
       "Google 스프레드시트, Google 캘린더, Power BI와 연동했습니다."
     ],
