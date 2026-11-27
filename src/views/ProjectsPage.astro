@@ -25,19 +25,32 @@ const used = (Object.keys(t.projects.categories) as Category[])
   .map((key) => ({ key, label: t.projects.categories[key], count: projects.filter((p) => p.category === key).length }))
   .filter((item) => item.count > 0);
 
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@type": "CollectionPage",
-  name: t.projectsPage.title,
-  url: new URL(routes.projects(lang), site.url).href,
-  inLanguage: langMeta[lang].htmlLang,
-  author: { "@type": "Person", name: site.fullName, url: `${site.url}/` },
-  hasPart: projects.map((project) => ({
-    "@type": "CreativeWork",
-    name: project.title,
-    url: new URL(routes.project(lang, project.slug), site.url).href,
-  })),
-};
+const url = new URL(routes.projects(lang), site.url).href;
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: t.projectsPage.title,
+    url,
+    inLanguage: langMeta[lang].htmlLang,
+    author: { "@type": "Person", "@id": `${site.url}/#person`, name: site.fullName, url: `${site.url}/` },
+    isPartOf: { "@id": `${site.url}/#website` },
+    hasPart: projects.map((project) => ({
+      "@type": "CreativeWork",
+      name: project.title,
+      url: new URL(routes.project(lang, project.slug), site.url).href,
+    })),
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: t.caseStudy.breadcrumbHome, item: new URL(routes.home(lang), site.url).href },
+      { "@type": "ListItem", position: 2, name: t.caseStudy.breadcrumbProjects, item: url },
+    ],
+  },
+];
 ---
 
 <BaseLayout

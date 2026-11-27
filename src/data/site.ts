@@ -18,6 +18,7 @@ export const site = {
   portrait: "/assets/img/nicollas-retrato.jpg",
   formEndpoint: "https://formsubmit.co/contatonicdev@gmail.com",
   employer: "RV Unitas Administradora e Corretora de Seguros",
+  jobTitle: "Agente de Registro",
   profiles: [
     { id: "linkedin", label: "LinkedIn", url: "https://www.linkedin.com/in/nicollas-andreas-marques-barros-131034263/", detail: "Nicollas Andreas Marques Barros" },
     { id: "github", label: "GitHub", url: "https://github.com/NicollasAndreasmb", detail: "NicollasAndreasmb" },

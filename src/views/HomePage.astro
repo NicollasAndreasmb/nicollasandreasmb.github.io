@@ -39,7 +39,7 @@ const jsonLd = {
       "@id": personId,
       name: site.fullName,
       alternateName: site.name,
-      jobTitle: t.hero.roles.join(" | "),
+      jobTitle: site.jobTitle,
       description: t.meta.personDescription,
       url: `${site.url}/`,
       image: `${site.url}${site.portrait}`,
@@ -70,6 +70,7 @@ const jsonLd = {
     },
     {
       "@type": "ProfilePage",
+      "@id": `${url}#profilepage`,
       url,
       name: t.meta.homeTitle,
       inLanguage: langMeta[lang].htmlLang,

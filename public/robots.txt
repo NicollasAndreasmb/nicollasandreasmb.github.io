@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
-Sitemap: https://nicollasdev.com.br/sitemap.xml
+
+Sitemap: https://nicollasdev.com.br/sitemap-index.xml

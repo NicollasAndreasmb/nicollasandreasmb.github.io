@@ -8,9 +8,9 @@ import type { Dictionary } from "./pt";
 
 const ko: Dictionary = {
   meta: {
-    homeTitle: "Nicollas Andreas | 시스템·데이터 분석가 · SQL, 자동화, 시스템 통합",
+    homeTitle: "Nicollas Andreas | 시스템 분석가",
     homeDescription:
-      "Nicollas Andreas — 시스템 통합, SQL, PostgreSQL, 업무 프로세스 자동화 실무 경험을 갖춘 컴퓨터공학 전공생. 시스템 분석, 데이터 분석, 정보 품질에 집중하고 있습니다.",
+      "시스템 통합, SQL, PostgreSQL, REST API, 업무 프로세스 자동화 실무 경험을 갖춘 컴퓨터공학 전공생. 경력과 프로젝트를 소개합니다.",
     projectsTitle: "프로젝트 및 사례 연구 | Nicollas Andreas",
     projectsDescription:
       "Nicollas Andreas의 사례 연구: 시스템 통합, 데이터 분석 및 데이터 품질, 프로세스 자동화, 데이터 모델링, 웹 애플리케이션 — 실무, 학업, 개인 프로젝트.",

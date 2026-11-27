@@ -82,7 +82,7 @@ const meta = langMeta[lang];
     <link rel="preload" href={plexRegular} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={plexSemibold} as="font" type="font/woff2" crossorigin />
 
-    <link rel="canonical" href={canonical} />
+    {!noindex && <link rel="canonical" href={canonical} />}
     {
       !noindex &&
         langs.map((code) => <link rel="alternate" hreflang={langMeta[code].htmlLang} href={absolute(alternates[code])} />)
@@ -104,13 +104,14 @@ const meta = langMeta[lang];
     <meta property="og:site_name" content={site.name} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonical} />
+    {!noindex && <meta property="og:url" content={canonical} />}
     <meta property="og:image" content={absolute(image)} />
     <meta property="og:image:alt" content={imageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={absolute(image)} />
+    <meta name="twitter:image:alt" content={imageAlt} />
 
     <script is:inline src="/theme-init.js"></script>
     <script is:inline defer data-domain="nicollasdev.com.br" src="https://plausible.io/js/script.js"></script>

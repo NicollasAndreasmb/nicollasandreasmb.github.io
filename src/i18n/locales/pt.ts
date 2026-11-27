@@ -12,9 +12,9 @@
 
 const pt = {
   meta: {
-    homeTitle: "Nicollas Andreas | Analista de Sistemas e Dados · SQL, Automação e Integração",
+    homeTitle: "Nicollas Andreas | Analista de Sistemas",
     homeDescription:
-      "Nicollas Andreas — estudante de Ciência da Computação com experiência em integração de sistemas, SQL, PostgreSQL e automação de processos. Foco em análise de sistemas, análise de dados e qualidade da informação.",
+      "Estudante de Ciência da Computação com experiência em integração de sistemas, SQL, PostgreSQL, APIs REST e automação de processos. Conheça meus projetos.",
     projectsTitle: "Projetos e estudos de caso | Nicollas Andreas",
     projectsDescription:
       "Estudos de caso de Nicollas Andreas: integração de sistemas, análise e qualidade de dados, automação de processos, modelagem de dados e aplicações web — profissionais, acadêmicos e pessoais.",

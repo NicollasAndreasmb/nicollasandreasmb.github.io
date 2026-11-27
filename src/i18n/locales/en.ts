@@ -8,9 +8,9 @@ import type { Dictionary } from "./pt";
 
 const en: Dictionary = {
   meta: {
-    homeTitle: "Nicollas Andreas | Systems & Data Analyst · SQL, Automation and Integration",
+    homeTitle: "Nicollas Andreas | Systems Analyst",
     homeDescription:
-      "Nicollas Andreas — Computer Science student with hands-on experience in systems integration, SQL, PostgreSQL and process automation. Focused on systems analysis, data analysis and information quality.",
+      "Computer Science student with experience in systems integration, SQL, PostgreSQL, REST APIs and process automation. See my background and projects.",
     projectsTitle: "Projects and case studies | Nicollas Andreas",
     projectsDescription:
       "Case studies by Nicollas Andreas: systems integration, data analysis and data quality, process automation, data modeling and web applications — professional, academic and personal.",

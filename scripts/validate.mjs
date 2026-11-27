@@ -11,9 +11,13 @@
  *      CSP em public/_headers);
  *   4. cada projeto de src/content/projects/base.ts tem página em cada idioma
  *      (pt, en, es, ko) e todas estão no sitemap;
- *   5. cada página tem <title>, meta description, canonical e o atributo
- *      lang correto; páginas indexáveis declaram hreflang para os 4 idiomas
- *      e x-default, e os links hreflang são recíprocos.
+ *   5. cada página tem <title>, meta description e o atributo lang correto;
+ *      páginas indexáveis têm um único canonical absoluto e declaram hreflang
+ *      para os 4 idiomas e x-default, recíprocos; páginas noindex não têm
+ *      canonical;
+ *   6. o JSON-LD é JSON válido e usa URLs absolutas;
+ *   7. o robots.txt aponta para um sitemap que existe, e o sitemap contém
+ *      exatamente os canonicals das páginas indexáveis, sem duplicatas.
  * Ao final, lista o conteúdo pendente declarado nos projetos (aviso).
  * ============================================================================ */
 
@@ -23,6 +27,7 @@ import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const dist = join(root, "dist");
+const origin = "https://nicollasdev.com.br";
 const errors = [];
 
 if (!existsSync(dist)) {
@@ -57,7 +62,34 @@ for (const file of pages) {
   }
   if (!/<title>[^<]+<\/title>/.test(html)) errors.push(`${name}: sem <title>`);
   if (!/<meta name="description" content="[^"]+"/.test(html)) errors.push(`${name}: sem meta description`);
-  if (!/<link rel="canonical" href="https:\/\/[^"]+"/.test(html)) errors.push(`${name}: sem canonical`);
+  const noindex = /name="robots" content="noindex/.test(html);
+  const canonicals = [...html.matchAll(/<link rel="canonical" href="([^"]+)"/g)].map((m) => m[1]);
+  if (noindex && canonicals.length) errors.push(`${name}: página noindex não deve declarar canonical`);
+  if (!noindex && canonicals.length !== 1) errors.push(`${name}: deve ter exatamente um canonical`);
+  for (const url of canonicals) {
+    if (!url.startsWith(`${origin}/`) || url.endsWith(".html") || (url !== `${origin}/` && url.endsWith("/"))) errors.push(`${name}: canonical fora do padrão (${url})`);
+  }
+
+  for (const [, body] of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+    let data;
+    try {
+      data = JSON.parse(body);
+    } catch {
+      errors.push(`${name}: JSON-LD inválido`);
+      continue;
+    }
+    const visit = (node) => {
+      if (Array.isArray(node)) return node.forEach(visit);
+      if (!node || typeof node !== "object") return;
+      for (const [key, value] of Object.entries(node)) {
+        if (["url", "item", "@id", "image"].includes(key) && typeof value === "string" && !/^https:\/\//.test(value)) {
+          errors.push(`${name}: JSON-LD "${key}" não é URL absoluta (${value})`);
+        }
+        visit(value);
+      }
+    };
+    visit(data);
+  }
 
   const refs = [
     ...[...html.matchAll(/\s(?:href|src)="([^"]+)"/g)].map((m) => m[1]),
@@ -116,6 +148,32 @@ for (const [canonical, alts] of hreflangs) {
     if (!back) errors.push(`hreflang ${code} de ${canonical} aponta para ${url}, que não existe`);
     else if (!Object.values(back).includes(canonical)) errors.push(`hreflang não recíproco: ${url} → ${canonical}`);
   }
+}
+
+const robots = existsSync(join(dist, "robots.txt")) ? readFileSync(join(dist, "robots.txt"), "utf8") : "";
+const robotsSitemaps = [...robots.matchAll(/^Sitemap:\s*(\S+)/gim)].map((m) => m[1]);
+if (!robotsSitemaps.length) errors.push("robots.txt: sem diretiva Sitemap");
+for (const url of robotsSitemaps) {
+  if (!url.startsWith(`${origin}/`) || !resolveLocal(new URL(url).pathname)) errors.push(`robots.txt: Sitemap ${url} não existe em dist/`);
+}
+if (/^Disallow:\s*\/\s*$/m.test(robots)) errors.push("robots.txt: bloqueia o site inteiro");
+
+const index = existsSync(join(dist, "sitemap-index.xml")) ? readFileSync(join(dist, "sitemap-index.xml"), "utf8") : "";
+if (!index) errors.push("sitemap-index.xml não foi gerado");
+const sitemapFiles = [...index.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+const sitemapUrls = [];
+for (const url of sitemapFiles) {
+  const file = url.startsWith(`${origin}/`) ? resolveLocal(new URL(url).pathname) : null;
+  if (!file) errors.push(`sitemap-index.xml: ${url} não existe em dist/`);
+  else sitemapUrls.push(...[...readFileSync(file, "utf8").matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]));
+}
+if (new Set(sitemapUrls).size !== sitemapUrls.length) errors.push("sitemap: URLs duplicadas");
+const sitemapSet = new Set(sitemapUrls);
+for (const url of sitemapSet) {
+  if (!hreflangs.has(url)) errors.push(`sitemap: ${url} não é o canonical de nenhuma página indexável`);
+}
+for (const canonical of hreflangs.keys()) {
+  if (!sitemapSet.has(canonical)) errors.push(`sitemap: página indexável ${canonical} ausente`);
 }
 
 const pending = [...source.matchAll(/slug: "([^"]+)",[\s\S]*?pending: \[([\s\S]*?)\]/g)]

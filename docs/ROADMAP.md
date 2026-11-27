@@ -25,14 +25,24 @@ _Última atualização: 27/11/2026_
 
 ## 1. Migração do domínio para a Cloudflare (em andamento)
 
-1. [ ] Registro.br: após o prazo de transição, trocar os servidores DNS pelos
+1. [x] Registro.br: após o prazo de transição, trocar os servidores DNS pelos
        dois nameservers da Cloudflare. **Deixar os campos de DNSSEC (DS) em
        branco** (hoje não há DS publicado no `.br`).
-2. [ ] Cloudflare: esperar o domínio ficar **Ativo**.
-3. [ ] Worker `nicollasdev` → Configurações → Domínios e rotas → Domínio
+2. [x] Cloudflare: esperar o domínio ficar **Ativo**.
+3. [x] Worker `nicollasdev` → Configurações → Domínios e rotas → Domínio
        personalizado: `nicollasdev.com.br` e `www.nicollasdev.com.br`.
 4. [ ] SSL/TLS: modo **Full (strict)**, **Always Use HTTPS** e
-       **Automatic HTTPS Rewrites** ligados.
+       **Automatic HTTPS Rewrites** ligados. Hoje `http://nicollasdev.com.br`
+       responde 200 sem redirecionar para HTTPS.
+4.1 [ ] Rules → Redirect Rules → regra única: quando
+       `http.host eq "www.nicollasdev.com.br"`, redirecionar (301, dinâmico)
+       para `concat("https://nicollasdev.com.br", http.request.uri.path)` com
+       **Preserve query string**. Hoje o `www` serve o site inteiro com 200
+       (conteúdo duplicado). Conferir com
+       `curl -I "https://www.nicollasdev.com.br/en/projects?x=1"`.
+4.2 [ ] Google Search Console e Bing Webmaster Tools: verificar o domínio
+       (registro TXT ou propriedade de domínio) e enviar
+       `https://nicollasdev.com.br/sitemap-index.xml`.
 5. [ ] Conferir no domínio final: cabeçalhos (CSP, HSTS, X-Frame-Options),
        páginas dos 4 idiomas, 404 e currículo.
 6. [ ] Desligar o GitHub Pages: variável de repositório
