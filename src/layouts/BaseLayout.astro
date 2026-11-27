@@ -115,11 +115,12 @@ const meta = langMeta[lang];
     <script is:inline src="/theme-init.js"></script>
     <script is:inline defer data-domain="nicollasdev.com.br" src="https://plausible.io/js/script.js"></script>
 
-    {structured.map((data) => <script type="application/ld+json" set:html={JSON.stringify(data)} />)}
+    {structured.map((data) => <script type="application/ld+json" set:html={JSON.stringify(data).replace(/</g, "\\u003c")} />)}
     <slot name="head" />
   </head>
   <body>
     <a class="skip-link" href="#conteudo">{t.a11y.skip}</a>
+    <div class="scroll-progress" aria-hidden="true"></div>
     <Header lang={lang} alternates={alternates} isHome={isHome} section={section} />
 
     <main id="conteudo">

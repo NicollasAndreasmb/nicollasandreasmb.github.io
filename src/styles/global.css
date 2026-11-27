@@ -1832,6 +1832,7 @@ p {
 /* === Impressão === */
 @media print {
   .site-header,
+  .scroll-progress,
   .to-top,
   .carousel-bar,
   .contact-form,
@@ -1868,6 +1869,159 @@ p {
   transform: none;
 }
 
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes rise-scale {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes grow-x {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes pulse-ok {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--ok) 50%, transparent);
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 7px transparent;
+  }
+}
+
+@keyframes scroll-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Entrada da apresentação: os blocos do texto sobem em sequência e o
+   cartão de perfil aparece logo depois. "backwards" só segura o quadro
+   inicial durante o atraso, sem fixar transform depois da animação. */
+.hero-text > * {
+  animation: rise 0.7s var(--ease) backwards;
+}
+
+.hero-text > :nth-child(2) { animation-delay: 0.08s; }
+.hero-text > :nth-child(3) { animation-delay: 0.16s; }
+.hero-text > :nth-child(4) { animation-delay: 0.24s; }
+.hero-text > :nth-child(5) { animation-delay: 0.32s; }
+.hero-text > :nth-child(6) { animation-delay: 0.4s; }
+.hero-text > :nth-child(7) { animation-delay: 0.48s; }
+
+.profile-card {
+  animation: rise-scale 0.8s var(--ease) 0.3s backwards;
+}
+
+.status-dot {
+  animation: pulse-ok 2.4s ease-out infinite;
+}
+
+/* Itens das seções entram em cascata quando a seção fica visível.
+   A classe e o índice (--i) são aplicados por scripts/scroll-reveal.ts. */
+@media screen {
+  .reveal:not(.visible) .stagger-item {
+    opacity: 0;
+  }
+}
+
+.reveal.visible .stagger-item {
+  animation: rise 0.55s var(--ease) backwards;
+  animation-delay: calc(var(--i, 0) * 70ms + 0.1s);
+}
+
+/* Traços de nível preenchem da esquerda para a direita. */
+.reveal.visible .skill-list .level i {
+  transform-origin: left center;
+  animation: grow-x 0.45s var(--ease) backwards;
+  animation-delay: calc(var(--i, 0) * 70ms + 0.35s);
+}
+
+.reveal.visible .skill-list .level i:nth-child(2) {
+  animation-delay: calc(var(--i, 0) * 70ms + 0.45s);
+}
+
+.reveal.visible .skill-list .level i:nth-child(3) {
+  animation-delay: calc(var(--i, 0) * 70ms + 0.55s);
+}
+
+/* Elevação no hover dos cartões e botões. */
+.project-card,
+.area {
+  transition:
+    border-color 0.25s var(--ease),
+    transform 0.25s var(--ease),
+    box-shadow 0.25s var(--ease);
+}
+
+.project-card:hover,
+.area:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 30px -18px color-mix(in srgb, #000 40%, transparent);
+}
+
+.btn {
+  transition:
+    background 0.2s var(--ease),
+    border-color 0.2s var(--ease),
+    color 0.2s var(--ease),
+    transform 0.2s var(--ease);
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+/* Barra de progresso da leitura, só com CSS (navegadores com
+   scroll-driven animations); nos demais ela simplesmente não aparece. */
+.scroll-progress {
+  display: none;
+}
+
+@supports (animation-timeline: scroll()) {
+  .scroll-progress {
+    display: block;
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 1001;
+    height: 2px;
+    background: var(--accent);
+    transform-origin: left center;
+    transform: scaleX(0);
+    pointer-events: none;
+    animation: scroll-progress linear both;
+    animation-timeline: scroll(root block);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -1878,6 +2032,23 @@ p {
   *::after {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    transition-delay: 0s !important;
+  }
+
+  .status-dot,
+  .scroll-progress {
+    animation: none !important;
+  }
+
+  .scroll-progress {
+    display: none !important;
+  }
+
+  .project-card:hover,
+  .area:hover,
+  .btn:hover {
+    transform: none;
   }
 
   .reveal {
