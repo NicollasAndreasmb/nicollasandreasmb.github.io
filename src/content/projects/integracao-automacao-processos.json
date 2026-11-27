@@ -5,11 +5,7 @@
     "featured": true,
     "confidential": true,
     "links": [],
-    "pending": [
-      "Decisões técnicas (por que views, como as integrações foram desenhadas)",
-      "Resultado comprovado (ex.: volume de registros tratados, tempo economizado)",
-      "Aprendizados"
-    ],
+    "pending": [],
     "image": null,
     "title": "Integração de Sistemas e Automação de Processos",
     "status": "Em andamento",
@@ -44,11 +40,31 @@
       "SQL",
       "APIs REST",
       "Integração com CRM",
-      "Automação de processos"
+      "Automação de processos",
+      "TypeScript",
+      "JavaScript",
+      "Laravel",
+      "Google Sheets",
+      "Google Agenda",
+      "Power BI",
+      "Ferramentas no-code"
     ],
-    "decisions": null,
-    "result": null,
-    "learnings": null
+    "decisions": [
+      "Views no PostgreSQL para as consultas recorrentes: a lógica de cruzamento fica em um só lugar, os relatórios sempre refletem os dados atuais do banco e ninguém precisa reescrever ou colar comandos a cada consulta.",
+      "Código e no-code combinados: integrações em TypeScript, JavaScript e Laravel, junto com ferramentas no-code, para automatizar etapas de renovação, agendamentos e rotinas diárias do setor ligadas aos atendimentos, reduzindo a sobrecarga da equipe.",
+      "Integração com Google Sheets, Google Agenda e Power BI."
+    ],
+    "result": [
+      "Cerca de 700 a 800 registros duplicados identificados e tratados.",
+      "Relatório anual de renovações: de uma manhã inteira de trabalho manual, que exigia alguém com conhecimento de SQL copiando comandos e montando planilhas, para cerca de 30 minutos.",
+      "Relatório mensal pronto em cerca de 5 minutos, sem executar código manualmente.",
+      "Relatórios de renovações gerados diretamente a partir do banco de dados."
+    ],
+    "learnings": [
+      "Aprofundei a escrita de consultas SQL e o uso de views em um ambiente real de trabalho.",
+      "Apliquei na operação do dia a dia o que estudo na graduação em Ciência da Computação.",
+      "Desenvolvi uma forma mais analítica de pensar os problemas do setor."
+    ]
   },
   "en": {
     "title": "Systems Integration and Process Automation",
@@ -84,11 +100,31 @@
       "SQL",
       "REST APIs",
       "CRM integration",
-      "Process automation"
+      "Process automation",
+      "TypeScript",
+      "JavaScript",
+      "Laravel",
+      "Google Sheets",
+      "Google Calendar",
+      "Power BI",
+      "No-code tools"
     ],
-    "decisions": null,
-    "result": null,
-    "learnings": null
+    "decisions": [
+      "PostgreSQL views for recurring queries: the cross-referencing logic lives in one place, reports always reflect the current data in the database, and no one has to rewrite or paste commands for each query.",
+      "Code and no-code combined: integrations in TypeScript, JavaScript and Laravel, together with no-code tools, to automate renewal steps, scheduling and the team's daily routines tied to customer service, reducing the team's workload.",
+      "Integration with Google Sheets, Google Calendar and Power BI."
+    ],
+    "result": [
+      "Around 700 to 800 duplicate records identified and handled.",
+      "Annual renewals report: from a full morning of manual work, which required someone with SQL knowledge copying commands and assembling spreadsheets, to about 30 minutes.",
+      "Monthly report ready in about 5 minutes, without running any code manually.",
+      "Renewal reports generated directly from the database."
+    ],
+    "learnings": [
+      "I deepened my skills in writing SQL queries and using views in a real work environment.",
+      "I applied what I study in my Computer Science degree to day-to-day operations.",
+      "I developed a more analytical way of thinking about the team's problems."
+    ]
   },
   "es": {
     "title": "Integración de Sistemas y Automatización de Procesos",
@@ -124,11 +160,31 @@
       "SQL",
       "APIs REST",
       "Integración con CRM",
-      "Automatización de procesos"
+      "Automatización de procesos",
+      "TypeScript",
+      "JavaScript",
+      "Laravel",
+      "Google Sheets",
+      "Google Calendar",
+      "Power BI",
+      "Herramientas no-code"
     ],
-    "decisions": null,
-    "result": null,
-    "learnings": null
+    "decisions": [
+      "Views en PostgreSQL para las consultas recurrentes: la lógica de cruce queda en un solo lugar, los informes siempre reflejan los datos actuales de la base y nadie necesita reescribir o pegar comandos en cada consulta.",
+      "Código y no-code combinados: integraciones en TypeScript, JavaScript y Laravel, junto con herramientas no-code, para automatizar etapas de renovación, agendamientos y rutinas diarias del sector vinculadas a la atención, reduciendo la sobrecarga del equipo.",
+      "Integración con Google Sheets, Google Calendar y Power BI."
+    ],
+    "result": [
+      "Entre 700 y 800 registros duplicados identificados y tratados, aproximadamente.",
+      "Informe anual de renovaciones: de una mañana entera de trabajo manual, que exigía a alguien con conocimientos de SQL copiando comandos y armando planillas, a unos 30 minutos.",
+      "Informe mensual listo en unos 5 minutos, sin ejecutar código manualmente.",
+      "Informes de renovaciones generados directamente desde la base de datos."
+    ],
+    "learnings": [
+      "Profundicé en la escritura de consultas SQL y el uso de views en un entorno de trabajo real.",
+      "Apliqué en la operación diaria lo que estudio en la carrera de Ciencias de la Computación.",
+      "Desarrollé una forma más analítica de pensar los problemas del sector."
+    ]
   },
   "ko": {
     "title": "시스템 통합 및 업무 프로세스 자동화",
@@ -163,10 +219,30 @@
       "SQL",
       "REST API",
       "CRM 연동",
-      "프로세스 자동화"
+      "프로세스 자동화",
+      "TypeScript",
+      "JavaScript",
+      "Laravel",
+      "Google 스프레드시트",
+      "Google 캘린더",
+      "Power BI",
+      "노코드 도구"
     ],
-    "decisions": null,
-    "result": null,
-    "learnings": null
+    "decisions": [
+      "반복 조회는 PostgreSQL 뷰로 구성: 데이터 교차 확인 로직을 한곳에서 관리하고, 보고서는 항상 데이터베이스의 최신 데이터를 반영하며, 조회할 때마다 명령어를 다시 작성하거나 붙여 넣을 필요가 없습니다.",
+      "코드와 노코드의 조합: TypeScript, JavaScript, Laravel로 만든 연동과 노코드 도구를 함께 사용해 갱신 절차, 일정 예약, 고객 응대와 연결된 부서의 일상 업무를 자동화하고 팀의 업무 부담을 줄였습니다.",
+      "Google 스프레드시트, Google 캘린더, Power BI와 연동했습니다."
+    ],
+    "result": [
+      "중복 레코드 약 700~800건을 찾아 정리했습니다.",
+      "연간 갱신 보고서: SQL을 아는 담당자가 명령어를 복사하고 스프레드시트를 정리하느라 오전 내내 걸리던 수작업이 약 30분으로 줄었습니다.",
+      "월간 보고서는 코드를 직접 실행하지 않고도 약 5분 만에 완성됩니다.",
+      "갱신 보고서를 데이터베이스에서 바로 생성합니다."
+    ],
+    "learnings": [
+      "실제 업무 환경에서 SQL 쿼리 작성과 뷰 활용 능력을 키웠습니다.",
+      "컴퓨터공학 수업에서 배운 내용을 일상 업무에 적용했습니다.",
+      "부서의 문제를 더 분석적으로 바라보는 사고방식을 기르게 되었습니다."
+    ]
   }
 }

@@ -14,11 +14,8 @@
         "url": "https://github.com/NicollasAndreasmb/consulta-ibs-cbs-public"
       }
     ],
-    "pending": [
-      "Aprendizados",
-      "Imagem de capa (captura da tela de resultado)"
-    ],
-    "image": null,
+    "pending": [],
+    "image": "/src/assets/projects/consulta-ibs-cbs.jpg",
     "title": "Consulta IBS/CBS",
     "status": "Publicado · open source",
     "year": "2026",
@@ -31,11 +28,12 @@
     ],
     "summary": "Consulta em lote da opção de empresas do Simples Nacional pelo regime regular do IBS e da CBS: recebe uma planilha de CNPJs e devolve a mesma planilha com o resultado de cada empresa.",
     "description": "Verifica em lote se empresas do Simples Nacional optaram pelo regime regular do IBS e da CBS: recebe uma planilha de CNPJs e devolve o resultado de cada uma.",
-    "alt": "",
-    "context": "A partir de 2027, empresas do Simples Nacional podem optar por recolher o IBS e a CBS pelo regime regular. Escritórios contábeis, corretoras e equipes comerciais precisam saber quais clientes fizeram essa opção.",
+    "alt": "Tela de pré-visualização da Consulta IBS/CBS com os dados das empresas ocultados e o resumo de empresas, duplicidades e consultas necessárias",
+    "context": "A partir de 2027, empresas do Simples Nacional podem optar por recolher o IBS e a CBS pelo regime regular. Escritórios contábeis, corretoras e equipes comerciais precisam saber quais clientes fizeram essa opção. O projeto nasceu de uma necessidade prática: a conferência manual estava acumulando serviço, e surgiu a pergunta se era possível automatizá-la.",
     "problem": "O portal oficial consulta um CNPJ por vez e exige captcha, o que torna inviável conferir carteiras inteiras de clientes.",
     "objective": "Automatizar a conferência de carteiras completas sem contornar nenhuma proteção, usando provedores de dados que expõem essa informação, e sem tirar conclusões que os dados não sustentam.",
     "analysis": [
+      "Pesquisa de APIs públicas capazes de informar a opção pelo regime regular do IBS e da CBS.",
       "Planilhas reais raramente seguem um padrão: a aba, a linha do cabeçalho e as colunas de CNPJ mudam de arquivo para arquivo.",
       "Filiais compartilham a raiz do CNPJ com a matriz, e a opção pelo regime é da pessoa jurídica.",
       "Provedores de dados impõem limites de requisição e podem devolver informação desatualizada.",
@@ -54,7 +52,8 @@
       "Zod",
       "Vitest",
       "Playwright",
-      "GitHub Actions"
+      "GitHub Actions",
+      "Vercel"
     ],
     "decisions": [
       "Conclusões prudentes: \"sem eventos\" nunca é tratado como \"não optou\", e dados antigos da fonte não geram conclusão.",
@@ -67,9 +66,15 @@
     "result": [
       "Aplicação publicada, com código aberto sob licença MIT.",
       "145 testes unitários e 10 testes de ponta a ponta executados no GitHub Actions a cada push.",
-      "Em teste de carga documentado no repositório, atendeu 100 usuários simultâneos sem falhas."
+      "Em teste de carga documentado no repositório, atendeu 100 usuários simultâneos sem falhas.",
+      "Conferência que, feita à mão, consultando CNPJ por CNPJ e atualizando a planilha, poderia levar semanas passou a levar horas, no ritmo permitido pela API pública gratuita: 5 consultas por minuto, cerca de 300 por hora.",
+      "A consulta roda em segundo plano, sem travar outras tarefas, e o progresso fica salvo no navegador."
     ],
-    "learnings": null
+    "learnings": [
+      "Integrar APIs públicas e desenhar o sistema em torno dos limites delas.",
+      "Versionamento com Git e deploy contínuo na Vercel.",
+      "Aprofundar TypeScript em uma aplicação publicada, do código aos testes."
+    ]
   },
   "en": {
     "title": "IBS/CBS Lookup",
@@ -84,11 +89,12 @@
     ],
     "summary": "Bulk lookup of whether Brazilian Simples Nacional companies opted into the regular IBS and CBS tax regime: upload a spreadsheet of CNPJs (company tax IDs) and get the same spreadsheet back with each company's result.",
     "description": "Bulk check of whether Simples Nacional companies opted into Brazil's regular IBS and CBS tax regime: upload a spreadsheet of CNPJs, get each company's result.",
-    "alt": "",
-    "context": "Starting in 2027, companies under Brazil's Simples Nacional regime can choose to pay the new IBS and CBS taxes under the regular regime. Accounting firms, brokers and sales teams need to know which clients made that choice.",
+    "alt": "IBS/CBS Lookup preview screen with company data hidden and the summary of companies, duplicates and required lookups",
+    "context": "Starting in 2027, companies under Brazil's Simples Nacional regime can choose to pay the new IBS and CBS taxes under the regular regime. Accounting firms, brokers and sales teams need to know which clients made that choice. The project came from a practical need: manual checking was piling up work, and the question was whether it could be automated.",
     "problem": "The official portal checks one CNPJ at a time and requires a captcha, which makes checking entire client portfolios impractical.",
     "objective": "Automate checking complete portfolios without bypassing any protection, using data providers that expose this information, and without drawing conclusions the data doesn't support.",
     "analysis": [
+      "Research into public APIs able to report the opt-in to the regular IBS and CBS regime.",
       "Real spreadsheets rarely follow a pattern: the sheet, the header row and the CNPJ columns change from file to file.",
       "Branches share the CNPJ root with the headquarters, and the regime choice belongs to the legal entity.",
       "Data providers impose rate limits and may return outdated information.",
@@ -107,7 +113,8 @@
       "Zod",
       "Vitest",
       "Playwright",
-      "GitHub Actions"
+      "GitHub Actions",
+      "Vercel"
     ],
     "decisions": [
       "Prudent conclusions: \"no events\" is never treated as \"did not opt in\", and stale source data produces no conclusion.",
@@ -120,9 +127,15 @@
     "result": [
       "Application published, with open-source code under the MIT license.",
       "145 unit tests and 10 end-to-end tests run on GitHub Actions on every push.",
-      "In a load test documented in the repository, it served 100 concurrent users without failures."
+      "In a load test documented in the repository, it served 100 concurrent users without failures.",
+      "A check that, done by hand, looking up one CNPJ at a time and updating the spreadsheet, could take weeks now takes hours, at the pace allowed by the free public API: 5 lookups per minute, about 300 per hour.",
+      "The lookup runs in the background without blocking other tasks, and progress is saved in the browser."
     ],
-    "learnings": null
+    "learnings": [
+      "Integrating public APIs and designing the system around their limits.",
+      "Version control with Git and continuous deployment on Vercel.",
+      "Deepening my TypeScript skills in a published application, from code to tests."
+    ]
   },
   "es": {
     "title": "Consulta IBS/CBS",
@@ -137,11 +150,12 @@
     ],
     "summary": "Consulta masiva de la opción de empresas brasileñas del Simples Nacional por el régimen regular del IBS y la CBS: recibe una planilla de CNPJ (identificación fiscal) y devuelve la misma planilla con el resultado de cada empresa.",
     "description": "Consulta masiva sobre si las empresas del Simples Nacional optaron por el régimen regular del IBS y la CBS: sube una planilla de CNPJ y recibe el resultado.",
-    "alt": "",
-    "context": "A partir de 2027, las empresas del régimen Simples Nacional de Brasil pueden optar por pagar los nuevos tributos IBS y CBS en el régimen regular. Estudios contables, corredoras y equipos comerciales necesitan saber qué clientes tomaron esa opción.",
+    "alt": "Pantalla de vista previa de la Consulta IBS/CBS con los datos de las empresas ocultos y el resumen de empresas, duplicados y consultas necesarias",
+    "context": "A partir de 2027, las empresas del régimen Simples Nacional de Brasil pueden optar por pagar los nuevos tributos IBS y CBS en el régimen regular. Estudios contables, corredoras y equipos comerciales necesitan saber qué clientes tomaron esa opción. El proyecto nació de una necesidad práctica: la verificación manual estaba acumulando trabajo, y surgió la pregunta de si era posible automatizarla.",
     "problem": "El portal oficial consulta un CNPJ a la vez y exige captcha, lo que hace inviable verificar carteras completas de clientes.",
     "objective": "Automatizar la verificación de carteras completas sin eludir ninguna protección, usando proveedores de datos que exponen esa información, y sin sacar conclusiones que los datos no respaldan.",
     "analysis": [
+      "Investigación de APIs públicas capaces de informar la opción por el régimen regular del IBS y la CBS.",
       "Las planillas reales rara vez siguen un patrón: la hoja, la fila del encabezado y las columnas de CNPJ cambian de un archivo a otro.",
       "Las sucursales comparten la raíz del CNPJ con la casa matriz, y la opción por el régimen es de la persona jurídica.",
       "Los proveedores de datos imponen límites de solicitudes y pueden devolver información desactualizada.",
@@ -160,7 +174,8 @@
       "Zod",
       "Vitest",
       "Playwright",
-      "GitHub Actions"
+      "GitHub Actions",
+      "Vercel"
     ],
     "decisions": [
       "Conclusiones prudentes: \"sin eventos\" nunca se interpreta como \"no optó\", y los datos antiguos de la fuente no generan conclusiones.",
@@ -173,9 +188,15 @@
     "result": [
       "Aplicación publicada, con código abierto bajo licencia MIT.",
       "145 pruebas unitarias y 10 pruebas de extremo a extremo ejecutadas en GitHub Actions en cada push.",
-      "En una prueba de carga documentada en el repositorio, atendió a 100 usuarios simultáneos sin fallas."
+      "En una prueba de carga documentada en el repositorio, atendió a 100 usuarios simultáneos sin fallas.",
+      "Una verificación que, hecha a mano, consultando CNPJ por CNPJ y actualizando la planilla, podía llevar semanas pasó a llevar horas, al ritmo que permite la API pública gratuita: 5 consultas por minuto, unas 300 por hora.",
+      "La consulta se ejecuta en segundo plano, sin bloquear otras tareas, y el progreso queda guardado en el navegador."
     ],
-    "learnings": null
+    "learnings": [
+      "Integrar APIs públicas y diseñar el sistema en torno a sus límites.",
+      "Control de versiones con Git y despliegue continuo en Vercel.",
+      "Profundizar en TypeScript en una aplicación publicada, del código a las pruebas."
+    ]
   },
   "ko": {
     "title": "IBS/CBS 일괄 조회",
@@ -190,11 +211,12 @@
     ],
     "summary": "브라질 간이과세 제도(Simples Nacional) 기업이 IBS·CBS 일반 과세를 선택했는지 일괄 조회합니다. CNPJ(사업자 번호) 목록이 담긴 스프레드시트를 올리면 기업별 결과가 추가된 같은 파일을 돌려줍니다.",
     "description": "브라질 간이과세 기업의 IBS·CBS 일반 과세 선택 여부를 일괄 조회합니다. CNPJ 목록 스프레드시트를 올리면 기업별 결과를 돌려줍니다.",
-    "alt": "",
-    "context": "2027년부터 브라질 간이과세 제도 기업은 새로운 세금인 IBS와 CBS를 일반 과세 방식으로 납부할지 선택할 수 있습니다. 회계 사무소, 보험 중개사, 영업팀은 어떤 고객이 이 선택을 했는지 알아야 합니다.",
+    "alt": "기업 정보를 가리고 기업 수, 중복, 필요한 조회 수 요약을 보여 주는 IBS/CBS 조회 미리보기 화면",
+    "context": "2027년부터 브라질 간이과세 제도 기업은 새로운 세금인 IBS와 CBS를 일반 과세 방식으로 납부할지 선택할 수 있습니다. 회계 사무소, 보험 중개사, 영업팀은 어떤 고객이 이 선택을 했는지 알아야 합니다. 이 프로젝트는 실제 필요에서 시작되었습니다. 수작업 확인으로 업무가 쌓이자, 이를 자동화할 수 있는지 검토하게 되었습니다.",
     "problem": "정부 공식 포털은 한 번에 CNPJ 하나만 조회할 수 있고 캡차를 요구하기 때문에, 고객 목록 전체를 확인하는 것은 현실적으로 불가능했습니다.",
     "objective": "어떤 보호 장치도 우회하지 않고, 해당 정보를 제공하는 데이터 제공 업체를 이용해 고객 목록 전체를 자동으로 확인하는 것. 또한 데이터가 뒷받침하지 않는 결론은 내리지 않는 것.",
     "analysis": [
+      "IBS·CBS 일반 과세 선택 여부를 제공하는 공개 API 조사.",
       "실제 스프레드시트는 형식이 제각각입니다. 시트, 머리글 행, CNPJ 열의 위치가 파일마다 다릅니다.",
       "지점은 본사와 CNPJ 앞자리를 공유하며, 과세 방식 선택은 법인 단위로 이루어집니다.",
       "데이터 제공 업체는 요청 횟수를 제한하며, 오래된 정보를 반환할 수도 있습니다.",
@@ -213,7 +235,8 @@
       "Zod",
       "Vitest",
       "Playwright",
-      "GitHub Actions"
+      "GitHub Actions",
+      "Vercel"
     ],
     "decisions": [
       "신중한 결론: '이벤트 없음'을 '선택하지 않음'으로 간주하지 않으며, 오래된 출처 데이터로는 결론을 내리지 않습니다.",
@@ -226,8 +249,14 @@
     "result": [
       "MIT 라이선스의 오픈 소스로 애플리케이션 공개.",
       "푸시할 때마다 GitHub Actions에서 단위 테스트 145개와 E2E 테스트 10개 실행.",
-      "저장소에 기록된 부하 테스트에서 동시 사용자 100명을 오류 없이 처리."
+      "저장소에 기록된 부하 테스트에서 동시 사용자 100명을 오류 없이 처리.",
+      "CNPJ를 하나씩 조회하고 스프레드시트를 갱신하는 수작업으로는 몇 주가 걸릴 수 있던 확인 작업이, 무료 공개 API가 허용하는 속도(분당 5건, 시간당 약 300건)로 몇 시간이면 끝납니다.",
+      "조회는 백그라운드에서 실행되어 다른 작업을 막지 않으며, 진행 상황은 브라우저에 저장됩니다."
     ],
-    "learnings": null
+    "learnings": [
+      "공개 API를 연동하고 그 제한에 맞춰 시스템을 설계하는 법.",
+      "Git 버전 관리와 Vercel을 통한 지속적 배포.",
+      "실제로 배포된 애플리케이션에서 코드부터 테스트까지 TypeScript 역량을 키운 경험."
+    ]
   }
 }
