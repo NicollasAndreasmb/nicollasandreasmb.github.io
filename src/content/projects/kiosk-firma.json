@@ -5,11 +5,7 @@
     "featured": true,
     "confidential": false,
     "links": [],
-    "pending": [
-      "Decisões técnicas",
-      "Aprendizados",
-      "Problema validado com o restaurante (confirmar descrição)"
-    ],
+    "pending": [],
     "image": "/src/assets/projects/kiosk.jpg",
     "title": "Kiosk by F.I.R.M.A.",
     "status": "Apresentado",
@@ -23,7 +19,7 @@
     ],
     "summary": "Sistema de atendimento e gestão para restaurantes, com módulos separados de atendimento e administração, criado a partir de uma necessidade observada no Riomar Oriental.",
     "description": "Sistema para restaurantes com módulos separados de atendimento e administração, criado a partir de uma necessidade observada no Riomar Oriental.",
-    "alt": "Capa do projeto Kiosk by F.I.R.M.A.",
+    "alt": "Tela inicial do totem do Riomar Oriental, com o número da mesa e o botão Iniciar Pedido ao lado de uma foto de sushi",
     "context": "Projeto da disciplina Fábrica de Software III, construído a partir de uma necessidade real observada no restaurante Riomar Oriental: modernizar o atendimento e a gestão.",
     "problem": "O processo de pedidos precisava ser digitalizado para dar mais controle à operação e reduzir erros no atendimento.",
     "objective": "Digitalizar o processo de pedidos e dar mais controle à operação, mantendo o uso simples para a equipe do restaurante.",
@@ -42,11 +38,22 @@
       "PostgreSQL",
       "Tailwind CSS"
     ],
-    "decisions": null,
+    "decisions": [
+      "Dois módulos sobre o mesmo banco: o totem do cliente e o painel da equipe leem os mesmos dados no Supabase, então o que a equipe cadastra no painel aparece no totem.",
+      "Totem pensado para o cliente: ele escolhe a experiência (rodízio básico, rodízio premium ou à la carte), navega pelo cardápio por categoria ou busca, vê os detalhes de cada prato e pode trocar de experiência.",
+      "Segurança no banco e nas rotas: Supabase Auth com Row Level Security nas tabelas, rotas do painel protegidas por middleware e login da equipe por nome de usuário, ligado internamente ao e-mail exigido pelo Supabase Auth.",
+      "Cardápio modelado para a operação real: produtos do tipo básico, premium ou à la carte, categorias e subcategorias, várias imagens, porções com preço próprio, planos e promoções em percentual ou valor fixo.",
+      "Cadastro sem atrito: fotos recortadas no próprio navegador antes do envio e máscaras de preço, telefone, CEP e CPF.",
+      "Conexão monitorada: o painel avisa quando fica offline e mantém a conexão com o banco ativa com uma consulta leve a cada 8 minutos."
+    ],
     "result": [
       "Projeto apresentado a professores, colegas e visitantes do curso."
     ],
-    "learnings": null
+    "learnings": [
+      "Levantar requisitos com um cliente real e transformar a operação de um restaurante em modelo de dados.",
+      "Proteger os dados no próprio banco, com Row Level Security, e não só na interface.",
+      "Trabalhar em equipe dividindo um sistema em módulos independentes."
+    ]
   },
   "en": {
     "title": "Kiosk by F.I.R.M.A.",
@@ -60,7 +67,7 @@
       "User experience"
     ],
     "summary": "Ordering and management system for restaurants, with separate customer and admin modules, created from a need observed at Riomar Oriental.",
-    "alt": "Kiosk by F.I.R.M.A. project cover",
+    "alt": "Riomar Oriental kiosk welcome screen, with the table number and the Start Order button next to a sushi photo",
     "context": "Project for the Software Factory III course, built from a real need observed at the Riomar Oriental restaurant: modernizing ordering and management.",
     "problem": "The ordering process needed to be digitized to give the operation more control and reduce service errors.",
     "objective": "Digitize the ordering process and give the operation more control, while keeping it simple for the restaurant staff.",
@@ -79,11 +86,22 @@
       "PostgreSQL",
       "Tailwind CSS"
     ],
-    "decisions": null,
+    "decisions": [
+      "Two modules on the same database: the customer kiosk and the staff panel read the same data in Supabase, so whatever the staff registers in the panel shows up on the kiosk.",
+      "A kiosk designed for the customer: they choose the experience (basic all-you-can-eat, premium all-you-can-eat or à la carte), browse the menu by category or search, see each dish's details and can switch experiences.",
+      "Security in the database and the routes: Supabase Auth with Row Level Security on the tables, panel routes protected by middleware, and staff login by username, mapped internally to the email Supabase Auth requires.",
+      "A menu modeled on real operations: basic, premium or à la carte products, categories and subcategories, multiple images, portions with their own price, plans, and promotions as a percentage or fixed amount.",
+      "Frictionless data entry: photos cropped in the browser before upload, and input masks for price, phone, postal code and CPF.",
+      "Connection awareness: the panel warns when it goes offline and keeps the database connection alive with a light query every 8 minutes."
+    ],
     "result": [
       "Project presented to professors, classmates and visitors."
     ],
-    "learnings": null
+    "learnings": [
+      "Gathering requirements with a real client and turning a restaurant's operation into a data model.",
+      "Protecting data in the database itself, with Row Level Security, not just in the interface.",
+      "Working as a team by splitting a system into independent modules."
+    ]
   },
   "es": {
     "title": "Kiosk by F.I.R.M.A.",
@@ -98,7 +116,7 @@
     ],
     "summary": "Sistema de atención y gestión para restaurantes, con módulos separados de atención y administración, creado a partir de una necesidad observada en Riomar Oriental.",
     "description": "Sistema de atención y gestión para restaurantes, con módulos de atención y administración, creado a partir de una necesidad observada en Riomar Oriental.",
-    "alt": "Portada del proyecto Kiosk by F.I.R.M.A.",
+    "alt": "Pantalla inicial del tótem de Riomar Oriental, con el número de mesa y el botón Iniciar Pedido junto a una foto de sushi",
     "context": "Proyecto de la asignatura Fábrica de Software III, construido a partir de una necesidad real observada en el restaurante Riomar Oriental: modernizar la atención y la gestión.",
     "problem": "El proceso de pedidos debía digitalizarse para dar más control a la operación y reducir errores en la atención.",
     "objective": "Digitalizar el proceso de pedidos y dar más control a la operación, manteniendo un uso sencillo para el equipo del restaurante.",
@@ -117,11 +135,22 @@
       "PostgreSQL",
       "Tailwind CSS"
     ],
-    "decisions": null,
+    "decisions": [
+      "Dos módulos sobre la misma base de datos: el tótem del cliente y el panel del equipo leen los mismos datos en Supabase, así que lo que el equipo registra en el panel aparece en el tótem.",
+      "Tótem pensado para el cliente: elige la experiencia (rodizio básico, rodizio premium o a la carta), recorre el menú por categoría o búsqueda, ve los detalles de cada plato y puede cambiar de experiencia.",
+      "Seguridad en la base de datos y en las rutas: Supabase Auth con Row Level Security en las tablas, rutas del panel protegidas por middleware e inicio de sesión del equipo por nombre de usuario, vinculado internamente al correo que exige Supabase Auth.",
+      "Menú modelado para la operación real: productos básicos, premium o a la carta, categorías y subcategorías, varias imágenes, porciones con precio propio, planes y promociones en porcentaje o valor fijo.",
+      "Registro sin fricción: fotos recortadas en el propio navegador antes de subirlas y máscaras de precio, teléfono, código postal y CPF.",
+      "Conexión monitoreada: el panel avisa cuando queda sin conexión y mantiene activa la conexión con la base de datos con una consulta ligera cada 8 minutos."
+    ],
     "result": [
       "Proyecto presentado a profesores, compañeros y visitantes."
     ],
-    "learnings": null
+    "learnings": [
+      "Levantar requisitos con un cliente real y convertir la operación de un restaurante en un modelo de datos.",
+      "Proteger los datos en la propia base de datos, con Row Level Security, y no solo en la interfaz.",
+      "Trabajar en equipo dividiendo un sistema en módulos independientes."
+    ]
   },
   "ko": {
     "title": "Kiosk by F.I.R.M.A.",
@@ -135,7 +164,7 @@
       "사용자 경험"
     ],
     "summary": "레스토랑을 위한 주문 및 관리 시스템으로, 고객용 주문 모듈과 관리자 모듈을 분리했습니다. Riomar Oriental에서 확인한 실제 필요에서 출발했습니다.",
-    "alt": "Kiosk by F.I.R.M.A. 프로젝트 표지",
+    "alt": "리오마르 오리엔탈 키오스크의 시작 화면. 테이블 번호와 주문 시작 버튼, 그리고 초밥 사진이 보입니다",
     "context": "소프트웨어 팩토리 III 과목 프로젝트로, Riomar Oriental 레스토랑에서 확인한 실제 필요, 즉 주문과 관리 방식의 현대화를 바탕으로 만들었습니다.",
     "problem": "운영을 더 체계적으로 관리하고 주문 응대 중 실수를 줄이려면 주문 절차를 디지털화해야 했습니다.",
     "objective": "레스토랑 직원이 쉽게 쓸 수 있도록 유지하면서, 주문 절차를 디지털화하고 운영 통제를 강화하는 것.",
@@ -154,10 +183,21 @@
       "PostgreSQL",
       "Tailwind CSS"
     ],
-    "decisions": null,
+    "decisions": [
+      "같은 데이터베이스를 쓰는 두 모듈: 고객용 키오스크와 직원용 관리 화면이 Supabase의 같은 데이터를 읽기 때문에, 직원이 관리 화면에 등록한 내용이 키오스크에 바로 나타납니다.",
+      "고객 중심의 키오스크: 고객은 이용 방식(기본 뷔페, 프리미엄 뷔페, 단품 주문)을 고르고, 카테고리나 검색으로 메뉴를 살펴보며, 메뉴별 상세 정보를 확인하고 이용 방식을 바꿀 수 있습니다.",
+      "데이터베이스와 경로 보안: 테이블에 Row Level Security를 적용한 Supabase Auth, 미들웨어로 보호되는 관리 화면 경로, 그리고 Supabase Auth가 요구하는 이메일과 내부적으로 연결된 사용자 이름 로그인.",
+      "실제 운영에 맞춘 메뉴 모델: 기본·프리미엄·단품 상품, 카테고리와 하위 카테고리, 여러 장의 이미지, 가격이 따로 있는 1인분 구성, 요금제, 정률 또는 정액 할인 프로모션.",
+      "간편한 등록: 업로드 전에 브라우저에서 사진을 자르고, 가격·전화번호·우편번호·CPF 입력 마스크를 제공합니다.",
+      "연결 상태 관리: 관리 화면은 오프라인이 되면 알려 주고, 8분마다 가벼운 조회로 데이터베이스 연결을 유지합니다."
+    ],
     "result": [
       "교수진, 동료 학생, 방문객 앞에서 프로젝트 발표."
     ],
-    "learnings": null
+    "learnings": [
+      "실제 고객과 요구사항을 정리하고 식당 운영을 데이터 모델로 옮기는 법.",
+      "화면만이 아니라 데이터베이스 자체에서 Row Level Security로 데이터를 보호하는 법.",
+      "시스템을 독립된 모듈로 나누어 팀으로 협업하는 법."
+    ]
   }
 }

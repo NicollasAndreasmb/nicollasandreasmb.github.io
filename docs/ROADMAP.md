@@ -53,7 +53,7 @@ _Última atualização: 27/11/2026_
        `nicollasdev.com.br/*`. Não remover esse domínio nas configurações.
 7. [ ] Opcional: ativar DNSSEC na Cloudflare e cadastrar o DS no Registro.br.
 
-## 2. Formulário de contato com Cloudflare Turnstile (código pronto)
+## 2. Formulário de contato com Cloudflare Turnstile (publicado; entrega falhando)
 
 Decisão: Turnstile verificado no servidor. O formulário envia para
 `/api/contact` (Worker), que confere o token e só então repassa ao FormSubmit.
@@ -62,14 +62,24 @@ O endereço do FormSubmit saiu da página e virou segredo do Worker.
 1. [x] Rota `/api/contact`, widget `interaction-only` no idioma da página,
        CSP liberando `challenges.cloudflare.com` e sem `formsubmit.co`.
        Testado localmente com as chaves de teste e um FormSubmit simulado.
-2. [ ] Cloudflare → Turnstile → criar widget para `nicollasdev.com.br`
+2. [x] Cloudflare → Turnstile → criar widget para `nicollasdev.com.br`
        (modo Managed); colar a chave pública em `src/data/site.ts`.
-3. [ ] Worker `nicollasdev` → Settings → Variables and Secrets (tipo
+3. [x] Worker `nicollasdev` → Settings → Variables and Secrets (tipo
        *Secret*): `TURNSTILE_SECRET_KEY` e `FORMSUBMIT_ENDPOINT`.
-4. [ ] Usar o **alias** do FormSubmit em `FORMSUBMIT_ENDPOINT`
+4. [x] Usar o **alias** do FormSubmit em `FORMSUBMIT_ENDPOINT`
        (`https://formsubmit.co/ajax/<alias>`): o endereço com o e-mail já é
        público e pode receber spam direto, sem passar pelo Turnstile.
-5. [ ] Publicar e enviar uma mensagem real de teste.
+5. [ ] Publicar e enviar uma mensagem real de teste. **Falhou (27/11):**
+       `/api/contact` respondeu **502**, que o Worker só devolve depois de
+       aprovar o Turnstile: captcha e segredo funcionam, quem recusou foi o
+       FormSubmit no repasse. O alias foi ativado depois disso; testar de
+       novo. Se continuar 502, o FormSubmit não aceita envio vindo de
+       servidor: trocar o repasse por Cloudflare Email Routing (`send_email`
+       no Worker) ou outro serviço de e-mail.
+6. [ ] CSP bloqueia `static.cloudflareinsights.com/beacon.min.js`
+       (Cloudflare Web Analytics, injetado pela própria Cloudflare). Decidir:
+       desligar o Web Analytics no painel (o site já usa Plausible) ou
+       liberar o domínio na CSP.
 
 ## 3. Painel administrativo (concluído)
 
@@ -112,7 +122,47 @@ depoimentos e o status "aberto a oportunidades" sem mexer no código.
        painel gerou o commit `38f6b90`, o JSON saiu no formato esperado (o
        valor mudou nos 4 idiomas), o build passou e o deploy publicou.
 
+## 4. Conteúdo dos estudos de caso (em andamento)
+
+Fluxo combinado: o autor responde em tópicos, o texto é redigido no tom do
+site, traduzido para en/es/ko e aprovado antes do commit. Nada é inventado;
+números só com fonte (o autor ou o repositório). Quando o projeto tem
+repositório, o código é lido para propor análise e decisões técnicas.
+Capturas com dados de clientes são censuradas com barras sólidas (nunca
+desfoque) e conferidas pixel a pixel antes de publicar.
+
+| # | Projeto | Situação |
+| --- | --- | --- |
+| 1 | Integração de Sistemas e Automação de Processos | ✅ completo; capa é um diagrama ilustrativo (sem dados reais) |
+| 2 | Consulta IBS/CBS | ✅ completo; capa com dados de clientes ocultados |
+| 3 | InsureFlow | ✅ completo |
+| 4 | CotaCore | ⏸ pausado pelo autor. Para "estágio atual", usar o repositório `combinacoesCota` (docs/PROJECT_STATUS.md): motor Python com 156 testes, API .NET com 126 testes, PostgreSQL; autenticação ainda não feita. Faltam problema, análise, aprendizados e capa |
+| 5 | Combinador de Cartas de Crédito | ✅ completo (protótipo do CotaCore, repositório `combinacoesCota`) |
+| 6 | Kiosk by F.I.R.M.A. | ✅ completo; totem na branch `riomas-kiosk`, painel na `main` |
+| 7 | BARGANHA | ⏭ **próximo**: análise, decisões técnicas e aprendizados. Verificar se o repositório público `F.I.R.M.A-S-A` é dele |
+| 8 | L.U.M.E. | problema, resultado, aprendizados e capa (repositórios `lume` e `lume-website`) |
+| 9 | Sistema de Estoque Financeiro | análise, decisões técnicas e aprendizados |
+| 10 | Site de Certificação Digital | problema, decisões técnicas e aprendizados |
+| 11 | Site Institucional de Floricultura | problema e aprendizados |
+| 12 | Aplicativo Educacional Infantil | origem (confirmar Hackathon Tecnologia na Educação 2024), resultado e aprendizados |
+
+`npm run validate` lista as pendências de cada projeto (campo "Pendências").
+
+### Currículos (27/11)
+
+PDFs atualizados: `public/assets/curriculo-nicollas-andreas.pdf` (pt) e
+`resume-nicollas-andreas-en.pdf` (en, es, ko). Diferenças entre o currículo e
+o site, ainda não alinhadas (decisão do autor):
+
+- Posicionamento: currículo "Analista de Dados Júnior"; site "Analista de Sistemas".
+- Cargo atual: currículo "Agente de Registro & Suporte Técnico em TI"; site
+  "Agente de Registro — Certificação Digital".
+- Maxcon: currículo "PJ, Remoto"; site "Ribeirão Preto, SP".
+- Competências só no currículo: NumPy, Power Query, ETL, Flask, Django,
+  Node.js, Dart, Jira, Scrum/Kanban. Só no site: Laravel, BigQuery, n8n,
+  Power Automate, GitHub Actions.
+
 ## Outros
 
-- Pendências de conteúdo dos estudos de caso: listadas por
-  `npm run validate` (campo "Pendências" de cada projeto no painel).
+- Melhorias futuras: imagem social própria por estudo de caso; `lastmod` no
+  sitemap a partir da data real de cada alteração.
