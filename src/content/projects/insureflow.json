@@ -10,9 +10,7 @@
         "url": "https://github.com/NicollasAndreasmb/insureflow"
       }
     ],
-    "pending": [
-      "Aprendizados"
-    ],
+    "pending": [],
     "image": "/src/assets/projects/insureflow.jpg",
     "title": "InsureFlow",
     "status": "Concluído",
@@ -27,7 +25,7 @@
     "summary": "Sistema de gestão para corretoras de seguros — clientes, apólices, parcelas, sinistros e auditoria — com as regras do negócio garantidas pela aplicação e pelo próprio banco de dados.",
     "description": "Sistema para corretoras de seguros — clientes, apólices, parcelas, sinistros e auditoria — com regras de negócio garantidas também no banco de dados.",
     "alt": "Dashboard do InsureFlow com indicadores da carteira de apólices",
-    "context": "Uma corretora acompanha centenas de apólices de várias seguradoras, cada uma com vigência, parcelas e, às vezes, sinistros em andamento.",
+    "context": "Uma corretora acompanha centenas de apólices de várias seguradoras, cada uma com vigência, parcelas e, às vezes, sinistros em andamento. A ideia surgiu da minha experiência na área de seguros: ao entender o que um corretor precisa acompanhar no dia a dia, decidi construir um sistema que qualquer corretora pudesse usar para acompanhar os processos dos seus segurados.",
     "problem": "Em planilhas e e-mails, renovações passam do prazo, parcelas atrasadas não são percebidas e não existe registro de quem alterou o quê.",
     "objective": "Reunir a carteira em um só lugar e garantir as regras do negócio de forma que nenhuma via de escrita consiga burlá-las.",
     "analysis": [
@@ -63,7 +61,10 @@
       "Sistema completo e documentado (arquitetura, regras de domínio, decisões e segurança) com ambiente reproduzível em Docker.",
       "Testes automatizados no backend (PHPUnit) e no frontend (Vitest), incluindo testes de autorização por perfil."
     ],
-    "learnings": null
+    "learnings": [
+      "Traduzir a rotina de um corretor de seguros (vigências, parcelas, sinistros e renovações) em regras de sistema.",
+      "Ampliar meu domínio de PHP com Laravel, Vue 3 e PostgreSQL em um sistema completo, do banco de dados à interface."
+    ]
   },
   "en": {
     "title": "InsureFlow",
@@ -79,7 +80,7 @@
     "summary": "Management system for insurance brokerages — clients, policies, installments, claims and audit trail — with business rules enforced by both the application and the database itself.",
     "description": "Management system for insurance brokerages — clients, policies, installments, claims and audit trail — with business rules enforced in the database too.",
     "alt": "InsureFlow dashboard showing portfolio indicators",
-    "context": "A brokerage tracks hundreds of policies from several insurers, each with its coverage period, installments and, sometimes, ongoing claims.",
+    "context": "A brokerage tracks hundreds of policies from several insurers, each with its coverage period, installments and, sometimes, ongoing claims. The idea came from my experience in the insurance field: once I understood what a broker needs to keep track of day to day, I decided to build a system any brokerage could use to follow its policyholders' processes.",
     "problem": "With spreadsheets and email, renewals miss their deadlines, overdue installments go unnoticed and there is no record of who changed what.",
     "objective": "Bring the portfolio together in one place and enforce business rules so that no write path can bypass them.",
     "analysis": [
@@ -115,7 +116,10 @@
       "Complete, documented system (architecture, domain rules, decisions and security) with a reproducible Docker environment.",
       "Automated tests on the backend (PHPUnit) and frontend (Vitest), including authorization tests per role."
     ],
-    "learnings": null
+    "learnings": [
+      "Turning an insurance broker's routine (policy terms, installments, claims and renewals) into system rules.",
+      "Expanding my command of PHP with Laravel, Vue 3 and PostgreSQL in a complete system, from the database to the interface."
+    ]
   },
   "es": {
     "title": "InsureFlow",
@@ -131,7 +135,7 @@
     "summary": "Sistema de gestión para corredoras de seguros — clientes, pólizas, cuotas, siniestros y auditoría — con las reglas del negocio garantizadas por la aplicación y por la propia base de datos.",
     "description": "Sistema de gestión para corredoras de seguros: clientes, pólizas, cuotas, siniestros y auditoría, con reglas de negocio aplicadas también en la base de datos.",
     "alt": "Panel de InsureFlow con los indicadores de la cartera",
-    "context": "Una corredora da seguimiento a cientos de pólizas de varias aseguradoras, cada una con su vigencia, cuotas y, a veces, siniestros en curso.",
+    "context": "Una corredora da seguimiento a cientos de pólizas de varias aseguradoras, cada una con su vigencia, cuotas y, a veces, siniestros en curso. La idea surgió de mi experiencia en el área de seguros: al entender lo que un corredor necesita seguir en el día a día, decidí construir un sistema que cualquier correduría pudiera usar para acompañar los procesos de sus asegurados.",
     "problem": "Con planillas y correos, las renovaciones vencen, las cuotas atrasadas pasan desapercibidas y no queda registro de quién modificó qué.",
     "objective": "Reunir la cartera en un solo lugar y garantizar las reglas del negocio de forma que ninguna vía de escritura pueda eludirlas.",
     "analysis": [
@@ -167,7 +171,10 @@
       "Sistema completo y documentado (arquitectura, reglas de dominio, decisiones y seguridad) con entorno reproducible en Docker.",
       "Pruebas automatizadas en el backend (PHPUnit) y en el frontend (Vitest), incluidas pruebas de autorización por perfil."
     ],
-    "learnings": null
+    "learnings": [
+      "Traducir la rutina de un corredor de seguros (vigencias, cuotas, siniestros y renovaciones) en reglas de sistema.",
+      "Ampliar mi dominio de PHP con Laravel, Vue 3 y PostgreSQL en un sistema completo, de la base de datos a la interfaz."
+    ]
   },
   "ko": {
     "title": "InsureFlow",
@@ -183,7 +190,7 @@
     "summary": "보험 중개사를 위한 관리 시스템입니다. 고객, 보험 계약, 분할 납입, 보험금 청구, 감사 기록을 다루며, 비즈니스 규칙을 애플리케이션과 데이터베이스 양쪽에서 보장합니다.",
     "description": "보험 중개사를 위한 관리 시스템. 고객, 보험 계약, 분할 납입, 보험금 청구, 감사 기록을 다루며 비즈니스 규칙을 애플리케이션과 데이터베이스에서 보장합니다.",
     "alt": "포트폴리오 지표를 보여 주는 InsureFlow 대시보드",
-    "context": "보험 중개사는 여러 보험사의 계약 수백 건을 관리하며, 각 계약에는 보장 기간, 분할 납입, 때로는 진행 중인 보험금 청구가 있습니다.",
+    "context": "보험 중개사는 여러 보험사의 계약 수백 건을 관리하며, 각 계약에는 보장 기간, 분할 납입, 때로는 진행 중인 보험금 청구가 있습니다. 보험 분야에서 일하며 보험 중개인이 매일 확인해야 하는 것들을 이해하게 되었고, 어떤 중개사든 피보험자의 업무 흐름을 관리할 수 있는 시스템을 만들기로 했습니다.",
     "problem": "스프레드시트와 이메일로 관리하면 갱신 기한을 놓치고, 연체된 납입을 알아차리지 못하며, 누가 무엇을 바꿨는지 기록이 남지 않습니다.",
     "objective": "계약 정보를 한곳에 모으고, 어떤 쓰기 경로로도 우회할 수 없도록 비즈니스 규칙을 보장하는 것.",
     "analysis": [
@@ -219,6 +226,9 @@
       "Docker로 재현 가능한 환경과 함께 아키텍처, 도메인 규칙, 설계 결정, 보안을 문서화한 완성된 시스템.",
       "역할별 권한 테스트를 포함한 백엔드(PHPUnit)와 프런트엔드(Vitest) 자동화 테스트."
     ],
-    "learnings": null
+    "learnings": [
+      "보험 중개인의 업무(보험 기간, 분할 납입, 보험금 청구, 갱신)를 시스템 규칙으로 옮기는 법.",
+      "데이터베이스부터 화면까지 완성된 시스템을 만들며 PHP(Laravel), Vue 3, PostgreSQL 역량을 넓힌 경험."
+    ]
   }
 }
