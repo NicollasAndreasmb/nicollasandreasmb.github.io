@@ -5,8 +5,8 @@
 # request: instala dependências, verifica tipos (astro check), gera o site e
 # valida o resultado (links, âncoras, CSP, páginas de projeto, sitemap).
 #
-# Hospedagem principal: Cloudflare Pages, conectado direto ao repositório
-# (build "npm run build", saída "dist"). O deploy no GitHub Pages abaixo é
+# Hospedagem principal: Cloudflare Workers (wrangler.jsonc), conectado ao repositório
+# (build "npm run build", deploy "npx wrangler deploy"). O GitHub Pages abaixo é
 # opcional: para desligá-lo, crie a variável de repositório
 # DEPLOY_GITHUB_PAGES=false (Settings > Secrets and variables > Actions).
 # ============================================================================

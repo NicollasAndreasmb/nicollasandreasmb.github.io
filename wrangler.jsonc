@@ -1,0 +1,18 @@
+// ============================================================================
+// wrangler.jsonc
+// ----------------------------------------------------------------------------
+// Deploy no Cloudflare Workers (somente arquivos estáticos, sem código de
+// servidor). Serve o dist/ gerado pelo "npm run build", aplica
+// public/_headers (CSP, HSTS, cache) e responde URLs inexistentes com o
+// 404.html do site, em vez de uma resposta vazia.
+// Deploy manual: npm run build && npx wrangler deploy
+// ============================================================================
+{
+  "name": "nicollasdev",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  }
+}

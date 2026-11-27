@@ -17,7 +17,7 @@ dados**. Publicado em [nicollasdev.com.br](https://nicollasdev.com.br).
   em coreano, o Hangul usa a fonte do sistema
 - **@astrojs/sitemap**: sitemap gerado a partir das rotas
 - **FormSubmit** (contato), **Plausible** (analytics)
-- **Cloudflare Pages** (hospedagem; cabeçalhos de segurança e cache em `public/_headers`)
+- **Cloudflare Workers** (hospedagem estática; cabeçalhos de segurança e cache em `public/_headers`)
 - **GitHub Actions**: checagem de tipos, build e validação a cada push e PR
 
 ## Estrutura
@@ -69,18 +69,22 @@ npm run validate   # valida dist/
 npm run ci         # check + build + validate
 ```
 
-## Publicar no Cloudflare Pages (plano gratuito)
+## Publicar no Cloudflare Workers (plano gratuito)
 
-1. Cloudflare → **Workers & Pages → Create → Pages → Connect to Git** e
+O site é servido como arquivos estáticos por um Worker, configurado em
+`wrangler.jsonc` (pasta `dist`, `public/_headers` e página 404 própria).
+
+1. Cloudflare → **Workers & Pages → Create → Import a repository** e
    selecione este repositório.
-2. **Framework preset:** Astro · **Build command:** `npm run build` ·
-   **Build output directory:** `dist`.
-3. Em **Environment variables**, defina `NODE_VERSION = 22`.
-4. Em **Custom domains**, adicione `nicollasdev.com.br` (e `www`, se quiser).
-5. `public/_headers` passa a valer (CSP, HSTS, cache imutável de `/_astro/*`).
-6. Cada push na `main` publica; cada PR ganha uma URL de pré-visualização.
-7. Se o GitHub Pages deixar de ser usado, crie a variável de repositório
+2. **Build command:** `npm run build` · **Deploy command:** `npx wrangler deploy`.
+3. Em **Variables**, defina `NODE_VERSION = 22` para o build.
+4. Em **Settings → Domains & Routes**, adicione `nicollasdev.com.br` (e `www`).
+   O domínio precisa estar com o DNS na Cloudflare.
+5. Cada push na `main` publica a nova versão.
+6. Se o GitHub Pages deixar de ser usado, crie a variável de repositório
    `DEPLOY_GITHUB_PAGES=false` para o CI apenas validar.
+
+Deploy manual, sem integração com o Git: `npm run build && npx wrangler deploy`.
 
 Rotas no servidor (por exemplo, um endpoint próprio para o formulário) podem
 ser adicionadas depois com o adapter `@astrojs/cloudflare`, sem reescrever as
