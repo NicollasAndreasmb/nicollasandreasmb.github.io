@@ -56,7 +56,8 @@ async function handleContact(request: Request, env: Env): Promise<Response> {
 
   const origin = request.headers.get("Origin");
   if (!origin || !allowedOrigins.has(origin)) return json(403, { ok: false, error: "origin" });
-  if (!env.TURNSTILE_SECRET_KEY || !env.FORMSUBMIT_ENDPOINT) return json(503, { ok: false, error: "config" });
+  const missing = (["TURNSTILE_SECRET_KEY", "FORMSUBMIT_ENDPOINT"] as const).filter((key) => !env[key]?.trim());
+  if (missing.length) return json(503, { ok: false, error: "config", missing });
 
   let data: FormData;
   try {
