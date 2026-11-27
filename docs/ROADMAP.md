@@ -21,7 +21,7 @@ _Última atualização: 27/11/2026_
 | GitHub Actions (check, build, validate; sem deploy) | Funcionando |
 | Cloudflare Worker `nicollasdev` (Workers Builds ligado à `main`) | No ar em `nicollasdev.com.br` |
 | Cabeçalhos de segurança (`public/_headers`) e página 404 no Worker | Testados e funcionando |
-| Domínio `nicollasdev.com.br` | DNS na Cloudflare, servido pelo Worker; GitHub Pages desligado |
+| Domínio `nicollasdev.com.br` | DNS na Cloudflare, servido pelo Worker; GitHub Pages sem deploy, só redireciona o github.io |
 | SEO técnico (sitemap, canonical, hreflang, JSON-LD) | Concluído no código; pendências externas nos itens 4, 4.1 e 4.2 |
 
 ## 1. Migração do domínio para a Cloudflare (falta só o painel)
@@ -46,8 +46,11 @@ _Última atualização: 27/11/2026_
        `https://nicollasdev.com.br/sitemap-index.xml`.
 5. [x] Conferir no domínio final: cabeçalhos (CSP, HSTS, X-Frame-Options),
        páginas dos 4 idiomas, 404 e currículo.
-6. [x] Desligar o GitHub Pages: deploy removido do `ci.yml`, `public/CNAME`
-       apagado e Pages desativado no repositório.
+6. [x] Desligar o GitHub Pages: deploy removido do `ci.yml` e `public/CNAME`
+       apagado. O GitHub não permite desativar o Pages em repositórios
+       `<usuário>.github.io`; manter o domínio personalizado configurado lá faz
+       `nicollasandreasmb.github.io/*` redirecionar (301) para
+       `nicollasdev.com.br/*`. Não remover esse domínio nas configurações.
 7. [ ] Opcional: ativar DNSSEC na Cloudflare e cadastrar o DS no Registro.br.
 
 ## 2. Formulário de contato (decisão pendente)
