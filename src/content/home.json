@@ -366,7 +366,7 @@
             },
             {
               "name": "Linux",
-              "level": 1
+              "level": 2
             }
           ]
         },
@@ -829,7 +829,7 @@
             },
             {
               "name": "Linux",
-              "level": 1
+              "level": 2
             }
           ]
         },
@@ -1292,7 +1292,7 @@
             },
             {
               "name": "Linux",
-              "level": 1
+              "level": 2
             }
           ]
         },
@@ -1755,7 +1755,7 @@
             },
             {
               "name": "Linux",
-              "level": 1
+              "level": 2
             }
           ]
         },
