@@ -53,18 +53,25 @@ _Última atualização: 27/11/2026_
        `nicollasdev.com.br/*`. Não remover esse domínio nas configurações.
 7. [ ] Opcional: ativar DNSSEC na Cloudflare e cadastrar o DS no Registro.br.
 
-## 2. Formulário de contato (decisão pendente)
+## 2. Formulário de contato com Cloudflare Turnstile (código pronto)
 
-O formulário usa `https://formsubmit.co/contatonicdev@gmail.com`, que qualquer
-pessoa pode usar para enviar spam à caixa de entrada. Opções:
+Decisão: Turnstile verificado no servidor. O formulário envia para
+`/api/contact` (Worker), que confere o token e só então repassa ao FormSubmit.
+O endereço do FormSubmit saiu da página e virou segredo do Worker.
 
-- **Alias do FormSubmit** (mais simples): trocar o e-mail pelo código
-  aleatório recebido no e-mail de ativação, em `src/data/site.ts`
-  (`formEndpoint`).
-- **Cloudflare Turnstile** (mais forte): captcha gratuito + validação antes do
-  envio. Exige liberar `challenges.cloudflare.com` na CSP.
+1. [x] Rota `/api/contact`, widget `interaction-only` no idioma da página,
+       CSP liberando `challenges.cloudflare.com` e sem `formsubmit.co`.
+       Testado localmente com as chaves de teste e um FormSubmit simulado.
+2. [ ] Cloudflare → Turnstile → criar widget para `nicollasdev.com.br`
+       (modo Managed); colar a chave pública em `src/data/site.ts`.
+3. [ ] Worker `nicollasdev` → Settings → Variables and Secrets (tipo
+       *Secret*): `TURNSTILE_SECRET_KEY` e `FORMSUBMIT_ENDPOINT`.
+4. [ ] Usar o **alias** do FormSubmit em `FORMSUBMIT_ENDPOINT`
+       (`https://formsubmit.co/ajax/<alias>`): o endereço com o e-mail já é
+       público e pode receber spam direto, sem passar pelo Turnstile.
+5. [ ] Publicar e enviar uma mensagem real de teste.
 
-## 3. Painel administrativo (código pronto; falta o primeiro teste real)
+## 3. Painel administrativo (concluído)
 
 Objetivo: editar projetos, competências, experiências, formação, perfil,
 depoimentos e o status "aberto a oportunidades" sem mexer no código.
@@ -101,16 +108,9 @@ depoimentos e o status "aberto a oportunidades" sem mexer no código.
        `wrangler dev`.
 6. [x] `npm run ci` e comparação do `dist/`.
 7. [x] README: seção "Painel de conteúdo".
-8. [ ] **Primeiro teste real (você):** criar o token, entrar em
-       `/admin/`, editar um texto pequeno em um projeto e na home, salvar e
-       conferir:
-       - o commit na `main` e o deploy;
-       - que o JSON salvo mantém o formato `{ "pt": {…}, "en": {…}, … }` e
-         que os campos só em português (ordem, tipo, imagem, links) ficam
-         dentro de `"pt"`. A documentação do Sveltia não mostra esse
-         formato exato; se ele gravar diferente, ajustar
-         `src/lib/content/` (o build avisa).
-       - o envio de uma imagem de capa (grava em `src/assets/projects/`).
+8. [x] Primeiro teste real (27/11/2026): alteração do nível de Linux pelo
+       painel gerou o commit `38f6b90`, o JSON saiu no formato esperado (o
+       valor mudou nos 4 idiomas), o build passou e o deploy publicou.
 
 ## Outros
 

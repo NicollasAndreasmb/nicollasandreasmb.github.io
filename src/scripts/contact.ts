@@ -1,14 +1,31 @@
 /* ============================================================================
  * scripts/contact.ts
  * ----------------------------------------------------------------------------
- * Formulário de contato e cópia de e-mail. O formulário envia pelo endpoint
- * AJAX do FormSubmit sem recarregar a página e mostra o resultado em uma
- * região aria-live; sem JavaScript, o envio tradicional continua funcionando.
- * As mensagens vêm de data-attributes do formulário, no idioma da página.
+ * Formulário de contato e cópia de e-mail. O formulário envia para
+ * /api/contact (worker/index.ts) sem recarregar a página, junto com o token
+ * do Cloudflare Turnstile, e mostra o resultado em uma região aria-live. As
+ * mensagens vêm de data-attributes do formulário, no idioma da página.
  * ============================================================================ */
 
-function ajaxEndpoint(action: string): string {
-  return action.replace("formsubmit.co/", "formsubmit.co/ajax/");
+interface Turnstile {
+  getResponse(widget?: string | HTMLElement): string | undefined;
+  reset(widget?: string | HTMLElement): void;
+}
+
+declare global {
+  interface Window {
+    turnstile?: Turnstile;
+  }
+}
+
+async function turnstileToken(form: HTMLFormElement, timeout = 8000): Promise<string> {
+  const started = Date.now();
+  while (Date.now() - started < timeout) {
+    const value = form.querySelector<HTMLInputElement>("[name='cf-turnstile-response']")?.value;
+    if (value) return value;
+    await new Promise((resolve) => setTimeout(resolve, 250));
+  }
+  return "";
 }
 
 function initContactForm(): void {
@@ -35,13 +52,14 @@ function initContactForm(): void {
     status.textContent = "";
 
     try {
-      const response = await fetch(ajaxEndpoint(form.action), {
+      if (!(await turnstileToken(form))) throw new Error("Turnstile sem token");
+      const response = await fetch(form.action, {
         method: "POST",
         headers: { Accept: "application/json" },
         body: new FormData(form),
       });
-      const data: { success?: string | boolean } = await response.json().catch(() => ({}));
-      if (!response.ok || String(data.success) === "false") throw new Error("Falha no envio");
+      const data: { ok?: boolean } = await response.json().catch(() => ({}));
+      if (!response.ok || data.ok !== true) throw new Error("Falha no envio");
 
       status.textContent = messages.success;
       status.classList.add("ok");
@@ -50,6 +68,7 @@ function initContactForm(): void {
       status.textContent = messages.error;
       status.classList.add("err");
     } finally {
+      window.turnstile?.reset(form.querySelector<HTMLElement>(".cf-turnstile") ?? undefined);
       button.disabled = false;
       button.textContent = label;
     }

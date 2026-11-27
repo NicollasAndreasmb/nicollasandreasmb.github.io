@@ -1,9 +1,9 @@
 /* ============================================================================
  * data/site.ts
  * ----------------------------------------------------------------------------
- * Identidade e contatos que não mudam com o idioma. URL, nomes, currículo e
- * endpoint do formulário ficam aqui; cargo, empregador, e-mail, WhatsApp,
- * perfis externos e "aberto a oportunidades" vêm de src/content/settings.json
+ * Identidade e contatos que não mudam com o idioma. URL, nomes, currículo
+ * e a chave pública do Turnstile (formulário de contato) ficam aqui; cargo,
+ * empregador, e-mail, WhatsApp, perfis externos e "aberto a oportunidades" vêm de src/content/settings.json
  * (editável no painel). Textos traduzíveis ficam em src/i18n/locales e
  * src/content/home.
  * ============================================================================ */
@@ -20,7 +20,7 @@ export const site = {
   whatsapp: settings.whatsapp,
   resume: "/assets/curriculo-nicollas-andreas.pdf",
   portrait: "/assets/img/nicollas-retrato.jpg",
-  formEndpoint: "https://formsubmit.co/contatonicdev@gmail.com",
+  turnstileSiteKey: "0x4AAAAAAGV_yFvSECFKRnkc",
   employer: settings.employer,
   jobTitle: settings.jobTitle,
   openToWork: settings.openToWork,

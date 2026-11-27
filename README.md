@@ -16,7 +16,8 @@ dados**. Publicado em [nicollasdev.com.br](https://nicollasdev.com.br).
 - **Fontes no próprio site** (`@fontsource`, só o subconjunto latino, ~70 KB);
   em coreano, o Hangul usa a fonte do sistema
 - **@astrojs/sitemap**: sitemap gerado a partir das rotas
-- **FormSubmit** (contato), **Plausible** (analytics)
+- **Formulário de contato**: rota `/api/contact` no Worker (`worker/index.ts`), protegida por **Cloudflare Turnstile**, que repassa a mensagem ao **FormSubmit**
+- **Plausible** (analytics)
 - **Cloudflare Workers** (hospedagem estática; cabeçalhos de segurança e cache em `public/_headers`)
 - **GitHub Actions**: checagem de tipos, build e validação a cada push e PR
 - **Sveltia CMS** em `/admin`: painel para editar o conteúdo, salvo como commit no GitHub
@@ -86,9 +87,22 @@ O site é servido como arquivos estáticos por um Worker, configurado em
 
 Deploy manual, sem integração com o Git: `npm run build && npx wrangler deploy`.
 
-Rotas no servidor (por exemplo, um endpoint próprio para o formulário) podem
-ser adicionadas depois com o adapter `@astrojs/cloudflare`, sem reescrever as
-páginas.
+### Formulário de contato
+
+Só `/api/*` executa código (`worker/index.ts`); o resto do site é estático.
+`POST /api/contact` confere origem, campos, honeypot e o token do Turnstile
+(no servidor) antes de repassar a mensagem ao FormSubmit.
+
+- **Chave pública** do widget Turnstile: `turnstileSiteKey` em
+  `src/data/site.ts`. O `npm run validate` falha se ela estiver vazia ou
+  for uma chave de teste.
+- **Segredos do Worker** (painel da Cloudflare → Worker → Settings →
+  Variables and Secrets, tipo *Secret*): `TURNSTILE_SECRET_KEY` e
+  `FORMSUBMIT_ENDPOINT` (`https://formsubmit.co/ajax/<alias>`).
+- **Teste local** com as chaves de teste do Turnstile:
+  `PUBLIC_TURNSTILE_SITE_KEY=1x00000000000000000000AA npm run build` e
+  `npx wrangler dev --var TURNSTILE_SECRET_KEY:1x0000000000000000000000000000000AA --var FORMSUBMIT_ENDPOINT:<url>`
+  (use uma URL de teste para não enviar e-mails de verdade).
 
 ## Como manter o conteúdo
 

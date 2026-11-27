@@ -70,6 +70,14 @@ for (const file of pages) {
     if (!url.startsWith(`${origin}/`) || url.endsWith(".html") || (url !== `${origin}/` && url.endsWith("/"))) errors.push(`${name}: canonical fora do padrão (${url})`);
   }
 
+  if (html.includes('id="contact-form"')) {
+    const sitekey = html.match(/class="cf-turnstile"[^>]*data-sitekey="([^"]*)"/)?.[1];
+    if (!sitekey) errors.push(`${name}: formulário sem chave do Turnstile (site.turnstileSiteKey)`);
+    else if (/^[123]x0{20}AA$/.test(sitekey) && !process.env.ALLOW_TURNSTILE_TEST_KEY) {
+      errors.push(`${name}: chave de TESTE do Turnstile no build`);
+    }
+  }
+
   for (const [, body] of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
     let data;
     try {

@@ -3,14 +3,15 @@
  * components/home/Contact.astro
  * ----------------------------------------------------------------------------
  * Seção 08 — Contato: chamada, canais diretos (e-mail com cópia, LinkedIn,
- * GitHub, WhatsApp, currículo) e formulário via FormSubmit, com honeypot
- * contra spam e envio sem recarregar a página. As mensagens de status do
+ * GitHub, WhatsApp, currículo) e formulário enviado a /api/contact
+ * (worker/index.ts), protegido por Cloudflare Turnstile e honeypot, sem
+ * recarregar a página. As mensagens de status do
  * script vêm de data-attributes, no idioma da página.
  * ============================================================================ */
 
 import SectionHead from "@/components/SectionHead.astro";
 import Icon from "@/components/Icon.astro";
-import { routes, useTranslations, type Lang } from "@/i18n";
+import { useTranslations, type Lang } from "@/i18n";
 import { site } from "@/data/site";
 
 interface Props {
@@ -21,6 +22,8 @@ const { lang } = Astro.props;
 const dict = useTranslations(lang);
 const t = dict.contact;
 
+const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || site.turnstileSiteKey;
+const turnstileLanguage: Record<Lang, string> = { pt: "pt-br", en: "en", es: "es", ko: "ko" };
 const profile = (id: string) => site.profiles.find((p) => p.id === id)!;
 const channels = [
   { label: t.channels.linkedin, value: profile("linkedin").detail, url: profile("linkedin").url, icon: "external" as const },
@@ -58,7 +61,7 @@ const channels = [
       <form
         id="contact-form"
         class="contact-form"
-        action={site.formEndpoint}
+        action="/api/contact"
         method="POST"
         aria-label={dict.a11y.contactForm}
         data-sending={t.form.sending}
@@ -87,10 +90,15 @@ const channels = [
         </div>
         <input type="text" name="_honey" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true" />
         <input type="hidden" name="_subject" value={t.form.subject} />
-        <input type="hidden" name="_captcha" value="false" />
-        <input type="hidden" name="_template" value="box" />
         <input type="hidden" name="idioma" value={lang} />
-        <input type="hidden" name="_next" value={`${site.url}${routes.anchor(lang, "contato")}`} />
+        <div
+          class="cf-turnstile"
+          data-sitekey={turnstileSiteKey}
+          data-appearance="interaction-only"
+          data-language={turnstileLanguage[lang]}
+          data-action="contact"
+        >
+        </div>
         <div class="form-foot">
           <button type="submit" class="btn btn-primary">{t.form.submit}</button>
           <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
@@ -99,6 +107,8 @@ const channels = [
     </div>
   </div>
 </section>
+
+<script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 
 <script>
   import { initContact } from "@/scripts/contact";

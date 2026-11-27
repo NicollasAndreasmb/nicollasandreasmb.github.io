@@ -1,17 +1,22 @@
 // ============================================================================
 // wrangler.jsonc
 // ----------------------------------------------------------------------------
-// Deploy no Cloudflare Workers (somente arquivos estáticos, sem código de
-// servidor). Serve o dist/ gerado pelo "npm run build", aplica
-// public/_headers (CSP, HSTS, cache) e responde URLs inexistentes com o
-// 404.html do site, em vez de uma resposta vazia.
+// Deploy no Cloudflare Workers. O site é estático: o dist/ gerado pelo
+// "npm run build" é servido direto, com public/_headers (CSP, HSTS, cache) e
+// o 404.html do site para URLs inexistentes. Só /api/* executa código
+// (worker/index.ts): hoje, o envio do formulário de contato com verificação
+// do Turnstile. Segredos necessários: TURNSTILE_SECRET_KEY e
+// FORMSUBMIT_ENDPOINT (ver worker/index.ts).
 // Deploy manual: npm run build && npx wrangler deploy
 // ============================================================================
 {
   "name": "nicollasdev",
+  "main": "worker/index.ts",
   "compatibility_date": "2026-11-01",
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"],
     "not_found_handling": "404-page",
     "html_handling": "auto-trailing-slash"
   }
