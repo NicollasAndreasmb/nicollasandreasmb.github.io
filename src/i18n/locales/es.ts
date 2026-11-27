@@ -14,7 +14,7 @@ const es: Dictionary = {
       "Estudiante de Ciencias de la Computación con experiencia en integración de sistemas, SQL, PostgreSQL, APIs REST y automatización de procesos.",
     projectsTitle: "Proyectos y casos de estudio | Nicollas Andreas",
     projectsDescription:
-      "Casos de estudio en integración de sistemas, calidad de datos, automatización y modelado de datos: proyectos profesionales, académicos y personales.",
+      "Casos de estudio en integración de sistemas, calidad y modelado de datos y automatización de procesos: proyectos profesionales, académicos y personales.",
     caseTitle: "caso de estudio",
     notFoundTitle: "Página no encontrada | Nicollas Andreas",
     ogAlt: "Nicollas Andreas — Analista de Sistemas, Analista de Datos y Desarrollador",

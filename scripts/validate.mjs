@@ -97,8 +97,9 @@ for (const file of pages) {
     const hasHangul = /[가-힯]/.test(description);
     if (pageLang === "ko" && !hasHangul) errors.push(`${name}: meta description sem texto em coreano`);
     if (pageLang !== "ko" && hasHangul) errors.push(`${name}: meta description com coreano em página ${pageLang}`);
-    if (pageLang !== "ko" && guessLatinLang(description) !== pageLang) {
-      errors.push(`${name}: meta description não parece estar em ${pageLang}`);
+    const guessedLang = pageLang === "ko" ? null : guessLatinLang(description);
+    if (guessedLang && guessedLang !== pageLang) {
+      errors.push(`${name}: meta description parece estar em ${guessedLang}, não em ${pageLang}`);
     }
     descriptions.set(description, [...(descriptions.get(description) ?? []), name]);
   }

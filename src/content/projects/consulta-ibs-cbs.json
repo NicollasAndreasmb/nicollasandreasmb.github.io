@@ -136,7 +136,7 @@
       "Privacidad"
     ],
     "summary": "Consulta masiva de la opción de empresas brasileñas del Simples Nacional por el régimen regular del IBS y la CBS: recibe una planilla de CNPJ (identificación fiscal) y devuelve la misma planilla con el resultado de cada empresa.",
-    "description": "Consulta masiva de si empresas del Simples Nacional optaron por el régimen regular del IBS y la CBS: sube una planilla de CNPJ y recibe el resultado.",
+    "description": "Consulta masiva sobre si las empresas del Simples Nacional optaron por el régimen regular del IBS y la CBS: sube una planilla de CNPJ y recibe el resultado.",
     "alt": "",
     "context": "A partir de 2027, las empresas del régimen Simples Nacional de Brasil pueden optar por pagar los nuevos tributos IBS y CBS en el régimen regular. Estudios contables, corredoras y equipos comerciales necesitan saber qué clientes tomaron esa opción.",
     "problem": "El portal oficial consulta un CNPJ a la vez y exige captcha, lo que hace inviable verificar carteras completas de clientes.",
