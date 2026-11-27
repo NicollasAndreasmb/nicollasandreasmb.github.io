@@ -10,11 +10,7 @@
         "url": "https://www.maxconconsorcios.com.br/busque-cotas-imoveis/"
       }
     ],
-    "pending": [
-      "Análise realizada (como o espaço de combinações foi limitado, critérios de ordenação)",
-      "Decisões técnicas",
-      "Aprendizados"
-    ],
+    "pending": [],
     "image": "/src/assets/projects/maxcon-combinador.jpg",
     "title": "Combinador de Cartas de Crédito",
     "status": "Em produção",
@@ -31,7 +27,12 @@
     "context": "A Maxcon trabalha com cartas de crédito de consórcio contempladas. Um cliente raramente encontra uma única carta com o valor exato de que precisa.",
     "problem": "Encontrar, manualmente, quais cotas somadas chegam ao valor desejado é um trabalho combinatório lento e sujeito a erro.",
     "objective": "Permitir que o próprio cliente encontre combinações de cotas que atendam ao valor procurado, a partir do catálogo disponível.",
-    "analysis": null,
+    "analysis": [
+      "A busca precisa respeitar três valores do cliente ao mesmo tempo: crédito desejado, entrada disponível e parcela que cabe no orçamento.",
+      "Cotas só podem ser somadas dentro da mesma administradora.",
+      "A entrada efetiva inclui a comissão sobre o crédito, então a comparação com a entrada do cliente precisa considerá-la.",
+      "O número de combinações cresce de forma explosiva com o tamanho do estoque, e a resposta precisa sair rápido dentro do site."
+    ],
     "solution": [
       "Geração das combinações possíveis a partir do catálogo de cotas, com cálculo dos valores resultantes.",
       "Filtros interativos por valor.",
@@ -45,11 +46,20 @@
       "CSS",
       "WordPress"
     ],
-    "decisions": null,
-    "result": [
-      "Ferramenta publicada e em uso no site da empresa."
+    "decisions": [
+      "Faixas de tolerância em vez de valores exatos: crédito, entrada (já com a comissão) e primeira parcela são aceitos dentro de uma margem em torno do que o cliente pediu.",
+      "Espaço de busca limitado: cotas com crédito acima do dobro do máximo aceito são descartadas antes da busca, e a enumeração para em até 4.000 combinações por quantidade de cotas e administradora, ou ao reunir 30 resultados.",
+      "Ordenação pelo menor custo: as combinações aparecem da menor para a maior diferença entre o valor final pago (entrada com comissão mais saldo devedor) e o crédito recebido.",
+      "Resultado pronto para decidir: cada combinação mostra entrada, saldo devedor, parcela, prazo, crédito líquido, taxas e o cronograma das parcelas mês a mês."
     ],
-    "learnings": null
+    "result": [
+      "Ferramenta publicada e em uso no site da empresa.",
+      "O protótipo deu origem ao CotaCore, que reescreve a busca de forma completa; nos testes comparativos do repositório, a nova busca encontrou combinações de menor custo que as do protótipo."
+    ],
+    "learnings": [
+      "Transformar regras comerciais de consórcio em critérios de busca e de ordenação.",
+      "Lidar com explosão combinatória: limitar o espaço de busca deixa a resposta rápida, mas pode esconder combinações melhores. Foi essa percepção que motivou o CotaCore."
+    ]
   },
   "en": {
     "title": "Credit Letter Combiner",
@@ -67,7 +77,12 @@
     "context": "Maxcon works with awarded consórcio credit letters. A customer rarely finds a single letter with exactly the amount they need.",
     "problem": "Manually finding which quotas add up to the desired amount is slow, error-prone combinatorial work.",
     "objective": "Let customers find quota combinations that meet the amount they're looking for, based on the available catalog.",
-    "analysis": null,
+    "analysis": [
+      "The search must respect three of the customer's values at once: desired credit, available down payment and an installment that fits the budget.",
+      "Quotas can only be combined within the same administrator.",
+      "The effective down payment includes the commission on the credit, so the comparison with the customer's down payment has to account for it.",
+      "The number of combinations grows explosively with inventory size, and the answer has to come back quickly on the website."
+    ],
     "solution": [
       "Generation of possible combinations from the quota catalog, with calculation of the resulting values.",
       "Interactive filters by value.",
@@ -81,11 +96,20 @@
       "CSS",
       "WordPress"
     ],
-    "decisions": null,
-    "result": [
-      "Tool published and in use on the company website."
+    "decisions": [
+      "Tolerance ranges instead of exact values: credit, down payment (commission included) and first installment are accepted within a margin around what the customer asked for.",
+      "Bounded search space: quotas with credit above twice the accepted maximum are dropped before the search, and enumeration stops at 4,000 combinations per quota count and administrator, or once 30 results are found.",
+      "Lowest-cost ranking: combinations are listed from the smallest to the largest gap between the final amount paid (down payment with commission plus outstanding balance) and the credit received.",
+      "Decision-ready results: each combination shows down payment, outstanding balance, installment, term, net credit, rates and the month-by-month installment schedule."
     ],
-    "learnings": null
+    "result": [
+      "Tool published and in use on the company website.",
+      "The prototype gave rise to CotaCore, which rewrites the search as a complete search; in the repository's comparative tests, the new search found lower-cost combinations than the prototype."
+    ],
+    "learnings": [
+      "Turning consórcio business rules into search and ranking criteria.",
+      "Dealing with combinatorial explosion: bounding the search space keeps answers fast but can hide better combinations. That realization is what led to CotaCore."
+    ]
   },
   "es": {
     "title": "Combinador de Cartas de Crédito",
@@ -103,7 +127,12 @@
     "context": "Maxcon trabaja con cartas de crédito de consorcio adjudicadas. Es raro que un cliente encuentre una sola carta con el valor exacto que necesita.",
     "problem": "Encontrar manualmente qué cuotas suman el valor deseado es un trabajo combinatorio lento y propenso a errores.",
     "objective": "Permitir que el propio cliente encuentre combinaciones de cuotas que alcancen el valor buscado, a partir del catálogo disponible.",
-    "analysis": null,
+    "analysis": [
+      "La búsqueda debe respetar tres valores del cliente a la vez: crédito deseado, entrada disponible y cuota que cabe en el presupuesto.",
+      "Las cuotas solo se pueden sumar dentro de la misma administradora.",
+      "La entrada efectiva incluye la comisión sobre el crédito, por lo que la comparación con la entrada del cliente debe tenerla en cuenta.",
+      "El número de combinaciones crece de forma explosiva con el tamaño del inventario, y la respuesta debe salir rápido dentro del sitio."
+    ],
     "solution": [
       "Generación de las combinaciones posibles a partir del catálogo de cuotas, con cálculo de los valores resultantes.",
       "Filtros interactivos por valor.",
@@ -117,11 +146,20 @@
       "CSS",
       "WordPress"
     ],
-    "decisions": null,
-    "result": [
-      "Herramienta publicada y en uso en el sitio de la empresa."
+    "decisions": [
+      "Rangos de tolerancia en lugar de valores exactos: el crédito, la entrada (ya con la comisión) y la primera cuota se aceptan dentro de un margen en torno a lo que pidió el cliente.",
+      "Espacio de búsqueda limitado: las cuotas con crédito superior al doble del máximo aceptado se descartan antes de la búsqueda, y la enumeración se detiene en 4.000 combinaciones por cantidad de cuotas y administradora, o al reunir 30 resultados.",
+      "Orden por menor costo: las combinaciones aparecen de la menor a la mayor diferencia entre el valor final pagado (entrada con comisión más saldo deudor) y el crédito recibido.",
+      "Resultado listo para decidir: cada combinación muestra entrada, saldo deudor, cuota, plazo, crédito neto, tasas y el cronograma de cuotas mes a mes."
     ],
-    "learnings": null
+    "result": [
+      "Herramienta publicada y en uso en el sitio de la empresa.",
+      "El prototipo dio origen a CotaCore, que reescribe la búsqueda de forma completa; en las pruebas comparativas del repositorio, la nueva búsqueda encontró combinaciones de menor costo que las del prototipo."
+    ],
+    "learnings": [
+      "Convertir reglas comerciales de consorcio en criterios de búsqueda y de orden.",
+      "Lidiar con la explosión combinatoria: limitar el espacio de búsqueda mantiene la respuesta rápida, pero puede ocultar mejores combinaciones. Esa percepción fue lo que motivó CotaCore."
+    ]
   },
   "ko": {
     "title": "신용장 조합기",
@@ -138,7 +176,12 @@
     "context": "Maxcon은 낙찰된 consórcio 신용장을 취급합니다. 고객이 필요한 금액과 정확히 일치하는 신용장 한 장을 찾는 경우는 드뭅니다.",
     "problem": "어떤 지분을 합쳐야 원하는 금액이 되는지 수작업으로 찾는 일은 느리고 실수하기 쉬운 조합 문제입니다.",
     "objective": "고객이 직접, 보유 목록을 바탕으로 원하는 금액에 맞는 지분 조합을 찾을 수 있도록 하는 것.",
-    "analysis": null,
+    "analysis": [
+      "검색은 고객이 원하는 크레딧, 가용 계약금, 예산에 맞는 월 납입금이라는 세 가지 값을 동시에 충족해야 합니다.",
+      "쿼터는 같은 운용사 안에서만 합산할 수 있습니다.",
+      "실제 계약금에는 크레딧에 대한 수수료가 포함되므로, 고객의 계약금과 비교할 때 이를 반영해야 합니다.",
+      "조합의 수는 보유 쿼터가 늘어날수록 폭발적으로 증가하지만, 웹사이트에서는 빠르게 응답해야 합니다."
+    ],
     "solution": [
       "지분 목록에서 가능한 조합을 생성하고 결과 금액을 계산.",
       "금액 기준 인터랙티브 필터.",
@@ -152,10 +195,19 @@
       "CSS",
       "WordPress"
     ],
-    "decisions": null,
-    "result": [
-      "회사 웹사이트에 공개되어 사용 중."
+    "decisions": [
+      "정확한 값 대신 허용 범위: 크레딧, 계약금(수수료 포함), 첫 회 납입금을 고객이 요청한 값 주변의 일정 범위 안에서 허용합니다.",
+      "검색 공간 제한: 허용 최대치의 두 배를 넘는 크레딧의 쿼터는 검색 전에 제외하고, 쿼터 수와 운용사별로 최대 4,000개 조합까지만 탐색하거나 결과가 30개 모이면 멈춥니다.",
+      "최저 비용 순 정렬: 최종 지불액(수수료 포함 계약금과 잔여 채무의 합)과 받는 크레딧의 차이가 작은 조합부터 보여 줍니다.",
+      "바로 결정할 수 있는 결과: 각 조합에 계약금, 잔여 채무, 월 납입금, 기간, 순 크레딧, 수수료율, 월별 납입 일정을 표시합니다."
     ],
-    "learnings": null
+    "result": [
+      "회사 웹사이트에 공개되어 사용 중.",
+      "이 프로토타입은 검색을 완전 탐색 방식으로 다시 구현한 CotaCore로 이어졌으며, 저장소의 비교 테스트에서 새 검색이 프로토타입보다 비용이 낮은 조합을 찾았습니다."
+    ],
+    "learnings": [
+      "컨소시엄 영업 규칙을 검색과 정렬 기준으로 바꾸는 법.",
+      "조합 폭발 다루기: 검색 공간을 제한하면 응답은 빨라지지만 더 나은 조합을 놓칠 수 있습니다. 이 깨달음이 CotaCore의 출발점이 되었습니다."
+    ]
   }
 }
