@@ -1,0 +1,44 @@
+---
+/* ============================================================================
+ * components/home/Areas.astro
+ * ----------------------------------------------------------------------------
+ * Seção 02 — Áreas de atuação. O selo de cada área diz se ela é prática
+ * consolidada ou interesse em desenvolvimento (data/profile.ts → areaMeta).
+ * ============================================================================ */
+
+import SectionHead from "@/components/SectionHead.astro";
+import { useTranslations, type Lang } from "@/i18n";
+import { areaMeta } from "@/data/profile";
+
+interface Props {
+  lang: Lang;
+}
+
+const t = useTranslations(Astro.props.lang).areas;
+---
+
+<section class="section reveal" id="atuacao" aria-labelledby="atuacao-title">
+  <div class="container">
+    <SectionHead index="02" label={t.label} title={t.title} id="atuacao-title" intro={t.intro} />
+
+    <div class="areas">
+      {
+        t.items.map((area, i) => (
+          <article class="area">
+            <div class="area-head">
+              <div>
+                <span class="area-letter">{areaMeta[i]?.letter}</span>
+                <h3>{area.title}</h3>
+              </div>
+              <span class:list={["tag", { "tag-accent": areaMeta[i]?.emphasis }]}>{area.badge}</span>
+            </div>
+            <p class="area-desc">{area.description}</p>
+            <ul class="checklist">
+              {area.items.map((item) => <li>{item}</li>)}
+            </ul>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

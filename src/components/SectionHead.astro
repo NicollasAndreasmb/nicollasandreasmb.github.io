@@ -1,0 +1,24 @@
+---
+/* ============================================================================
+ * components/SectionHead.astro
+ * ----------------------------------------------------------------------------
+ * Cabeçalho padrão de seção: índice numerado em fonte mono, título e
+ * introdução opcional.
+ * ============================================================================ */
+
+interface Props {
+  index?: string;
+  label: string;
+  title: string;
+  id: string;
+  intro?: string;
+}
+
+const { index, label, title, id, intro } = Astro.props;
+---
+
+<header class="section-head">
+  <p class="section-index">{index && <b>{index}</b>} {label}</p>
+  <h2 class="section-title" id={id}>{title}</h2>
+  {intro && <p class="section-intro">{intro}</p>}
+</header>

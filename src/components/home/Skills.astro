@@ -1,0 +1,66 @@
+---
+/* ============================================================================
+ * components/home/Skills.astro
+ * ----------------------------------------------------------------------------
+ * Seção 04 — Competências agrupadas por contexto de uso. O indicador de três
+ * traços mostra onde a ferramenta foi usada (profissional, projetos, estudo),
+ * nunca um percentual de domínio. Níveis em data/profile.ts; nomes e
+ * rótulos no dicionário.
+ * ============================================================================ */
+
+import SectionHead from "@/components/SectionHead.astro";
+import { useTranslations, type Lang } from "@/i18n";
+import { skillGroups, skillName, type SkillLevel } from "@/data/profile";
+
+interface Props {
+  lang: Lang;
+}
+
+const dict = useTranslations(Astro.props.lang);
+const t = dict.skills;
+const legend = ([3, 2, 1] as SkillLevel[]).map((level) => ({ level, label: t.levels[level] }));
+---
+
+<section class="section reveal" id="competencias" aria-labelledby="competencias-title">
+  <div class="container">
+    <SectionHead index="04" label={t.label} title={t.title} id="competencias-title" intro={t.intro} />
+
+    <ul class="skills-legend" aria-label={dict.a11y.legend}>
+      {
+        legend.map(({ level, label }) => (
+          <li>
+            <span class="level" data-level={level} aria-hidden="true">
+              <i />
+              <i />
+              <i />
+            </span>
+            {label}
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="skill-groups">
+      {
+        skillGroups.map((group) => (
+          <div class="skill-group">
+            <h3>{t.groups[group.id].title}</h3>
+            <p>{t.groups[group.id].description}</p>
+            <ul class="skill-list">
+              {group.skills.map(([name, level]) => (
+                <li>
+                  <span>{skillName(name, dict)}</span>
+                  <span class="level" data-level={level} role="img" aria-label={t.levels[level]}>
+                    <i />
+                    <i />
+                    <i />
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

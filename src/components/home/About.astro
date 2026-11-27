@@ -1,0 +1,53 @@
+---
+/* ============================================================================
+ * components/home/About.astro
+ * ----------------------------------------------------------------------------
+ * Seção 06 — Sobre: trajetória em primeira pessoa, interesses atuais e
+ * perfis externos.
+ * ============================================================================ */
+
+import SectionHead from "@/components/SectionHead.astro";
+import { useTranslations, type Lang } from "@/i18n";
+import { site } from "@/data/site";
+
+interface Props {
+  lang: Lang;
+}
+
+const t = useTranslations(Astro.props.lang).about;
+const [first, ...rest] = t.paragraphs;
+---
+
+<section class="section reveal" id="sobre" aria-labelledby="sobre-title">
+  <div class="container">
+    <SectionHead index="06" label={t.label} title={t.title} id="sobre-title" />
+
+    <div class="about">
+      <div class="about-text">
+        <p><strong>{t.intro}</strong> {first}</p>
+        {rest.map((paragraph) => <p>{paragraph}</p>)}
+      </div>
+
+      <div class="about-side">
+        <div>
+          <h3>{t.interestsTitle}</h3>
+          <ul class="tag-list">
+            {t.interests.map((item) => <li class="tag">{item}</li>)}
+          </ul>
+        </div>
+        <div>
+          <h3>{t.profilesTitle}</h3>
+          <div class="link-list">
+            {
+              site.profiles.map((profile) => (
+                <a href={profile.url} target="_blank" rel="noopener noreferrer">
+                  {profile.label} <span aria-hidden="true">↗</span>
+                </a>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

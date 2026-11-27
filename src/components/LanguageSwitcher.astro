@@ -1,0 +1,41 @@
+---
+/* ============================================================================
+ * components/LanguageSwitcher.astro
+ * ----------------------------------------------------------------------------
+ * Seletor de idioma sem JavaScript (<details>), que leva à versão equivalente
+ * da página atual. Cada opção declara hreflang e lang para leitores de tela.
+ * ============================================================================ */
+
+import { langs, langMeta, useTranslations, type Alternates, type Lang } from "@/i18n";
+
+interface Props {
+  lang: Lang;
+  alternates: Alternates;
+}
+
+const { lang, alternates } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<details class="lang-switch" id="lang-switch">
+  <summary class="icon-btn lang-btn">
+    {langMeta[lang].short}<span class="visually-hidden"> — {t.a11y.language}: {langMeta[lang].label}</span>
+  </summary>
+  <ul class="lang-menu" role="list">
+    {
+      langs.map((code) => (
+        <li>
+          <a
+            href={alternates[code]}
+            hreflang={langMeta[code].htmlLang}
+            lang={langMeta[code].htmlLang}
+            aria-current={code === lang ? "true" : undefined}
+          >
+            <span class="lang-short" aria-hidden="true">{langMeta[code].short}</span>
+            {langMeta[code].label}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</details>

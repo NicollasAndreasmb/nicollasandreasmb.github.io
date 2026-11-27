@@ -1,0 +1,64 @@
+---
+/* ============================================================================
+ * components/home/Experience.astro
+ * ----------------------------------------------------------------------------
+ * Seção 03 — Trajetória profissional. Textos do dicionário; datas de início
+ * (atributo datetime) em data/profile.ts → jobStarts.
+ * ============================================================================ */
+
+import SectionHead from "@/components/SectionHead.astro";
+import { useTranslations, type Lang } from "@/i18n";
+import { jobStarts } from "@/data/profile";
+
+interface Props {
+  lang: Lang;
+}
+
+const dict = useTranslations(Astro.props.lang);
+const t = dict.experience;
+---
+
+<section class="section reveal" id="experiencia" aria-labelledby="experiencia-title">
+  <div class="container">
+    <SectionHead index="03" label={t.label} title={t.title} id="experiencia-title" />
+
+    <div class="timeline">
+      {
+        t.jobs.map((job, i) => (
+          <article class="job">
+            <div class="job-aside">
+              <time class="job-date" datetime={jobStarts[i]}>
+                {job.period}
+              </time>
+              <span class="job-place">{job.place}</span>
+            </div>
+            <div>
+              <h3>{job.title}</h3>
+              <p class="job-org">{job.organization}</p>
+              <p class="job-desc">{job.description}</p>
+              {job.columns.length > 0 && (
+                <div class="job-cols">
+                  {job.columns.map((column) => (
+                    <div>
+                      <h4>{column.title}</h4>
+                      <ul class="checklist">
+                        {column.items.map((item) => (
+                          <li>{item}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+              )}
+              <ul class="tag-list" aria-label={dict.a11y.technologies}>
+                {job.tags.map((tag) => (
+                  <li class="tag">{tag}</li>
+                ))}
+              </ul>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

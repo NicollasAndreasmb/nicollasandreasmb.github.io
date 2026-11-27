@@ -1,0 +1,145 @@
+---
+/* ============================================================================
+ * layouts/BaseLayout.astro
+ * ----------------------------------------------------------------------------
+ * Estrutura comum a todas as páginas, em qualquer idioma: <head> com SEO
+ * (título, descrição, canonical, hreflang, Open Graph, Twitter, dados
+ * estruturados), fontes hospedadas no próprio site, tema inicial sem
+ * "piscar", cabeçalho, rodapé e scripts globais.
+ *
+ * Fontes: IBM Plex Sans/Mono (subconjunto latino, ~70 KB no total), hospedadas
+ * no próprio site. Em coreano, o Hangul usa a fonte do sistema (Apple SD
+ * Gothic Neo, Malgun Gothic, Noto Sans KR): uma web font coreana custaria
+ * ~470 KB e atrasaria a primeira renderização.
+ * ============================================================================ */
+
+import "@fontsource/ibm-plex-sans/latin-400.css";
+import "@fontsource/ibm-plex-sans/latin-500.css";
+import "@fontsource/ibm-plex-sans/latin-600.css";
+import "@fontsource/ibm-plex-mono/latin-400.css";
+import "@fontsource/ibm-plex-mono/latin-500.css";
+import "@/styles/global.css";
+import plexRegular from "@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-400-normal.woff2?url";
+import plexSemibold from "@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-600-normal.woff2?url";
+
+import Header from "@/components/Header.astro";
+import Footer from "@/components/Footer.astro";
+import Icon from "@/components/Icon.astro";
+import { langs, langMeta, defaultLang, useTranslations, type Alternates, type Lang } from "@/i18n";
+import { site, ogImageFor } from "@/data/site";
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description?: string;
+  alternates: Alternates;
+  image?: string;
+  imageAlt?: string;
+  type?: "website" | "profile" | "article";
+  noindex?: boolean;
+  isHome?: boolean;
+  section?: "projects";
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+}
+
+const {
+  lang,
+  title,
+  alternates,
+  type = "website",
+  noindex = false,
+  isHome = false,
+  section,
+  jsonLd,
+} = Astro.props;
+
+const t = useTranslations(lang);
+const description = Astro.props.description ?? t.meta.homeDescription;
+const image = Astro.props.image ?? ogImageFor(lang);
+const imageAlt = Astro.props.imageAlt ?? t.meta.ogAlt;
+
+const absolute = (path: string) => new URL(path, site.url).href;
+const canonical = absolute(alternates[lang]);
+const structured = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+const meta = langMeta[lang];
+---
+
+<!doctype html>
+<html lang={meta.htmlLang} class="no-js" data-lang={lang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={site.fullName} />
+    <meta name="robots" content={noindex ? "noindex" : "index, follow, max-image-preview:large"} />
+    <meta name="theme-color" content="#0b0b0e" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f6f6f8" media="(prefers-color-scheme: light)" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="generator" content={Astro.generator} />
+
+    <link rel="preload" href={plexRegular} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={plexSemibold} as="font" type="font/woff2" crossorigin />
+
+    <link rel="canonical" href={canonical} />
+    {
+      !noindex &&
+        langs.map((code) => <link rel="alternate" hreflang={langMeta[code].htmlLang} href={absolute(alternates[code])} />)
+    }
+    {!noindex && <link rel="alternate" hreflang="x-default" href={absolute(alternates[defaultLang])} />}
+
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="/assets/img/logo.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <meta property="og:type" content={type} />
+    <meta property="og:locale" content={meta.ogLocale} />
+    {
+      langs
+        .filter((code) => code !== lang)
+        .map((code) => <meta property="og:locale:alternate" content={langMeta[code].ogLocale} />)
+    }
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={absolute(image)} />
+    <meta property="og:image:alt" content={imageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={absolute(image)} />
+
+    <script is:inline src="/theme-init.js"></script>
+    <script is:inline defer data-domain="nicollasdev.com.br" src="https://plausible.io/js/script.js"></script>
+
+    {structured.map((data) => <script type="application/ld+json" set:html={JSON.stringify(data)} />)}
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip-link" href="#conteudo">{t.a11y.skip}</a>
+    <Header lang={lang} alternates={alternates} isHome={isHome} section={section} />
+
+    <main id="conteudo">
+      <slot />
+    </main>
+
+    <Footer lang={lang} isHome={isHome} />
+
+    <button id="to-top" class="icon-btn to-top" type="button" aria-label={t.a11y.toTop}>
+      <Icon name="arrowUp" />
+    </button>
+
+    <script>
+      import { initTheme } from "@/scripts/theme";
+      import { initNavigation } from "@/scripts/navigation";
+      import { initScrollReveal } from "@/scripts/scroll-reveal";
+
+      initTheme();
+      initNavigation();
+      initScrollReveal();
+    </script>
+  </body>
+</html>

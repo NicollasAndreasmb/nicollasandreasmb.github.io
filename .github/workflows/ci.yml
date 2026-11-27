@@ -1,12 +1,14 @@
 # ============================================================================
 # ci.yml
 # ----------------------------------------------------------------------------
-# Pipeline de integração e publicação contínua do portfólio. A cada push na
-# branch principal: valida o HTML (HTMLHint) e a sintaxe dos módulos
-# JavaScript, e em seguida publica o site no GitHub Pages.
+# Integração contínua do portfólio (Astro + TypeScript). Em push e pull
+# request: instala dependências, verifica tipos (astro check), gera o site e
+# valida o resultado (links, âncoras, CSP, páginas de projeto, sitemap).
 #
-# Para usar a etapa de deploy, defina em Settings > Pages a origem como
-# "GitHub Actions". Mantendo "Deploy from a branch", apenas a validação roda.
+# Hospedagem principal: Cloudflare Pages, conectado direto ao repositório
+# (build "npm run build", saída "dist"). O deploy no GitHub Pages abaixo é
+# opcional: para desligá-lo, crie a variável de repositório
+# DEPLOY_GITHUB_PAGES=false (Settings > Secrets and variables > Actions).
 # ============================================================================
 
 name: CI
@@ -14,6 +16,7 @@ name: CI
 on:
   push:
     branches: [main]
+  pull_request:
   workflow_dispatch:
 
 permissions:
@@ -22,7 +25,7 @@ permissions:
   id-token: write
 
 concurrency:
-  group: pages
+  group: ci-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -32,26 +35,27 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
-      - name: Validar HTML
-        run: npx --yes htmlhint "**/*.html"
-      - name: Validar sintaxe dos modulos JavaScript
-        run: |
-          for arquivo in $(find js -name "*.js"); do
-            node --check "$arquivo"
-          done
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Verificar tipos
+        run: npm run check
+      - name: Gerar o site
+        run: npm run build
+      - name: Validar links, CSP, projetos e sitemap
+        run: npm run validate
+      - uses: actions/upload-pages-artifact@v3
+        if: github.event_name != 'pull_request' && vars.DEPLOY_GITHUB_PAGES != 'false'
+        with:
+          path: dist
 
   publicar:
     needs: validar
+    if: github.event_name != 'pull_request' && vars.DEPLOY_GITHUB_PAGES != 'false'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: "."
       - id: deployment
         uses: actions/deploy-pages@v4

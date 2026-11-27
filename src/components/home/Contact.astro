@@ -1,0 +1,106 @@
+---
+/* ============================================================================
+ * components/home/Contact.astro
+ * ----------------------------------------------------------------------------
+ * Seção 08 — Contato: chamada, canais diretos (e-mail com cópia, LinkedIn,
+ * GitHub, WhatsApp, currículo) e formulário via FormSubmit, com honeypot
+ * contra spam e envio sem recarregar a página. As mensagens de status do
+ * script vêm de data-attributes, no idioma da página.
+ * ============================================================================ */
+
+import SectionHead from "@/components/SectionHead.astro";
+import Icon from "@/components/Icon.astro";
+import { routes, useTranslations, type Lang } from "@/i18n";
+import { site } from "@/data/site";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const dict = useTranslations(lang);
+const t = dict.contact;
+
+const profile = (id: string) => site.profiles.find((p) => p.id === id)!;
+const channels = [
+  { label: t.channels.linkedin, value: profile("linkedin").detail, url: profile("linkedin").url, icon: "external" as const },
+  { label: t.channels.github, value: profile("github").detail, url: profile("github").url, icon: "external" as const },
+  { label: t.channels.whatsapp, value: site.whatsapp.label, url: site.whatsapp.url, icon: "external" as const },
+  { label: t.channels.resume, value: t.resumeValue, url: site.resume, icon: "download" as const },
+];
+---
+
+<section class="section reveal" id="contato" aria-labelledby="contato-title">
+  <div class="container">
+    <div class="contact">
+      <div>
+        <SectionHead index="08" label={t.label} title={t.title} id="contato-title" intro={t.intro} />
+
+        <div class="channels">
+          <button id="copy-email" class="channel" type="button" data-email={site.email} data-copied={t.copied}>
+            <span class="channel-label"><small>{t.channels.email}</small><span data-label>{site.email}</span></span>
+            <Icon name="copy" />
+          </button>
+          {
+            channels.map((channel) => (
+              <a class="channel" href={channel.url} target="_blank" rel="noopener noreferrer">
+                <span class="channel-label">
+                  <small>{channel.label}</small>
+                  {channel.value}
+                </span>
+                <Icon name={channel.icon} />
+              </a>
+            ))
+          }
+        </div>
+      </div>
+
+      <form
+        id="contact-form"
+        class="contact-form"
+        action={site.formEndpoint}
+        method="POST"
+        aria-label={dict.a11y.contactForm}
+        data-sending={t.form.sending}
+        data-success={t.form.success}
+        data-error={t.form.error}
+      >
+        <div class="field">
+          <label for="cf-name">{t.form.name}</label>
+          <input id="cf-name" type="text" name="name" autocomplete="name" placeholder={t.form.namePlaceholder} required />
+        </div>
+        <div class="field">
+          <label for="cf-email">{t.form.email}</label>
+          <input
+            id="cf-email"
+            type="email"
+            name="email"
+            autocomplete="email"
+            inputmode="email"
+            placeholder={t.form.emailPlaceholder}
+            required
+          />
+        </div>
+        <div class="field">
+          <label for="cf-message">{t.form.message}</label>
+          <textarea id="cf-message" name="message" rows="6" placeholder={t.form.messagePlaceholder} required></textarea>
+        </div>
+        <input type="text" name="_honey" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <input type="hidden" name="_subject" value={t.form.subject} />
+        <input type="hidden" name="_captcha" value="false" />
+        <input type="hidden" name="_template" value="box" />
+        <input type="hidden" name="idioma" value={lang} />
+        <input type="hidden" name="_next" value={`${site.url}${routes.anchor(lang, "contato")}`} />
+        <div class="form-foot">
+          <button type="submit" class="btn btn-primary">{t.form.submit}</button>
+          <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initContact } from "@/scripts/contact";
+  initContact();
+</script>

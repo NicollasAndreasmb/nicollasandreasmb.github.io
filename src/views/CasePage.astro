@@ -1,0 +1,197 @@
+---
+/* ============================================================================
+ * views/CasePage.astro
+ * ----------------------------------------------------------------------------
+ * Estudo de caso de um projeto, em qualquer idioma. Segue sempre a mesma
+ * sequência de blocos (caseBlocks) e omite os que ainda não têm conteúdo.
+ * Cada página tem título, descrição, canonical, hreflang, Open Graph e dados
+ * estruturados próprios.
+ * ============================================================================ */
+
+import { Picture } from "astro:assets";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { alternatesFor, langMeta, routes, useTranslations, type Lang } from "@/i18n";
+import { caseBlocks, getProjects, type ProjectSlug } from "@/content/projects";
+import { projectImage } from "@/lib/images";
+import { site } from "@/data/site";
+
+interface Props {
+  lang: Lang;
+  slug: ProjectSlug;
+}
+
+const { lang, slug } = Astro.props;
+const t = useTranslations(lang);
+const projects = getProjects(lang);
+const index = projects.findIndex((p) => p.slug === slug);
+const project = projects[index]!;
+const nextProject = projects[(index + 1) % projects.length]!;
+const image = projectImage(project.image);
+const pad = (n: number) => String(n).padStart(2, "0");
+
+const hasContent = (value: unknown) => (Array.isArray(value) ? value.length > 0 : Boolean(value));
+const blocks = caseBlocks
+  .filter((key) => hasContent(project[key]))
+  .map((key, i) => ({ key, title: t.caseStudy.blocks[key], number: pad(i + 1), value: project[key] as string | string[] }));
+
+const facts = [
+  [t.caseStudy.facts.type, t.projects.categories[project.category]],
+  [t.caseStudy.facts.period, project.year],
+  [t.caseStudy.facts.role, project.role],
+  [t.caseStudy.facts.status, project.status],
+];
+
+const url = new URL(routes.project(lang, slug), site.url).href;
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "CreativeWork",
+    name: project.title,
+    headline: project.title,
+    description: project.summary,
+    url,
+    inLanguage: langMeta[lang].htmlLang,
+    dateCreated: project.year.match(/\d{4}/)?.[0],
+    keywords: [...project.areas, ...project.stack].join(", "),
+    creator: { "@type": "Person", name: site.fullName, url: `${site.url}/` },
+    ...(project.links.length ? { sameAs: project.links.map((link) => link.url) } : {}),
+    ...(image ? { image: new URL(image.src, site.url).href } : {}),
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: t.caseStudy.breadcrumbHome, item: new URL(routes.home(lang), site.url).href },
+      { "@type": "ListItem", position: 2, name: t.caseStudy.breadcrumbProjects, item: new URL(routes.projects(lang), site.url).href },
+      { "@type": "ListItem", position: 3, name: project.title, item: url },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  lang={lang}
+  title={`${project.title} — ${t.meta.caseTitle} | ${site.name}`}
+  description={project.summary}
+  alternates={alternatesFor((code) => routes.project(code, slug))}
+  image={image ? image.src : undefined}
+  imageAlt={project.alt || project.title}
+  type="article"
+  section="projects"
+  jsonLd={jsonLd}
+>
+  <article class="page-hero">
+    <div class="container">
+      <a class="back-link" href={routes.projects(lang)}>{t.caseStudy.back}</a>
+
+      <header class="case-head">
+        <p class="section-index">
+          {t.caseStudy.eyebrow}{project.organization && <> · <b>{project.organization}</b></>}
+        </p>
+        <h1>{project.title}</h1>
+        <p class="lead">{project.summary}</p>
+        <ul class="tag-list">
+          {project.areas.map((area) => <li class="tag tag-accent">{area}</li>)}
+        </ul>
+      </header>
+
+      <dl class="case-facts">
+        {
+          facts.map(([label, value]) => (
+            <div>
+              <dt>{label}</dt>
+              <dd>{value}</dd>
+            </div>
+          ))
+        }
+      </dl>
+
+      {
+        image && (
+          <figure class="case-cover">
+            <Picture
+              src={image}
+              alt={project.alt}
+              formats={["avif", "webp"]}
+              widths={[480, 720, 1000]}
+              sizes="(max-width: 1120px) 100vw, 1040px"
+              loading="eager"
+              fetchpriority="high"
+            />
+          </figure>
+        )
+      }
+
+      {project.confidential && <p class="case-note">{t.caseStudy.confidential}</p>}
+
+      <div class="case-layout">
+        <nav class="case-toc" aria-label={t.a11y.caseSections}>
+          {
+            blocks.map((block) => (
+              <a href={`#${block.key}`}>
+                <span>{block.number}</span>
+                {block.title}
+              </a>
+            ))
+          }
+        </nav>
+
+        <div class="case-blocks">
+          {
+            blocks.map((block) => (
+              <section class="case-block" id={block.key} aria-labelledby={`${block.key}-title`}>
+                <h2 id={`${block.key}-title`}>
+                  <span>{block.number}</span>
+                  {block.title}
+                </h2>
+                {block.key === "stack" ? (
+                  <ul class="tag-list">
+                    {(block.value as string[]).map((item) => (
+                      <li class="tag">{item}</li>
+                    ))}
+                  </ul>
+                ) : Array.isArray(block.value) ? (
+                  <ul class="checklist">
+                    {block.value.map((item) => (
+                      <li>{item}</li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p>{block.value}</p>
+                )}
+              </section>
+            ))
+          }
+
+          <div class="case-foot">
+            {
+              project.links.length ? (
+                project.links.map((link, i) => (
+                  <a
+                    class:list={["btn", i === 0 ? "btn-primary" : "btn-ghost"]}
+                    href={link.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {t.caseStudy.links[link.kind]} ↗
+                  </a>
+                ))
+              ) : (
+                <span class="btn btn-ghost" aria-disabled="true">
+                  {t.caseStudy.noLink}
+                </span>
+              )
+            }
+            <a class="btn btn-ghost" href={routes.anchor(lang, "contato")}>{t.caseStudy.talk}</a>
+          </div>
+
+          <a class="next-case" href={routes.project(lang, nextProject.slug)}>
+            <small>{t.caseStudy.next}</small>
+            <span>{nextProject.title} →</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </article>
+</BaseLayout>

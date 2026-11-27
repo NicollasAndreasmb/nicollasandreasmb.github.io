@@ -1,0 +1,64 @@
+---
+/* ============================================================================
+ * components/ProjectCard.astro
+ * ----------------------------------------------------------------------------
+ * Cartão de projeto (<li>) usado no carrossel da home e na grade de projetos. O
+ * cartão inteiro é clicável (o link do título cobre a área). Projetos sem
+ * imagem recebem uma capa tipográfica com organização e áreas. Imagens são
+ * servidas em AVIF/WebP com tamanhos responsivos.
+ * ============================================================================ */
+
+import { Picture } from "astro:assets";
+import { routes, useTranslations, type Lang } from "@/i18n";
+import type { Project } from "@/content/projects";
+import { projectImage } from "@/lib/images";
+
+interface Props {
+  project: Project;
+  lang: Lang;
+  eager?: boolean;
+}
+
+const { project, lang, eager = false } = Astro.props;
+const t = useTranslations(lang);
+const image = projectImage(project.image);
+const category = t.projects.categories[project.category];
+---
+
+<li class="project-card" data-category={project.category}>
+  <div class="project-cover">
+    {
+      image ? (
+        <Picture
+          src={image}
+          alt={project.alt}
+          formats={["avif", "webp"]}
+          widths={[400, 720]}
+          sizes="(max-width: 640px) 86vw, (max-width: 1040px) 45vw, 360px"
+          loading={eager ? "eager" : "lazy"}
+          decoding="async"
+        />
+      ) : (
+        <div class="project-cover-text" aria-hidden="true">
+          <span>{project.confidential ? t.projects.coverConfidential : t.projects.coverNoImage}</span>
+          <span class="cover-org">{project.organization ?? category}</span>
+          <div class="cover-lines">
+            {project.areas.map((area) => (
+              <span>{area}</span>
+            ))}
+          </div>
+        </div>
+      )
+    }
+  </div>
+  <div class="project-body">
+    <div class="project-meta">
+      <span class="tag tag-accent">{category}</span>
+      <span class="project-year">{project.year}</span>
+    </div>
+    <h3><a href={routes.project(lang, project.slug)}>{project.title}</a></h3>
+    <p>{project.summary}</p>
+    <p class="project-status">{project.status}</p>
+    <p class="project-stack">{project.stack.join(" · ")}</p>
+  </div>
+</li>

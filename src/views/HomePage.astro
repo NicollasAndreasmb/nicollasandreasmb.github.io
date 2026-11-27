@@ -1,0 +1,94 @@
+---
+/* ============================================================================
+ * views/HomePage.astro
+ * ----------------------------------------------------------------------------
+ * Página inicial em qualquer idioma. A rolagem conta uma história
+ * profissional em sequência: apresentação → como penso e atuo → áreas →
+ * experiência → competências → projetos → sobre → formação →
+ * (depoimentos) → contato. Usada por src/pages/index.astro, [lang]/ e ko/.
+ * ============================================================================ */
+
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Hero from "@/components/home/Hero.astro";
+import Profile from "@/components/home/Profile.astro";
+import Areas from "@/components/home/Areas.astro";
+import Experience from "@/components/home/Experience.astro";
+import Skills from "@/components/home/Skills.astro";
+import Projects from "@/components/home/Projects.astro";
+import About from "@/components/home/About.astro";
+import Education from "@/components/home/Education.astro";
+import Testimonials from "@/components/home/Testimonials.astro";
+import Contact from "@/components/home/Contact.astro";
+import { alternatesFor, langMeta, routes, useTranslations, type Lang } from "@/i18n";
+import { site } from "@/data/site";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const url = new URL(routes.home(lang), site.url).href;
+const personId = `${site.url}/#person`;
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": personId,
+      name: site.fullName,
+      alternateName: site.name,
+      jobTitle: t.hero.roles.join(" | "),
+      description: t.meta.personDescription,
+      url: `${site.url}/`,
+      image: `${site.url}${site.portrait}`,
+      email: `mailto:${site.email}`,
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: site.location.city,
+        addressRegion: site.location.region,
+        addressCountry: site.location.country,
+      },
+      worksFor: { "@type": "Organization", name: site.employer },
+      alumniOf: [
+        { "@type": "CollegeOrUniversity", name: "Centro Universitário Barão de Mauá" },
+        { "@type": "EducationalOrganization", name: "Senac" },
+      ],
+      award: t.education.items[0]?.title,
+      knowsLanguage: ["pt-BR"],
+      knowsAbout: [...t.hero.focus, "SQL", "PostgreSQL", "REST APIs", ...t.about.interests],
+      sameAs: site.profiles.map((profile) => profile.url),
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${site.url}/#website`,
+      url: `${site.url}/`,
+      name: site.name,
+      inLanguage: ["pt-BR", "en", "es", "ko"],
+      author: { "@id": personId },
+    },
+    {
+      "@type": "ProfilePage",
+      url,
+      name: t.meta.homeTitle,
+      inLanguage: langMeta[lang].htmlLang,
+      mainEntity: { "@id": personId },
+      isPartOf: { "@id": `${site.url}/#website` },
+    },
+  ],
+};
+---
+
+<BaseLayout lang={lang} title={t.meta.homeTitle} alternates={alternatesFor(routes.home)} type="profile" isHome jsonLd={jsonLd}>
+  <Hero lang={lang} />
+  <Profile lang={lang} />
+  <Areas lang={lang} />
+  <Experience lang={lang} />
+  <Skills lang={lang} />
+  <Projects lang={lang} />
+  <About lang={lang} />
+  <Education lang={lang} />
+  <Testimonials lang={lang} />
+  <Contact lang={lang} />
+</BaseLayout>

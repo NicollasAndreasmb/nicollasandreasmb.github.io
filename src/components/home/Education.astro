@@ -1,0 +1,38 @@
+---
+/* ============================================================================
+ * components/home/Education.astro
+ * ----------------------------------------------------------------------------
+ * Seção 07 — Formação e conquistas.
+ * ============================================================================ */
+
+import SectionHead from "@/components/SectionHead.astro";
+import { useTranslations, type Lang } from "@/i18n";
+import { highlightedEducation } from "@/data/profile";
+
+interface Props {
+  lang: Lang;
+}
+
+const t = useTranslations(Astro.props.lang).education;
+---
+
+<section class="section reveal" id="formacao" aria-labelledby="formacao-title">
+  <div class="container">
+    <SectionHead index="07" label={t.label} title={t.title} id="formacao-title" />
+
+    <ul class="edu-list">
+      {
+        t.items.map((item, i) => (
+          <li class:list={["edu-item", { "is-highlight": i === highlightedEducation }]}>
+            <span class="edu-year">{item.period}</span>
+            <div>
+              <h3>{item.title}</h3>
+              <p>{item.detail}</p>
+            </div>
+            <span class:list={["tag", { "tag-accent": i === highlightedEducation }]}>{item.tag}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

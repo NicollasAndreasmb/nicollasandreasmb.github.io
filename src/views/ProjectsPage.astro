@@ -1,0 +1,86 @@
+---
+/* ============================================================================
+ * views/ProjectsPage.astro
+ * ----------------------------------------------------------------------------
+ * Listagem de todos os estudos de caso em qualquer idioma, com filtros por
+ * origem do trabalho. Todos os cartões são renderizados no build (indexáveis
+ * e acessíveis sem JavaScript); o filtro só oculta os de outro tipo.
+ * ============================================================================ */
+
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import ProjectCard from "@/components/ProjectCard.astro";
+import { alternatesFor, langMeta, routes, useTranslations, type Lang } from "@/i18n";
+import { getProjects, type Category } from "@/content/projects";
+import { site } from "@/data/site";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const projects = getProjects(lang);
+
+const used = (Object.keys(t.projects.categories) as Category[])
+  .map((key) => ({ key, label: t.projects.categories[key], count: projects.filter((p) => p.category === key).length }))
+  .filter((item) => item.count > 0);
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  name: t.projectsPage.title,
+  url: new URL(routes.projects(lang), site.url).href,
+  inLanguage: langMeta[lang].htmlLang,
+  author: { "@type": "Person", name: site.fullName, url: `${site.url}/` },
+  hasPart: projects.map((project) => ({
+    "@type": "CreativeWork",
+    name: project.title,
+    url: new URL(routes.project(lang, project.slug), site.url).href,
+  })),
+};
+---
+
+<BaseLayout
+  lang={lang}
+  title={t.meta.projectsTitle}
+  description={t.meta.projectsDescription}
+  alternates={alternatesFor(routes.projects)}
+  section="projects"
+  jsonLd={jsonLd}
+>
+  <section class="page-hero">
+    <div class="container">
+      <a class="back-link" href={routes.home(lang)}>{t.projectsPage.back}</a>
+      <p class="section-index">{t.projectsPage.eyebrow}</p>
+      <h1>{t.projectsPage.title}</h1>
+      <p class="lead">{t.projectsPage.lead}</p>
+    </div>
+  </section>
+
+  <section aria-label={t.a11y.projectList}>
+    <div class="container">
+      <div class="filters" id="project-filters" role="group" aria-label={t.a11y.filterBy} hidden>
+        <button class="filter" type="button" data-filter="all" aria-pressed="true">
+          {t.projects.all}<span class="count">{projects.length}</span>
+        </button>
+        {
+          used.map((item) => (
+            <button class="filter" type="button" data-filter={item.key} aria-pressed="false">
+              {item.label}
+              <span class="count">{item.count}</span>
+            </button>
+          ))
+        }
+      </div>
+      <ul class="projects-full" id="projects-grid">
+        {projects.map((project, i) => <ProjectCard project={project} lang={lang} eager={i < 3} />)}
+      </ul>
+      <p class="empty-state" id="projects-empty" hidden>{t.projects.empty}</p>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import { initProjectFilters } from "@/scripts/project-filters";
+  initProjectFilters();
+</script>

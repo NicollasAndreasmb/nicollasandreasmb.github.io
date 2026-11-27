@@ -1,0 +1,40 @@
+---
+/* ============================================================================
+ * components/home/Testimonials.astro
+ * ----------------------------------------------------------------------------
+ * Depoimentos aprovados em data/testimonials.ts, exibidos no idioma em que
+ * foram escritos. Sem nenhum aprovado, a seção não é renderizada.
+ * ============================================================================ */
+
+import SectionHead from "@/components/SectionHead.astro";
+import { useTranslations, type Lang } from "@/i18n";
+import { testimonials } from "@/data/testimonials";
+
+interface Props {
+  lang: Lang;
+}
+
+const t = useTranslations(Astro.props.lang).testimonials;
+const approved = testimonials.filter((item) => item.approved && item.quote.trim());
+---
+
+{
+  approved.length > 0 && (
+    <section class="section reveal" id="depoimentos" aria-labelledby="depoimentos-title">
+      <div class="container">
+        <SectionHead label={t.label} title={t.title} id="depoimentos-title" />
+        <div class="testimonials-list">
+          {approved.map((item) => (
+            <figure class="testimonial" lang="pt-BR">
+              <blockquote>{item.quote}</blockquote>
+              <figcaption>
+                <strong>{item.author}</strong>
+                <span>{item.role}</span>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}

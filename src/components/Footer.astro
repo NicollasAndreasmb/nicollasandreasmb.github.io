@@ -1,0 +1,31 @@
+---
+/* ============================================================================
+ * components/Footer.astro
+ * ----------------------------------------------------------------------------
+ * Rodapé com direitos, e-mail e atalhos no idioma da página. O ano é
+ * calculado no build.
+ * ============================================================================ */
+
+import { routes, useTranslations, type Lang } from "@/i18n";
+import { site } from "@/data/site";
+
+interface Props {
+  lang: Lang;
+  isHome: boolean;
+}
+
+const { lang, isHome } = Astro.props;
+const t = useTranslations(lang);
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <p>© {year} {site.fullName}</p>
+    <div class="footer-links">
+      <a href={`mailto:${site.email}`}>{site.email}</a>
+      {isHome ? <a href={routes.projects(lang)}>{t.footer.projects}</a> : <a href={routes.home(lang)}>{t.footer.home}</a>}
+      <a href={isHome ? "#contato" : routes.anchor(lang, "contato")}>{t.footer.contact}</a>
+    </div>
+  </div>
+</footer>

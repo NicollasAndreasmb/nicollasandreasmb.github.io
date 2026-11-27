@@ -1,0 +1,41 @@
+---
+/* ============================================================================
+ * pages/404.astro
+ * ----------------------------------------------------------------------------
+ * Página de erro única (o Cloudflare Pages serve 404.html para qualquer rota
+ * inexistente). Mostra a mensagem em português e atalhos para a home de
+ * cada idioma.
+ * ============================================================================ */
+
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { alternatesFor, langs, langMeta, routes, useTranslations } from "@/i18n";
+
+const t = useTranslations("pt");
+---
+
+<BaseLayout lang="pt" title={t.meta.notFoundTitle} alternates={alternatesFor(routes.home)} noindex>
+  <section class="error-page">
+    <div>
+      <p class="section-index"><b>404</b> {t.notFound.eyebrow}</p>
+      <h1>{t.notFound.title}</h1>
+      <p class="lead">{t.notFound.lead}</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="/">{t.notFound.home}</a>
+        <a class="btn btn-ghost" href={routes.projects("pt")}>{t.notFound.projects}</a>
+      </div>
+      <ul class="lang-links" role="list">
+        {
+          langs
+            .filter((code) => code !== "pt")
+            .map((code) => (
+              <li>
+                <a href={routes.home(code)} lang={langMeta[code].htmlLang} hreflang={langMeta[code].htmlLang}>
+                  {useTranslations(code).notFound.home} · {langMeta[code].short}
+                </a>
+              </li>
+            ))
+        }
+      </ul>
+    </div>
+  </section>
+</BaseLayout>

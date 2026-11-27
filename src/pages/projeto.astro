@@ -1,0 +1,29 @@
+---
+/* ============================================================================
+ * pages/projeto.astro
+ * ----------------------------------------------------------------------------
+ * Compatibilidade com links da versão anterior (projeto.html?p=slug):
+ * redireciona para /projetos/<slug>. Fora do sitemap e não indexada.
+ * ============================================================================ */
+
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { alternatesFor, routes } from "@/i18n";
+import { projectSlugs } from "@/content/projects";
+---
+
+<BaseLayout lang="pt" title="Redirecionando… | Nicollas Andreas" alternates={alternatesFor(routes.projects)} noindex>
+  <section class="page-hero">
+    <div class="container">
+      <p class="section-index">Projeto</p>
+      <h1>Este endereço mudou</h1>
+      <p class="lead">Os estudos de caso agora ficam em <a class="text-link" href="/projetos">/projetos</a>.</p>
+    </div>
+  </section>
+  <div id="legacy-slugs" data-slugs={projectSlugs.join(",")} hidden></div>
+</BaseLayout>
+
+<script>
+  const known = (document.getElementById("legacy-slugs")?.dataset.slugs ?? "").split(",");
+  const slug = new URLSearchParams(window.location.search).get("p");
+  window.location.replace(slug && known.includes(slug) ? `/projetos/${slug}` : "/projetos");
+</script>

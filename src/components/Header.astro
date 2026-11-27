@@ -1,0 +1,85 @@
+---
+/* ============================================================================
+ * components/Header.astro
+ * ----------------------------------------------------------------------------
+ * Cabeçalho fixo: marca, navegação, seletor de idioma, tema e menu móvel. Na
+ * home os links apontam para as âncoras (e a seção visível é destacada); nas
+ * demais páginas, para a home do mesmo idioma e para a listagem de projetos.
+ * ============================================================================ */
+
+import Icon from "@/components/Icon.astro";
+import LanguageSwitcher from "@/components/LanguageSwitcher.astro";
+import { routes, useTranslations, type Alternates, type Lang } from "@/i18n";
+import { site } from "@/data/site";
+
+interface Props {
+  lang: Lang;
+  alternates: Alternates;
+  isHome: boolean;
+  section?: "projects";
+}
+
+const { lang, alternates, isHome, section } = Astro.props;
+const t = useTranslations(lang);
+
+const anchor = (id: string) => (isHome ? `#${id}` : routes.anchor(lang, id));
+const links = [
+  { label: t.nav.profile, href: anchor("perfil") },
+  { label: t.nav.areas, href: anchor("atuacao") },
+  { label: t.nav.experience, href: anchor("experiencia") },
+  { label: t.nav.projects, href: isHome ? "#projetos" : routes.projects(lang), active: section === "projects" },
+  { label: t.nav.about, href: anchor("sobre") },
+  { label: t.nav.contact, href: anchor("contato") },
+];
+---
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href={isHome ? "#top" : routes.home(lang)}>
+      <span class="brand-mark" aria-hidden="true">NA</span>
+      <span class="brand-name">{site.name} <span>/ {site.handle}</span></span>
+    </a>
+
+    <nav aria-label={t.a11y.mainNav}>
+      <ul class="nav-links" id="nav-links">
+        {
+          links.map((link) => (
+            <li>
+              <a href={link.href} aria-current={link.active ? "page" : undefined}>
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <LanguageSwitcher lang={lang} alternates={alternates} />
+      <button
+        id="theme-toggle"
+        class="icon-btn theme-toggle"
+        type="button"
+        aria-label={t.a11y.themeToLight}
+        data-label-light={t.a11y.themeToLight}
+        data-label-dark={t.a11y.themeToDark}
+      >
+        <Icon name="sun" class="icon-sun" />
+        <Icon name="moon" class="icon-moon" />
+      </button>
+      <button
+        id="menu-toggle"
+        class="icon-btn menu-toggle"
+        type="button"
+        aria-label={t.a11y.openMenu}
+        aria-expanded="false"
+        aria-controls="nav-links"
+        data-label-open={t.a11y.openMenu}
+        data-label-close={t.a11y.closeMenu}
+      >
+        <Icon name="menu" class="icon-open" />
+        <Icon name="close" class="icon-close" />
+      </button>
+    </div>
+  </div>
+</header>

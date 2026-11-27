@@ -1,0 +1,13 @@
+---
+/* Listagem de projetos: /en/projects, /es/proyectos e /ko/projects */
+import type { GetStaticPaths } from "astro";
+import ProjectsPage from "@/views/ProjectsPage.astro";
+import { prefixedLangs, projectsSegmentOf, type PrefixedLang } from "@/i18n";
+
+export const getStaticPaths = (() =>
+  prefixedLangs.map((lang) => ({ params: { lang, section: projectsSegmentOf(lang) } }))) satisfies GetStaticPaths;
+
+const lang = Astro.params.lang as PrefixedLang;
+---
+
+<ProjectsPage lang={lang} />

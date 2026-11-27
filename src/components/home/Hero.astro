@@ -1,0 +1,85 @@
+---
+/* ============================================================================
+ * components/home/Hero.astro
+ * ----------------------------------------------------------------------------
+ * Apresentação: nome, posicionamento, frase-conceito, resumo, áreas de foco,
+ * chamadas para ação e cartão de perfil com retrato e ficha resumida.
+ * ============================================================================ */
+
+import { Picture } from "astro:assets";
+import Icon from "@/components/Icon.astro";
+import portrait from "@/assets/nicollas-retrato.jpg";
+import { useTranslations, type Lang } from "@/i18n";
+import { site } from "@/data/site";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang).hero;
+const a11y = useTranslations(lang).a11y;
+---
+
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <div class="container hero-grid">
+    <div class="hero-text">
+      <p class="hero-kicker"><span class="status-dot" aria-hidden="true"></span> {t.kicker}</p>
+      <h1 id="hero-title">{site.name}</h1>
+      <p class="hero-role">
+        {
+          t.roles.map((role, i) => (
+            <>
+              {i > 0 && <span class="sep" aria-hidden="true">|</span>}
+              <span class="role">{role}</span>
+            </>
+          ))
+        }
+      </p>
+
+      <p class="hero-statement">{t.statement[0]}<br /> {t.statement[1]}</p>
+
+      <p class="lead">{t.lead}</p>
+
+      <ul class="hero-areas tag-list" aria-label={a11y.focusAreas}>
+        {t.focus.map((item) => <li class="tag">{item}</li>)}
+      </ul>
+
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#projetos">{t.ctaProjects}</a>
+        <a class="btn btn-ghost" href={site.resume} target="_blank" rel="noopener" hreflang="pt-BR">
+          <Icon name="file" /> {t.ctaResume}
+        </a>
+        <a class="btn btn-ghost" href="#contato">{t.ctaContact}</a>
+      </div>
+    </div>
+
+    <aside class="profile-card" aria-label={a11y.profileSummary}>
+      <figure class="profile-photo">
+        <Picture
+          src={portrait}
+          alt={a11y.portraitAlt}
+          formats={["avif", "webp"]}
+          widths={[240, 360, 480]}
+          sizes="(max-width: 640px) 92vw, (max-width: 880px) 160px, 380px"
+          loading="eager"
+          fetchpriority="high"
+        />
+        <figcaption><span class="status-dot" aria-hidden="true"></span> {t.status}</figcaption>
+      </figure>
+      <dl class="facts">
+        {
+          t.facts.map((fact) => (
+            <div>
+              <dt>{fact.label}</dt>
+              <dd>
+                {fact.value}
+                {fact.detail && <small>{fact.detail}</small>}
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
+    </aside>
+  </div>
+</section>

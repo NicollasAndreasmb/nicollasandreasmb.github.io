@@ -1,0 +1,11 @@
+{
+  "name": "Nicollas Andreas",
+  "short_name": "Nicollas",
+  "description": "Analista de Sistemas | Analista de Dados | Desenvolvedor",
+  "lang": "pt-BR",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#0b0b0e",
+  "theme_color": "#0b0b0e",
+  "icons": [{ "src": "/assets/img/logo.png", "sizes": "256x256", "type": "image/png" }]
+}

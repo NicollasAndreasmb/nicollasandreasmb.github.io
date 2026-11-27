@@ -1,0 +1,45 @@
+---
+/* ============================================================================
+ * components/home/Profile.astro
+ * ----------------------------------------------------------------------------
+ * Seção 01 — Como penso e atuo: os quatro movimentos (observar, analisar,
+ * antecipar, aprimorar) e o destaque sobre o fator humano nos sistemas.
+ * ============================================================================ */
+
+import SectionHead from "@/components/SectionHead.astro";
+import Icon from "@/components/Icon.astro";
+import { useTranslations, type Lang } from "@/i18n";
+
+interface Props {
+  lang: Lang;
+}
+
+const t = useTranslations(Astro.props.lang).profile;
+---
+
+<section class="section reveal" id="perfil" aria-labelledby="perfil-title">
+  <div class="container">
+    <SectionHead index="01" label={t.label} title={t.title} id="perfil-title" intro={t.intro} />
+
+    <ol class="pillars">
+      {
+        t.pillars.map((pillar, i) => (
+          <li class="pillar">
+            <span class="pillar-num">{String(i + 1).padStart(2, "0")}</span>
+            <h3>{pillar.title}</h3>
+            <p class="pillar-lead">{pillar.lead}</p>
+            <p class="pillar-detail">{pillar.detail}</p>
+          </li>
+        ))
+      }
+    </ol>
+
+    <div class="insight">
+      <span class="insight-icon"><Icon name="person" /></span>
+      <div>
+        <h3>{t.insightTitle}</h3>
+        <p>{t.insightText}</p>
+      </div>
+    </div>
+  </div>
+</section>

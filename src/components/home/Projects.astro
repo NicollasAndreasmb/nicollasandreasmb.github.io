@@ -1,0 +1,52 @@
+---
+/* ============================================================================
+ * components/home/Projects.astro
+ * ----------------------------------------------------------------------------
+ * Seção 05 — Projetos em destaque (featured: true) em carrossel horizontal.
+ * Os cartões são renderizados no build; o script só controla a paginação.
+ * ============================================================================ */
+
+import SectionHead from "@/components/SectionHead.astro";
+import ProjectCard from "@/components/ProjectCard.astro";
+import Icon from "@/components/Icon.astro";
+import { routes, useTranslations, type Lang } from "@/i18n";
+import { getFeaturedProjects } from "@/content/projects";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const dict = useTranslations(lang);
+const t = dict.projects;
+const items = getFeaturedProjects(lang);
+---
+
+<section class="section reveal" id="projetos" aria-labelledby="projetos-title">
+  <div class="container">
+    <SectionHead index="05" label={t.label} title={t.title} id="projetos-title" intro={t.intro} />
+
+    <div class="carousel">
+      <ul class="carousel-track" id="carousel-track" aria-label={dict.a11y.featured} tabindex="0">
+        {items.map((project) => <ProjectCard project={project} lang={lang} />)}
+      </ul>
+      <div class="carousel-bar">
+        <a class="text-link" href={routes.projects(lang)}>{t.viewAll}</a>
+        <div class="carousel-controls">
+          <span class="carousel-status" id="carousel-status" aria-live="polite" data-template={t.pageOf}></span>
+          <button id="carousel-prev" class="icon-btn carousel-btn" type="button" aria-label={dict.a11y.prevProjects}>
+            <Icon name="chevronLeft" />
+          </button>
+          <button id="carousel-next" class="icon-btn carousel-btn" type="button" aria-label={dict.a11y.nextProjects}>
+            <Icon name="chevronRight" />
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initCarousel } from "@/scripts/carousel";
+  initCarousel();
+</script>

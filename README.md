@@ -1,82 +1,139 @@
-# NicollasDev — Portfólio
+# Nicollas Andreas — Portfólio
 
-Portfólio pessoal de **Nicollas Andreas**, desenvolvedor full stack e suporte
-técnico. Site estático, sem etapa de build, publicado via **GitHub Pages** no
-domínio [nicollasdev.com.br](https://nicollasdev.com.br).
+Portfólio profissional de **Nicollas Andreas**: estudante de Ciência da
+Computação, com experiência em integração de sistemas, SQL, PostgreSQL e
+automação, direcionando a carreira para **análise de sistemas e análise de
+dados**. Publicado em [nicollasdev.com.br](https://nicollasdev.com.br).
 
-## Tecnologias
+## Stack
 
-- **HTML5** semântico, **CSS3** com design tokens (tema claro/escuro)
-- **JavaScript (ES Modules)** — sem dependências nem bundler
-- **Canvas API** (fundo animado), **FormSubmit** (contato)
-- **GitHub Actions** (validação + deploy), **Plausible** (analytics)
+- **[Astro 7](https://astro.build) + TypeScript (strict)**: páginas
+  pré-renderizadas no build, uma por estudo de caso e por idioma, e só o
+  JavaScript necessário em cada página
+- **4 idiomas**: português (raiz), inglês (`/en`), espanhol (`/es`) e coreano
+  (`/ko`), com hreflang, Open Graph e dados estruturados por idioma
+- **astro:assets**: imagens em AVIF e WebP, em vários tamanhos
+- **Fontes no próprio site** (`@fontsource`, só o subconjunto latino, ~70 KB);
+  em coreano, o Hangul usa a fonte do sistema
+- **@astrojs/sitemap**: sitemap gerado a partir das rotas
+- **FormSubmit** (contato), **Plausible** (analytics)
+- **Cloudflare Pages** (hospedagem; cabeçalhos de segurança e cache em `public/_headers`)
+- **GitHub Actions**: checagem de tipos, build e validação a cada push e PR
 
 ## Estrutura
 
 ```
 .
-├── index.html              Página inicial
-├── projetos.html           Listagem de projetos
-├── projeto.html            Estudo de caso individual (?p=slug)
-├── 404.html                Página de erro
-├── CNAME / .nojekyll
-├── robots.txt / sitemap.xml
-├── .htmlhintrc             Regras de validação de HTML
-├── .github/workflows/ci.yml  Pipeline de CI/CD
-├── assets/
-│   ├── img/                Imagens otimizadas
-│   ├── og-image.png        Imagem de compartilhamento (1200×630)
-│   └── curriculo-nicollas-andreas.pdf
-├── css/styles.css
-└── js/
-    ├── main.js / projetos.js / projeto.js / error.js
-    ├── data/  projects.js · testimonials.js
-    └── modules/  theme · preloader · navigation · neural-background ·
-        contact-form · scroll-reveal · whatsapp-tooltip · projects-carousel ·
-        projects-grid · project-detail · testimonials · copy-email · footer-year
+├── astro.config.mjs          Site, formato das URLs, prefetch, sitemap, sem inline de scripts (CSP)
+├── tsconfig.json             TypeScript strict + alias @/ → src/
+├── public/                   _headers (CSP/cache), robots.txt, manifest, og-image por idioma, currículo
+├── scripts/validate.mjs      Valida dist/: links, âncoras, CSP, páginas × idiomas, hreflang, sitemap
+└── src/
+    ├── i18n/
+    │   ├── config.ts         Idiomas, rotas localizadas (/projetos, /en/projects, /es/proyectos, /ko/projects)
+    │   ├── index.ts          useTranslations(lang), format()
+    │   └── locales/          pt.ts (referência e tipo Dictionary), en.ts, es.ts, ko.ts
+    ├── content/projects/
+    │   ├── base.ts           Parte fixa: slug, tipo, imagem, links, pendências
+    │   ├── pt.ts en.ts es.ts ko.ts   Texto de cada estudo de caso por idioma
+    │   ├── types.ts          Project, ProjectText, blocos do estudo de caso
+    │   └── index.ts          getProjects(lang), getFeaturedProjects(lang)
+    ├── data/
+    │   ├── site.ts           Identidade, contatos, perfis
+    │   ├── profile.ts        Estrutura da home independente de idioma (níveis, datas…)
+    │   └── testimonials.ts   Depoimentos (só os aprovados aparecem)
+    ├── views/                HomePage, ProjectsPage, CasePage (recebem lang)
+    ├── pages/
+    │   ├── index.astro, projetos.astro, projetos/[slug].astro     português (raiz)
+    │   ├── [lang]/index.astro, [lang]/[section].astro, [lang]/[section]/[slug].astro   en, es, ko
+    │   ├── projeto.astro     compatibilidade com links antigos (projeto.html?p=)
+    │   └── 404.astro
+    ├── layouts/BaseLayout.astro   <head> com SEO, hreflang e JSON-LD; cabeçalho; rodapé
+    ├── components/           Header, LanguageSwitcher, Footer, SectionHead, ProjectCard, Icon, home/*
+    ├── scripts/              TypeScript do navegador: tema, navegação, carrossel, filtros, contato
+    ├── assets/               Retrato e capas de projeto (otimizados no build)
+    ├── lib/images.ts
+    └── styles/global.css     Design tokens, temas, responsividade, ajustes para coreano
 ```
 
-## Convenções de código
+## Desenvolvimento
 
-- Cabeçalho de comentário em todo arquivo; **sem comentários no meio das funções**.
-- Um módulo, uma responsabilidade (cada um expõe uma função `init…`).
-- Conteúdo separado da lógica: projetos e depoimentos vivem em `js/data/`.
-
-## Rodar localmente
+Requer **Node.js 22.12+** (`.nvmrc`).
 
 ```bash
-python3 -m http.server 8000   # ES Modules exigem servidor HTTP
+npm install
+npm run dev        # http://localhost:4321
+npm run check      # verificação de tipos (astro check)
+npm run build      # gera dist/
+npm run validate   # valida dist/
+npm run ci         # check + build + validate
 ```
 
-## Publicar no GitHub Pages
+## Publicar no Cloudflare Pages (plano gratuito)
 
-1. Push para a branch `main`.
-2. **Settings → Pages.** Para usar o pipeline com validação, escolha origem
-   **GitHub Actions**. Para deploy simples, escolha **Deploy from a branch** (`main`/`root`).
-3. `CNAME` aplica o domínio; `.nojekyll` serve as pastas como estão.
+1. Cloudflare → **Workers & Pages → Create → Pages → Connect to Git** e
+   selecione este repositório.
+2. **Framework preset:** Astro · **Build command:** `npm run build` ·
+   **Build output directory:** `dist`.
+3. Em **Environment variables**, defina `NODE_VERSION = 22`.
+4. Em **Custom domains**, adicione `nicollasdev.com.br` (e `www`, se quiser).
+5. `public/_headers` passa a valer (CSP, HSTS, cache imutável de `/_astro/*`).
+6. Cada push na `main` publica; cada PR ganha uma URL de pré-visualização.
+7. Se o GitHub Pages deixar de ser usado, crie a variável de repositório
+   `DEPLOY_GITHUB_PAGES=false` para o CI apenas validar.
+
+Rotas no servidor (por exemplo, um endpoint próprio para o formulário) podem
+ser adicionadas depois com o adapter `@astrojs/cloudflare`, sem reescrever as
+páginas.
 
 ## Como manter o conteúdo
 
 | O que mudar | Onde |
 | --- | --- |
-| Projetos / estudos de caso | `js/data/projects.js` |
-| Depoimentos de clientes | `js/data/testimonials.js` (mude `approved` para `true`) |
-| Textos das seções | `index.html` |
-| Cores e fontes | `:root` em `css/styles.css` |
-| Currículo | regenerar `assets/curriculo-nicollas-andreas.pdf` |
+| Textos da home e da interface | `src/i18n/locales/<idioma>.ts` |
+| Estudos de caso | `src/content/projects/<idioma>.ts` (+ `base.ts` para links e imagem) |
+| Projetos em destaque na home | `featured: true` em `content/projects/base.ts` |
+| Capa de um projeto | arquivo em `src/assets/projects/` + campo `image` em `base.ts` |
+| Níveis de competências, datas | `src/data/profile.ts` |
+| Contatos e perfis | `src/data/site.ts` |
+| Depoimentos | `src/data/testimonials.ts` (`approved: true`) |
+| Cores, fontes e espaçamentos | `:root` e `.theme-light` em `src/styles/global.css` |
+| Novo serviço externo (script, fonte, formulário) | CSP em `public/_headers` |
+| Currículo | substituir `public/assets/curriculo-nicollas-andreas.pdf` |
 
-### Publicar um depoimento real
-Em `js/data/testimonials.js`, preencha `quote`, `author` e `role` com o texto
-fornecido pelo cliente e troque `approved: false` por `true`. Enquanto não
-houver nenhum aprovado, a seção some do site automaticamente — nada fictício
-é exibido.
+### Estudos de caso
 
-### Ativar o analytics
-O site já inclui o script do **Plausible** (privado, sem cookies). Crie uma
-conta gratuita/paga em plausible.io para o domínio `nicollasdev.com.br` e os
-dados começam a aparecer. Sem conta, o script é inócuo.
+Cada projeto segue a mesma sequência: contexto, problema identificado,
+objetivo, análise realizada, solução proposta, tecnologias, decisões
+técnicas, resultado comprovado e aprendizados. Blocos `null` não aparecem.
+O campo `pending` registra o que falta complementar, e `npm run validate`
+lista essas pendências.
+
+Regra: nenhum resultado, métrica ou funcionalidade é inventado. Só entra em
+"Resultado comprovado" o que pode ser verificado.
+
+### Traduções
+
+`pt.ts` é a referência: ele define o tipo `Dictionary`, e `en.ts`, `es.ts` e
+`ko.ts` precisam ter exatamente as mesmas chaves. O mesmo vale para os
+estudos de caso (`Record<ProjectSlug, ProjectText>`). Uma tradução faltando
+quebra `npm run check` em vez de aparecer vazia no site.
+
+Para adicionar um idioma: inclua o código em `langs` e `langMeta`
+(`src/i18n/config.ts`), o segmento da listagem em `projectsSegment`, o
+código em `prefixedLangs`, um dicionário em `locales/` e os textos em
+`content/projects/`.
+
+O currículo em PDF existe só em português; as versões traduzidas indicam
+isso no botão.
+
+### Competências
+
+O nível indica onde a ferramenta foi usada (3 = uso profissional,
+2 = projetos próprios ou acadêmicos, 1 = em estudo), nunca um percentual.
 
 ## Contato
+
 - **E-mail:** contatonicdev@gmail.com
 - **GitHub:** [NicollasAndreasmb](https://github.com/NicollasAndreasmb)
-- **LinkedIn:** [Nicollas Andreas](https://www.linkedin.com/in/nicollas-andreas-marques-barros-131034263/)
+- **LinkedIn:** [Nicollas Andreas Marques Barros](https://www.linkedin.com/in/nicollas-andreas-marques-barros-131034263/)
