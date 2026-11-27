@@ -52,7 +52,7 @@ const en: Dictionary = {
   },
   hero: {
     ctaProjects: "View projects",
-    ctaResume: "Résumé (PDF, Portuguese)",
+    ctaResume: "Résumé (PDF)",
     ctaContact: "Contact",
   },
   profile: {
@@ -135,7 +135,7 @@ const en: Dictionary = {
     intro:
       "I'm open to opportunities in systems analysis, data analysis and development, and to conversations about processes that need to become more reliable.",
     channels: { email: "Email", linkedin: "LinkedIn", github: "GitHub", whatsapp: "WhatsApp", resume: "Résumé" },
-    resumeValue: "Download PDF (Portuguese)",
+    resumeValue: "Download PDF",
     copied: "Email copied ✓",
     form: {
       name: "Name",

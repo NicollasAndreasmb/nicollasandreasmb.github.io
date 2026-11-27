@@ -12,7 +12,7 @@
 import SectionHead from "@/components/SectionHead.astro";
 import Icon from "@/components/Icon.astro";
 import { useTranslations, type Lang } from "@/i18n";
-import { site } from "@/data/site";
+import { resumeFor, site } from "@/data/site";
 
 interface Props {
   lang: Lang;
@@ -29,7 +29,7 @@ const channels = [
   { label: t.channels.linkedin, value: profile("linkedin").detail, url: profile("linkedin").url, icon: "external" as const },
   { label: t.channels.github, value: profile("github").detail, url: profile("github").url, icon: "external" as const },
   { label: t.channels.whatsapp, value: site.whatsapp.label, url: site.whatsapp.url, icon: "external" as const },
-  { label: t.channels.resume, value: t.resumeValue, url: site.resume, icon: "download" as const },
+  { label: t.channels.resume, value: t.resumeValue, url: resumeFor(lang).href, icon: "download" as const },
 ];
 ---
 

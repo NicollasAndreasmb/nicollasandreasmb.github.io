@@ -10,7 +10,7 @@ import { Picture } from "astro:assets";
 import Icon from "@/components/Icon.astro";
 import portrait from "@/assets/nicollas-retrato.jpg";
 import { useTranslations, type Lang } from "@/i18n";
-import { site } from "@/data/site";
+import { resumeFor, site } from "@/data/site";
 
 interface Props {
   lang: Lang;
@@ -19,6 +19,7 @@ interface Props {
 const { lang } = Astro.props;
 const t = useTranslations(lang).hero;
 const a11y = useTranslations(lang).a11y;
+const resume = resumeFor(lang);
 ---
 
 <section class="hero" id="top" aria-labelledby="hero-title">
@@ -50,7 +51,7 @@ const a11y = useTranslations(lang).a11y;
 
       <div class="hero-cta">
         <a class="btn btn-primary" href="#projetos">{t.ctaProjects}</a>
-        <a class="btn btn-ghost" href={site.resume} target="_blank" rel="noopener" hreflang="pt-BR">
+        <a class="btn btn-ghost" href={resume.href} target="_blank" rel="noopener" hreflang={resume.hreflang}>
           <Icon name="file" /> {t.ctaResume}
         </a>
         <a class="btn btn-ghost" href="#contato">{t.ctaContact}</a>

@@ -18,7 +18,7 @@ export const site = {
   location: { city: "Jaboticabal", region: "SP", country: "BR" },
   email: settings.email,
   whatsapp: settings.whatsapp,
-  resume: "/assets/curriculo-nicollas-andreas.pdf",
+  resume: { pt: "/assets/curriculo-nicollas-andreas.pdf", en: "/assets/resume-nicollas-andreas-en.pdf" },
   portrait: "/assets/img/nicollas-retrato.jpg",
   turnstileSiteKey: "0x4AAAAAAGV_yFvSECFKRnkc",
   employer: settings.employer,
@@ -26,6 +26,11 @@ export const site = {
   openToWork: settings.openToWork,
   profiles: settings.profiles,
 };
+
+/** Currículo em português na versão pt; nas demais, o resume em inglês. */
+export function resumeFor(lang: string): { href: string; hreflang: string } {
+  return lang === "pt" ? { href: site.resume.pt, hreflang: "pt-BR" } : { href: site.resume.en, hreflang: "en" };
+}
 
 export function ogImageFor(lang: string): string {
   return lang === "pt" ? "/assets/og-image.png" : `/assets/og-image-${lang}.png`;

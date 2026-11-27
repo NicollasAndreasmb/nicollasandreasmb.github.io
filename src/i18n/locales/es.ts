@@ -53,7 +53,7 @@ const es: Dictionary = {
   },
   hero: {
     ctaProjects: "Ver proyectos",
-    ctaResume: "Currículum (PDF, portugués)",
+    ctaResume: "Currículum (PDF, inglés)",
     ctaContact: "Contacto",
   },
   profile: {
@@ -136,7 +136,7 @@ const es: Dictionary = {
     intro:
       "Estoy abierto a oportunidades en análisis de sistemas, análisis de datos y desarrollo, y a conversaciones sobre procesos que necesitan ser más confiables.",
     channels: { email: "Correo", linkedin: "LinkedIn", github: "GitHub", whatsapp: "WhatsApp", resume: "Currículum" },
-    resumeValue: "Descargar PDF (portugués)",
+    resumeValue: "Descargar PDF (inglés)",
     copied: "Correo copiado ✓",
     form: {
       name: "Nombre",

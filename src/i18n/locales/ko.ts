@@ -52,7 +52,7 @@ const ko: Dictionary = {
   },
   hero: {
     ctaProjects: "프로젝트 보기",
-    ctaResume: "이력서 (PDF, 포르투갈어)",
+    ctaResume: "이력서 (PDF, 영어)",
     ctaContact: "연락하기",
   },
   profile: {
@@ -132,7 +132,7 @@ const ko: Dictionary = {
     title: "시스템, 데이터, 해결책에 대해 이야기 나눠 볼까요?",
     intro: "시스템 분석, 데이터 분석, 개발 분야의 기회와 더 신뢰할 수 있는 프로세스를 만드는 일에 대한 대화를 언제나 환영합니다.",
     channels: { email: "이메일", linkedin: "LinkedIn", github: "GitHub", whatsapp: "WhatsApp", resume: "이력서" },
-    resumeValue: "PDF 다운로드 (포르투갈어)",
+    resumeValue: "PDF 다운로드 (영어)",
     copied: "이메일 주소가 복사되었습니다 ✓",
     form: {
       name: "이름",

@@ -113,7 +113,7 @@ Só `/api/*` executa código (`worker/index.ts`); o resto do site é estático.
 | Capa de um projeto | Campo "Imagem de capa" no painel (grava em `src/assets/projects/`) |
 | Cores, fontes e espaçamentos | `:root` e `.theme-light` em `src/styles/global.css` |
 | Novo serviço externo (script, fonte, formulário) | CSP em `public/_headers` |
-| Currículo | substituir `public/assets/curriculo-nicollas-andreas.pdf` |
+| Currículo | substituir `public/assets/curriculo-nicollas-andreas.pdf` (pt) e `public/assets/resume-nicollas-andreas-en.pdf` (en, usado também em es e ko) |
 
 ### Estudos de caso
 
@@ -143,8 +143,8 @@ código em `prefixedLangs`, um dicionário em `locales/`, o idioma nos esquemas 
 `src/lib/content/` e em `public/admin/config.yml`, e os textos nos JSON de
 `src/content/`.
 
-O currículo em PDF existe só em português; as versões traduzidas indicam
-isso no botão.
+O currículo em PDF existe em português (versão pt) e em inglês (versões en,
+es e ko; em es e ko o botão avisa que está em inglês).
 
 ### Competências
 
