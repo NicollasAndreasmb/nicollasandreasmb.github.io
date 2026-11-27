@@ -79,10 +79,10 @@ O site é servido como arquivos estáticos por um Worker, configurado em
 2. **Build command:** `npm run build` · **Deploy command:** `npx wrangler deploy`.
 3. Em **Variables**, defina `NODE_VERSION = 22` para o build.
 4. Em **Settings → Domains & Routes**, adicione `nicollasdev.com.br` (e `www`).
-   O domínio precisa estar com o DNS na Cloudflare.
-5. Cada push na `main` publica a nova versão.
-6. Se o GitHub Pages deixar de ser usado, crie a variável de repositório
-   `DEPLOY_GITHUB_PAGES=false` para o CI apenas validar.
+   O domínio precisa estar com o DNS na Cloudflare. O `www` redireciona para o
+   domínio raiz por uma Redirect Rule da Cloudflare (ver `docs/ROADMAP.md`).
+5. Cada push na `main` publica a nova versão. O GitHub Actions (`ci.yml`)
+   apenas valida; não publica.
 
 Deploy manual, sem integração com o Git: `npm run build && npx wrangler deploy`.
 

@@ -1,8 +1,8 @@
 # ============================================================================
 # _headers
 # ----------------------------------------------------------------------------
-# Cabeçalhos HTTP aplicados pelo Cloudflare Pages (copiado para dist/ no
-# build; ignorado pelo GitHub Pages). Define a política de segurança de conteúdo (CSP) e o cache dos
+# Cabeçalhos HTTP aplicados pelo Cloudflare Workers (copiado para dist/ no
+# build). Define a política de segurança de conteúdo (CSP) e o cache dos
 # arquivos estáticos. Ao incluir um novo serviço externo (fonte, script,
 # formulário), acrescente o domínio na diretiva correspondente da CSP.
 # ============================================================================

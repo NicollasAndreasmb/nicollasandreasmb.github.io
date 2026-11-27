@@ -5,10 +5,9 @@
 # request: instala dependências, verifica tipos (astro check), gera o site e
 # valida o resultado (links, âncoras, CSP, páginas de projeto, sitemap).
 #
-# Hospedagem principal: Cloudflare Workers (wrangler.jsonc), conectado ao repositório
-# (build "npm run build", deploy "npx wrangler deploy"). O GitHub Pages abaixo é
-# opcional: para desligá-lo, crie a variável de repositório
-# DEPLOY_GITHUB_PAGES=false (Settings > Secrets and variables > Actions).
+# O deploy não passa por aqui: o Cloudflare Workers (wrangler.jsonc) está
+# conectado ao repositório e publica cada push na main
+# (build "npm run build", deploy "npx wrangler deploy").
 # ============================================================================
 
 name: CI
@@ -21,8 +20,6 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: ci-${{ github.ref }}
@@ -32,8 +29,8 @@ jobs:
   validar:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version-file: .nvmrc
           cache: npm
@@ -42,20 +39,5 @@ jobs:
         run: npm run check
       - name: Gerar o site
         run: npm run build
-      - name: Validar links, CSP, projetos e sitemap
+      - name: Validar links, CSP, projetos, sitemap e SEO
         run: npm run validate
-      - uses: actions/upload-pages-artifact@v3
-        if: github.event_name != 'pull_request' && vars.DEPLOY_GITHUB_PAGES != 'false'
-        with:
-          path: dist
-
-  publicar:
-    needs: validar
-    if: github.event_name != 'pull_request' && vars.DEPLOY_GITHUB_PAGES != 'false'
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4
