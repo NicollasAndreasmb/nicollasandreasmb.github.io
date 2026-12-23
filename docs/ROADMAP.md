@@ -3,7 +3,7 @@
 Estado do projeto e próximos passos, para retomar o trabalho em qualquer
 máquina. Atualize este arquivo ao concluir cada etapa.
 
-_Última atualização: 27/11/2026_
+_Última atualização: 23/12/2026_
 
 ## Convenções
 
@@ -135,16 +135,17 @@ desfoque) e conferidas pixel a pixel antes de publicar.
 | --- | --- | --- |
 | 1 | Integração de Sistemas e Automação de Processos | ✅ completo; capa é um diagrama ilustrativo (sem dados reais) |
 | 2 | Consulta IBS/CBS | ✅ completo; capa com dados de clientes ocultados |
-| 3 | InsureFlow | ✅ completo |
-| 4 | CotaCore | ⏸ pausado pelo autor. Para "estágio atual", usar o repositório `combinacoesCota` (docs/PROJECT_STATUS.md): motor Python com 156 testes, API .NET com 126 testes, PostgreSQL; autenticação ainda não feita. Faltam problema, análise, aprendizados e capa |
-| 5 | Combinador de Cartas de Crédito | ✅ completo (protótipo do CotaCore, repositório `combinacoesCota`) |
-| 6 | Kiosk by F.I.R.M.A. | ✅ completo; totem na branch `riomas-kiosk`, painel na `main` |
-| 7 | BARGANHA | ⏭ **próximo**: análise, decisões técnicas e aprendizados. Verificar se o repositório público `F.I.R.M.A-S-A` é dele |
-| 8 | L.U.M.E. | problema, resultado, aprendizados e capa (repositórios `lume` e `lume-website`) |
-| 9 | Sistema de Estoque Financeiro | análise, decisões técnicas e aprendizados |
-| 10 | Site de Certificação Digital | problema, decisões técnicas e aprendizados |
-| 11 | Site Institucional de Floricultura | problema e aprendizados |
-| 12 | Aplicativo Educacional Infantil | origem (confirmar Hackathon Tecnologia na Educação 2024), resultado e aprendizados |
+| 3 | Nicollas em Dados | ✅ completo; painel em `dados.nicollasdev.com.br` (Worker `nicollas-em-dados` + dois cenários no Make) |
+| 4 | InsureFlow | ✅ completo |
+| 5 | CotaCore | ⏸ pausado pelo autor. Para "estágio atual", usar o repositório `combinacoesCota` (docs/PROJECT_STATUS.md): motor Python com 156 testes, API .NET com 126 testes, PostgreSQL; autenticação ainda não feita. Faltam problema, análise, aprendizados e capa |
+| 6 | Combinador de Cartas de Crédito | ✅ completo (protótipo do CotaCore, repositório `combinacoesCota`) |
+| 7 | Kiosk by F.I.R.M.A. | ✅ completo; totem na branch `riomas-kiosk`, painel na `main` |
+| 8 | BARGANHA | ⏭ **próximo**: análise, decisões técnicas e aprendizados. Verificar se o repositório público `F.I.R.M.A-S-A` é dele |
+| 9 | L.U.M.E. | problema, resultado, aprendizados e capa (repositórios `lume` e `lume-website`) |
+| 10 | Sistema de Estoque Financeiro | análise, decisões técnicas e aprendizados |
+| 11 | Site de Certificação Digital | problema, decisões técnicas e aprendizados |
+| 12 | Site Institucional de Floricultura | problema e aprendizados |
+| 13 | Aplicativo Educacional Infantil | origem (confirmar Hackathon Tecnologia na Educação 2024), resultado e aprendizados |
 
 `npm run validate` lista as pendências de cada projeto (campo "Pendências").
 
